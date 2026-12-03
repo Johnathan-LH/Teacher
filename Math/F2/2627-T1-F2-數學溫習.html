@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2627 T1 F2 數學溫習</title>
+<style>
+:root{
+  --bg:#f5f3ee; --card:#ffffff; --ink:#2a2a2a; --muted:#6d6a64; --line:#e0dacf;
+  --accent:#3d7aa8; --accent-soft:#e6f0f7; --accent-ink:#245a80;
+  --ok:#2f7d52; --ok-soft:#e5f3ea; --bad:#b34a43; --bad-soft:#f9e8e6;
+  --warn-soft:#fbf3df; --warn:#8a6514;
+  --t0:#3d7aa8; --t1:#7a5ca8; --t2:#2f8a7a; --t3:#c0723a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;font-size:18px;line-height:1.65}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hwrap{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:19px;flex:1;cursor:pointer}
+.brand small{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+.stat{font-size:15px;color:var(--muted);white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+h2{font-size:24px;margin:6px 0 14px}
+h3{font-size:19px;margin:14px 0 8px}
+.mx{font-family:"Times New Roman","Liberation Serif",serif;font-size:1.12em;white-space:nowrap}
+.mx i{font-style:italic}
+.mx sup{font-size:.72em}
+
+/* home */
+.hello{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.hello p{margin:4px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;border-left:8px solid var(--c,var(--accent));transition:transform .1s}
+.tcard:hover{transform:translateY(-2px)}
+.tcard .num{font-size:14px;color:var(--muted)}
+.tcard .name{font-size:21px;font-weight:700;margin:2px 0 8px}
+.bar{height:10px;background:#eee9df;border-radius:6px;overflow:hidden}
+.bar > span{display:block;height:100%;background:var(--c,var(--accent));border-radius:6px}
+.tcard .meta{font-size:14px;color:var(--muted);margin-top:6px}
+.wide{grid-column:1/-1}
+.tool{display:flex;align-items:center;gap:14px}
+.tool .ic{font-size:30px}
+.tool .name{margin:0}
+
+/* buttons */
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 18px;min-height:46px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn.primary:hover{background:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.back{border:none;background:none;color:var(--accent-ink);padding:6px 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:15px;min-height:36px}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* review card */
+details.review{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details.review summary{padding:12px 16px;font-weight:700;cursor:pointer;list-style:none}
+details.review summary::before{content:"▸ ";color:var(--accent)}
+details.review[open] summary::before{content:"▾ "}
+details.review .rc{padding:0 18px 14px}
+.must{border:2px solid var(--accent);border-radius:12px;padding:8px 14px;margin:6px 0 10px;background:var(--accent-soft)}
+.trap{border:2px dashed #d0a64a;border-radius:12px;padding:8px 14px;background:var(--warn-soft);margin:6px 0}
+.must ul,.trap ul{margin:4px 0;padding-left:20px}
+table.tb{border-collapse:collapse;width:100%;margin:6px 0;font-size:16px;background:#fff}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 9px;text-align:left}
+table.tb th{background:#f2efe8}
+
+/* question */
+.qcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.qtype{background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.qcount{font-size:14px;color:var(--muted)}
+.qtext{font-size:19px;margin:6px 0 10px}
+.fig{text-align:center;margin:6px 0 12px}
+.fig svg{width:100%;max-width:440px;height:auto}
+.opts{display:grid;gap:10px;margin:8px 0}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;min-height:50px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.field{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0}
+.field label{min-width:52px;font-weight:700}
+.field input{font-size:20px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;min-width:0;width:220px;font-family:"Times New Roman","Liberation Serif",serif}
+.field input.expr{width:min(100%,360px)}
+.field input:focus{outline:none;border-color:var(--accent)}
+.field .unit{color:var(--muted)}
+.preview{width:100%;font-size:15px;color:var(--muted);padding-left:64px;min-height:22px}
+.tip{font-size:14px;color:var(--muted);background:#f7f5f0;border-radius:10px;padding:6px 12px;margin:6px 0}
+.selrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.selrow .st{flex:1;min-width:220px}
+.selrow select{font-size:17px;padding:7px 10px;border-radius:10px;border:2px solid var(--line);font-family:inherit;min-height:44px;max-width:100%}
+.selrow select.right{border-color:var(--ok);background:var(--ok-soft)}
+.selrow select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.selrow.fixed .st{color:var(--ink)}
+.order-pool,.order-ans{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.order-ans{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:8px}
+.order-ans:empty::before{content:"按下面的步驟，依次序放到這裏";color:var(--muted);font-size:15px;padding:6px}
+.step{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px}
+.order-ans .step{border-color:var(--accent);background:var(--accent-soft)}
+.order-ans .step::before{content:attr(data-n) ".  ";font-weight:700;color:var(--accent-ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fb{margin-top:12px;border-radius:12px;padding:0}
+.fb.ok{background:var(--ok-soft);border:1.5px solid var(--ok);padding:10px 14px}
+.fb.bad{background:var(--bad-soft);border:1.5px solid var(--bad);padding:10px 14px}
+.fb b.h{display:block;margin-bottom:2px}
+.hintbox{background:var(--warn-soft);border:1.5px solid #e2c37a;border-radius:12px;padding:10px 14px;margin-top:12px}
+.sol{background:#f7f5f0;border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin-top:12px}
+.sol .t{font-weight:700;color:var(--accent-ink)}
+.reasonq{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15;font-family:"Times New Roman","Liberation Serif",serif}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+table.pf td{padding:2px 18px 2px 0;vertical-align:middle}
+
+/* formulas */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.fitem .fq{flex:1 1 260px}
+.fitem .fa{flex:1 1 260px;font-weight:700;color:var(--accent-ink)}
+.cover{background:#ece7dc;border:none;border-radius:10px;padding:6px 14px;color:var(--muted);font-size:15px;min-height:40px}
+.switch{display:flex;align-items:center;gap:8px;font-size:16px;margin:6px 0 4px}
+.switch input{width:22px;height:22px}
+
+/* quiz */
+.pbar{height:8px;background:#eee9df;border-radius:6px;margin:4px 0 12px;overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--accent)}
+.score{font-size:46px;font-weight:800;color:var(--accent-ink);margin:0}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+.rev.okc{border-left:6px solid var(--ok)} .rev.badc{border-left:6px solid var(--bad)}
+.rev summary{cursor:pointer}
+.small{font-size:15px;color:var(--muted)}
+.player{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff 0%,#eef5fb 100%);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.player .owl{font-size:44px;line-height:1}
+.player .lv{font-weight:800;font-size:19px}
+.player .sub2{font-size:14px;color:var(--muted)}
+.player .grow{flex:1;min-width:0}
+.bubble{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;position:relative;font-size:16px}
+.mascot{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px}
+.mascot .owl{font-size:34px;line-height:1}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.badge .bi{font-size:38px}
+.badge .bn{font-weight:700;margin-top:2px}
+.badge .bd{font-size:13px;color:var(--muted)}
+.badge.locked{opacity:.45;filter:grayscale(1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2a2a;color:#fff;border-radius:14px;padding:10px 18px;font-size:16px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.qhud{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;margin-bottom:6px}
+.qhud .big{font-size:26px;color:var(--accent-ink)}
+.timer{height:12px;background:#eee9df;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.timer span{display:block;height:100%;background:linear-gradient(90deg,#e0904a,#d35b4b);transition:width .25s linear}
+.flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;font-size:20px;text-align:center;padding:20px;z-index:3}
+.flash.ok{background:rgba(229,243,234,.96);color:var(--ok)}
+.flash.bad{background:rgba(249,232,230,.97);color:var(--bad)}
+.flash .pts{font-size:40px;font-weight:800}
+.qwrap{position:relative}
+.combo{display:inline-block;background:#fff1d6;color:#9a5b00;border-radius:999px;padding:2px 12px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:17px}
+  .qcard{padding:14px}
+  .preview{padding-left:0}
+  .field label{min-width:auto}
+  .brand small{display:none}
+  .stat{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="brand" id="homeBtn">2627 T1 F2 數學溫習<small>上學期考試</small></div>
+  <div class="stat" id="stat"></div>
+</div></header>
+<main id="app"></main>
+
+<script>
+"use strict";
+/* ================= 基本工具 ================= */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nz=(a,b)=>{let x;do{x=ri(a,b);}while(x===0);return x;};
+const gcd=(a,b)=>{a=Math.abs(Math.round(a));b=Math.abs(Math.round(b));while(b){[a,b]=[b,a%b];}return a;};
+const sg=n=>n<0?`-${-n}`:`+${n}`;
+const co=n=>n===1?'':n===-1?'-':String(n);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const ag=s=>`∠<span class="mx">${s.split('').map(c=>`<i>${c}</i>`).join('')}</span>`;
+const tr=s=>`△<span class="mx">${s.split('').map(c=>`<i>${c}</i>`).join('')}</span>`;
+const vv=s=>`<span class="mx">${String(s).split('').map(c=>/[A-Za-z]/.test(c)?`<i>${c}</i>`:c).join('')}</span>`;
+function lin(ts){let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c);const t=(a===1&&v!=='')?v:(a+v);if(s===''){s=(c<0?'-':'')+t;}else{s+=(c<0?'-':'+')+t;}}return s||'0';}
+
+/* 數學式顯示：x^2 → x²，字母斜體，減號用 − */
+function m(s){
+  s=String(s);let out='',prev='op';
+  for(let i=0;i<s.length;i++){
+    const ch=s[i];
+    if(ch===' ')continue;
+    if(/[A-Za-z]/.test(ch)){out+=`<i>${ch}</i>`;prev='val';continue;}
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;out+=s.slice(i,j);i=j-1;prev='val';continue;}
+    if(ch==='^'){let j=i+1,t='';while(j<s.length&&/[0-9]/.test(s[j])){t+=s[j];j++;}if(!t&&j<s.length&&/[A-Za-z]/.test(s[j])){t=s[j];j++;}out+=`<sup>${t.replace(/[A-Za-z]/g,c=>`<i>${c}</i>`)}</sup>`;i=j-1;prev='val';continue;}
+    if(ch==='-'||ch==='−'){out+=prev==='val'?' − ':'−';prev='op';continue;}
+    if(ch==='+'){out+=prev==='val'?' + ':'+';prev='op';continue;}
+    if(ch==='='||ch==='≡'){out+=` ${ch} `;prev='op';continue;}
+    if(ch==='('){out+='(';prev='op';continue;}
+    if(ch===')'){out+=')';prev='val';continue;}
+    if(ch==='*'){out+=' × ';prev='op';continue;}
+    out+=esc(ch);prev='val';
+  }
+  return `<span class="mx">${out}</span>`;
+}
+
+/* ================= 多項式 ================= */
+const P={
+  c(n){const r=new Map();if(n)r.set('',n);return r;},
+  v(x){return new Map([[x+'1',1]]);},
+  parseKey(k){const o={};k.replace(/([a-z])(\d+)/g,(_,v,e)=>{o[v]=(o[v]||0)+(+e);});return o;},
+  keyOf(o){return Object.keys(o).sort().filter(v=>o[v]).map(v=>v+o[v]).join('');},
+  mk(a,b){const o=P.parseKey(a),q=P.parseKey(b);for(const v in q)o[v]=(o[v]||0)+q[v];return P.keyOf(o);},
+  add(p,q){const r=new Map(p);for(const [k,c] of q){const s=(r.get(k)||0)+c;if(Math.abs(s)<1e-9)r.delete(k);else r.set(k,s);}return r;},
+  neg(p){const r=new Map();for(const [k,c] of p)r.set(k,-c);return r;},
+  sub(p,q){return P.add(p,P.neg(q));},
+  mul(p,q){const r=new Map();for(const [k1,c1] of p)for(const [k2,c2] of q){const k=P.mk(k1,k2);const s=(r.get(k)||0)+c1*c2;if(Math.abs(s)<1e-9)r.delete(k);else r.set(k,s);}return r;},
+  pow(p,n){let r=P.c(1);for(let i=0;i<n;i++)r=P.mul(r,p);return r;},
+  eq(p,q){return P.sub(p,q).size===0;},
+  deg(k){let d=0;k.replace(/\d+/g,e=>{d+=+e;});return d;},
+  cmp(a,b){const da=P.deg(a),db=P.deg(b);if(da!==db)return db-da;const oa=P.parseKey(a),ob=P.parseKey(b);const vs=[...new Set([...Object.keys(oa),...Object.keys(ob)])].sort();for(const v of vs){const d=(ob[v]||0)-(oa[v]||0);if(d)return d;}return 0;},
+  kstr(k){return k.replace(/([a-z])(\d+)/g,(_,v,e)=>e==='1'?v:v+'^'+e);},
+  str(p){const ks=[...p.keys()].sort(P.cmp);return lin(ks.map(k=>[Math.round(p.get(k)*1e6)/1e6,P.kstr(k)]));},
+  from(s){return polyOf(parse(s));},
+  lp(a,v,c){return P.add(P.mul(P.c(a),P.v(v)),P.c(c));}
+};
+
+/* ================= 學生輸入的式子：解析 ================= */
+function tokenize(s){
+  s=s.replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[\[{（]/g,'(').replace(/[\]}）]/g,')').replace(/\s+/g,'');
+  if(!s)throw new Error('empty');
+  const t=[];
+  for(let i=0;i<s.length;i++){
+    const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;t.push({k:'n',v:parseFloat(s.slice(i,j))});i=j-1;}
+    else if(/[a-zA-Z]/.test(ch))t.push({k:'v',v:ch.toLowerCase()});
+    else if('+-*^()'.includes(ch))t.push({k:ch});
+    else throw new Error('bad char');
+  }
+  const out=[];
+  for(let i=0;i<t.length;i++){
+    out.push(t[i]);
+    const a=t[i],b=t[i+1];
+    if(b&&(a.k==='n'||a.k==='v'||a.k===')')&&(b.k==='v'||b.k==='('||(b.k==='n'&&a.k!=='n')))out.push({k:'*'});
+  }
+  return out;
+}
+function parse(s){
+  const t=tokenize(s);let i=0;
+  const peek=()=>t[i],eat=k=>{if(!t[i]||t[i].k!==k)throw new Error('expect '+k);return t[i++];};
+  function expr(){const terms=[unary()];while(peek()&&(peek().k==='+'||peek().k==='-')){const op=t[i++].k;const x=term();terms.push(op==='-'?{t:'neg',x}:x);}return terms.length===1?terms[0]:{t:'add',terms};}
+  function term(){const f=[unaryNoSign()];while(peek()&&peek().k==='*'){i++;f.push(unaryNoSign());}return f.length===1?f[0]:{t:'mul',f};}
+  function unary(){if(peek()&&peek().k==='-'){i++;return {t:'neg',x:term()};}if(peek()&&peek().k==='+'){i++;}return term();}
+  function unaryNoSign(){if(peek()&&peek().k==='-'){i++;return {t:'neg',x:unaryNoSign()};}return power();}
+  function power(){const b=prim();if(peek()&&peek().k==='^'){i++;const e=eat('n').v;if(!Number.isInteger(e)||e<0||e>12)throw new Error('exp');return {t:'pow',b,e};}return b;}
+  function prim(){const k=peek();if(!k)throw new Error('end');if(k.k==='n'){i++;return {t:'num',v:k.v};}if(k.k==='v'){i++;return {t:'var',v:k.v};}if(k.k==='('){i++;const e=expr();eat(')');return e;}throw new Error('unexpected');}
+  const r=expr();if(i!==t.length)throw new Error('trailing');return r;
+}
+function polyOf(n){
+  switch(n.t){
+    case 'num':return P.c(n.v);
+    case 'var':return P.v(n.v);
+    case 'neg':return P.neg(polyOf(n.x));
+    case 'add':return n.terms.reduce((a,x)=>P.add(a,polyOf(x)),P.c(0));
+    case 'mul':return n.f.reduce((a,x)=>P.mul(a,polyOf(x)),P.c(1));
+    case 'pow':return P.pow(polyOf(n.b),n.e);
+  }
+}
+function flatMul(n){if(n.t==='neg')return flatMul(n.x);if(n.t==='mul')return n.f.flatMap(flatMul);return [n];}
+function termCount(n){if(n.t==='add')return n.terms.length;return 1;}
+function termsOf(p){return [...p.entries()].map(([k,c])=>({c,o:P.parseKey(k),k}));}
+function isSqInt(n){if(n<=0)return false;const r=Math.round(Math.sqrt(n));return r*r===n;}
+function sqrtMono(t){ // t: {c,o}; returns poly or null
+  if(!isSqInt(Math.abs(t.c)))return null;for(const v in t.o)if(t.o[v]%2)return null;
+  const o={};for(const v in t.o)o[v]=t.o[v]/2;return new Map([[P.keyOf(o),Math.round(Math.sqrt(Math.abs(t.c)))]]);
+}
+function factorIssue(p){
+  const ts=termsOf(p);if(ts.length<2)return null;
+  const g=ts.map(t=>t.c).reduce((a,b)=>gcd(a,b));
+  if(g>1)return `括號 ${m('('+P.str(p)+')')} 內各項仍有公因數 ${g}，公因式未抽盡。`;
+  const common=Object.keys(ts[0].o).filter(v=>ts.every(t=>t.o[v]>0));
+  if(common.length)return `括號 ${m('('+P.str(p)+')')} 內各項仍有公因式 ${m(common.join(''))}，公因式未抽盡。`;
+  if(ts.length===2&&ts[0].c*ts[1].c<0&&sqrtMono(ts[0])&&sqrtMono(ts[1]))return `${m('('+P.str(p)+')')} 仍可以用平方差再分解。`;
+  if(ts.length===3){
+    for(const sgn of [1,-1]){
+      const q=sgn===1?p:P.neg(p);const qt=termsOf(q);
+      const sq=qt.filter(t=>t.c>0&&sqrtMono(t));
+      for(let a=0;a<sq.length;a++)for(let b=a+1;b<sq.length;b++){
+        const r1=sqrtMono(sq[a]),r2=sqrtMono(sq[b]);
+        if(P.eq(q,P.pow(P.add(r1,r2),2))||P.eq(q,P.pow(P.sub(r1,r2),2)))return `${m('('+P.str(p)+')')} 仍可以用完全平方再分解。`;
+      }
+    }
+  }
+  return null;
+}
+function checkFactored(ast){
+  let n=ast;while(n.t==='neg')n=n.x;
+  let factors;
+  if(n.t==='mul')factors=flatMul(n);else if(n.t==='pow')factors=[n];
+  else return '答案仍然是「和」的形式（幾項相加減），未寫成因式的積。';
+  const bases=factors.map(f=>f.t==='pow'?polyOf(f.b):polyOf(f));
+  const multi=bases.filter(p=>p.size>=2);
+  if(!multi.length)return '答案未寫成因式的積。';
+  for(const p of multi){const iss=factorIssue(p);if(iss)return iss;}
+  return null;
+}
+/* 檢查器 */
+function exprCheck(input,target,mode,wrongs){
+  let ast;try{ast=parse(String(input||''));}catch(e){return {ok:false,msg:'看不明白你的式子，請檢查括號、次方（^）和符號。'};}
+  const p=polyOf(ast);
+  if(!P.eq(p,target)){
+    if(wrongs){for(const w of wrongs)if(P.eq(p,w.p))return {ok:false,msg:w.msg};}
+    if(P.eq(p,P.neg(target)))return {ok:false,msg:'答案差了一個負號，檢查一下正負號。'};
+    return {ok:false,msg:mode==='factor'?'把你的答案展開，結果與原式不相等。':'答案不正確，再逐項檢查一次。'};
+  }
+  if(mode==='factor'){const iss=checkFactored(ast);if(iss)return {ok:false,msg:iss};}
+  if(mode==='expand'){
+    if(/[()\[\]（）]/.test(input))return {ok:false,msg:'答案與原式相等，但請把括號全部拆開。'};
+    if(termCount(ast)!==p.size)return {ok:false,msg:'答案與原式相等，但請合併同類項。'};
+  }
+  return {ok:true};
+}
+function numCheck(input,target){
+  const s=String(input||'').replace(/[°度\s]/g,'').replace(/[−–]/g,'-');
+  if(!s||isNaN(+s))return {ok:false,msg:'請輸入一個數字。'};
+  return Math.abs(+s-target)<1e-6?{ok:true}:{ok:false,msg:'數值不正確。'};
+}
+
+/* ================= 題目建構 ================= */
+function mkChoice(base,options,correct,wrongMsg){
+  return Object.assign(base,{kind:'choice',options,correct,answer:correct,
+    check(r){return r===correct?{ok:true}:{ok:false,msg:typeof wrongMsg==='function'?wrongMsg(r):(wrongMsg||'再想想。')};}});
+}
+function mkFields(base,fields){
+  return Object.assign(base,{kind:'fields',fields,answer:fields.map(f=>f.ans),
+    check(r){const res=fields.map((f,i)=>f.type==='number'?numCheck(r[i],f.target):exprCheck(r[i],f.target,f.mode,f.wrongs));
+      const bad=res.map((x,i)=>x.ok?null:(fields.length>1?`${fields[i].label}：`:'')+x.msg).filter(Boolean);
+      return bad.length?{ok:false,msg:bad.join('<br>'),each:res.map(x=>x.ok)}:{ok:true,each:res.map(()=>true)};}});
+}
+function mkSelect(base,rows,pool){ // rows: {st, ans (index in pool) or null}
+  const answer=rows.map(r=>r.ans);
+  return Object.assign(base,{kind:'select',rows,pool,answer,
+    check(r){const each=rows.map((row,i)=>row.ans===null||r[i]===row.ans);const ok=each.every(Boolean);
+      return ok?{ok:true,each}:{ok:false,each,msg:'有理由選錯了（紅色框），再想想每一行用了甚麼性質。'};}});
+}
+function mkOrder(base,steps,correctIdx){ // steps: html list (shuffled), correctIdx: order of indices
+  return Object.assign(base,{kind:'order',steps,answer:correctIdx,
+    check(r){if(r.length===correctIdx.length&&r.every((x,i)=>x===correctIdx[i]))return {ok:true};
+      if(r.some(x=>!correctIdx.includes(x)))return {ok:false,msg:'你選了一個錯誤的步驟（計錯了的那一行不應該用）。'};
+      if(r.length<correctIdx.length)return {ok:false,msg:'步驟未齊全。'};
+      return {ok:false,msg:'步驟次序不對。記住：由左方開始，最後得出右方，再寫結論。'};}});
+}
+const R={line:'直線上的鄰角',pt:'同頂角',vert:'對頂角',tri:'△內角和',ext:'△的外角',isos:'等腰△底角',eqside:'等角對邊相等',isoprop:'等腰△性質',equil:'等邊△性質',polyin:'多邊形內角和',polyex:'多邊形外角和',corr:'同位角，AB // CD',alt:'錯角，AB // CD',coint:'同旁內角，AB // CD'};
+const R_ALL=Object.values(R);
+function reasonQ(correct,used){
+  const pool=R_ALL.filter(x=>x!==correct&&!(used||[]).includes(x));
+  const opts=shuffle([correct,...shuffle(pool).slice(0,3)]);
+  return {q:'這題用到的關鍵理由是？',options:opts,correct:opts.indexOf(correct)};
+}
+
+/* ================= SVG 工具 ================= */
+const G={
+  ang(p,q){return (Math.atan2(-(q[1]-p[1]),q[0]-p[0])*180/Math.PI+360)%360;},
+  pt(c,r,a){const t=a*Math.PI/180;return [c[0]+r*Math.cos(t),c[1]-r*Math.sin(t)];},
+  ln(p,q,w=2.2,extra=''){return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#333" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;},
+  poly(ps){return `<polygon points="${ps.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="#fbfaf7" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/>`;},
+  arc(c,r,a1,a2,col='#555'){const span=((a2-a1)%360+360)%360;const p=G.pt(c,r,a1),q=G.pt(c,r,a2);return `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)} A${r} ${r} 0 ${span>180?1:0} 0 ${q[0].toFixed(1)} ${q[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.6"/>`;},
+  // angle at c between rays to p and q (smaller one unless reflex)
+  mark(c,p,q,{r=24,n=1,label='',reflex=false,unknown=false,lr=null}={}){
+    let a1=G.ang(c,p),a2=G.ang(c,q);let span=((a2-a1)%360+360)%360;
+    if((span>180)!==reflex){[a1,a2]=[a2,a1];span=360-span;}
+    let s='';for(let k=0;k<n;k++)s+=G.arc(c,r+k*5,a1,a1+span);
+    if(label){const mid=a1+span/2;const rr=lr||(r+(span<35?26:16)+(n-1)*5);const L=G.pt(c,rr,mid);s+=G.tx(L[0],L[1]+6,label,{unknown,size:17});}
+    return s;
+  },
+  tx(x,y,s,{unknown=false,size=17,anchor='middle',italic=false,bold=false}={}){
+    const it=italic||/^[a-zA-Z]$/.test(s);
+    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" text-anchor="${anchor}" font-family="Times New Roman, Liberation Serif, serif" ${it?'font-style="italic"':''} ${bold||unknown?'font-weight="bold"':''} fill="${unknown?'#c0392b':'#222'}">${s}</text>`;
+  },
+  tick(p,q,n=1){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;let s='';for(let k=0;k<n;k++){const off=(k-(n-1)/2)*5,cx=mx+ux*off,cy=my+uy*off;s+=G.ln([cx-nx*7,cy-ny*7],[cx+nx*7,cy+ny*7],1.8);}return s;},
+  chev(p,q,f=.5){const mx=p[0]+(q[0]-p[0])*f,my=p[1]+(q[1]-p[1])*f,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;return G.ln([mx-ux*8+nx*6,my-uy*8+ny*6],[mx,my],2)+G.ln([mx-ux*8-nx*6,my-uy*8-ny*6],[mx,my],2);},
+  rmark(c,p,q,s=11){const u=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);return [dx/L,dy/L];};const u1=u(c,p),u2=u(c,q);const a=[c[0]+u1[0]*s,c[1]+u1[1]*s],b=[a[0]+u2[0]*s,a[1]+u2[1]*s],d=[c[0]+u2[0]*s,c[1]+u2[1]*s];return `<polyline points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${d[0].toFixed(1)},${d[1].toFixed(1)}" fill="none" stroke="#555" stroke-width="1.6"/>`;},
+  vlab(V,cen,s,d=17){const dx=V[0]-cen[0],dy=V[1]-cen[1],L=Math.hypot(dx,dy)||1;return G.tx(V[0]+dx/L*d,V[1]+dy/L*d+6,s,{italic:true});},
+  slab(p,q,cen,s,d=15,unknown=false){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;let nx=-(q[1]-p[1]),ny=q[0]-p[0];const L=Math.hypot(nx,ny);nx/=L;ny/=L;if((mx-cen[0])*nx+(my-cen[1])*ny<0){nx=-nx;ny=-ny;}return G.tx(mx+nx*d,my+ny*d+6,s,{unknown,size:16});},
+  svg(w,h,body){return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${body}</svg>`;},
+  fit(pts,W,H,pad){ // pts: math coords {k:[x,y]}
+    const xs=Object.values(pts).map(p=>p[0]),ys=Object.values(pts).map(p=>p[1]);
+    const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+    const s=Math.min((W-2*pad)/((maxx-minx)||1),(H-2*pad)/((maxy-miny)||1));
+    const ox=(W-(maxx-minx)*s)/2,oy=(H-(maxy-miny)*s)/2;const o={};
+    for(const k in pts)o[k]=[ox+(pts[k][0]-minx)*s,H-oy-(pts[k][1]-miny)*s];return o;
+  },
+  cen(...ps){return [ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length];}
+};
+function triFromSides(s01,s12,s20){const x=(s20*s20+s01*s01-s12*s12)/(2*s01);const y=Math.sqrt(Math.max(0,s20*s20-x*x));return [[0,0],[s01,0],[x,y]];}
+function triAngles(s01,s12,s20){const A=x=>Math.acos(Math.max(-1,Math.min(1,x)))*180/Math.PI;return [A((s01*s01+s20*s20-s12*s12)/(2*s01*s20)),A((s01*s01+s12*s12-s20*s20)/(2*s01*s12)),A((s12*s12+s20*s20-s01*s01)/(2*s12*s20))];}
+function xform(pts,rot,flip){const c=G.cen(...pts);const t=rot*Math.PI/180;return pts.map(p=>{let x=p[0]-c[0],y=p[1]-c[1];if(flip)x=-x;return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];});}
+function layoutPair(t1,t2,W=440,H=210,pad=30){
+  const bb=t=>{const xs=t.map(p=>p[0]),ys=t.map(p=>p[1]);return {x0:Math.min(...xs),y0:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};};
+  const b1=bb(t1),b2=bb(t2),gap=50;
+  const s=Math.min((W-2*pad-gap)/(b1.w+b2.w),(H-2*pad)/Math.max(b1.h,b2.h));
+  const totalW=(b1.w+b2.w)*s+gap,x0=(W-totalW)/2;
+  const map=(t,b,ox)=>t.map(p=>[ox+(p[0]-b.x0)*s,H/2+b.h*s/2-(p[1]-b.y0)*s]);
+  return [map(t1,b1,x0),map(t2,b2,x0+b1.w*s+gap)];
+}
+const LETTERS=[['A','B','C'],['P','Q','R'],['L','M','N'],['D','E','F'],['X','Y','Z'],['R','S','T'],['U','V','W'],['H','J','K']];
+const TRIPLES=[[4,5,6],[5,6,7],[4,6,7],[3,5,6],[5,7,8],[6,7,8],[4,7,8],[5,6,8],[3,4,6],[4,5,7]];
+
+/* ======================= 課題一：恆等式 ======================= */
+function g_idj(){
+  for(;;){
+    const iden=Math.random()<.5,v2=Math.random()<.5;let Ls,Rs,L,Rm,k;
+    if(!v2){
+      const p=nz(-6,6),q=nz(-6,6);let r=nz(-6,6),s=p+q-r;if(s===0||(r===p&&s===q)||(r===q&&s===p))continue;
+      if(!iden){s+=pick([-2,-1,1,2]);if(s===0)continue;}
+      k=p*q-r*s;if(k===0)continue;
+      Ls=`(x${sg(p)})(x${sg(q)})`;Rs=`(x${sg(r)})(x${sg(s)})${sg(k)}`;L=P.from(Ls);Rm=P.from(`(x${sg(r)})(x${sg(s)})`);
+    }else{
+      const p=nz(-5,5),q=nz(-5,5);let r=nz(-5,5),s=p+2*q-2*r;if(s===0)continue;
+      if(!iden){s+=pick([-2,-1,1,2]);if(s===0)continue;}
+      k=p*q-r*s;if(k===0)continue;
+      Ls=`(2x${sg(p)})(x${sg(q)})`;Rs=`(x${sg(r)})(2x${sg(s)})${sg(k)}`;L=P.from(Ls);Rm=P.from(`(x${sg(r)})(2x${sg(s)})`);
+    }
+    const Rp=P.add(Rm,P.c(k));
+    const lhsExpanded=Math.random()<.4;if(lhsExpanded)Ls=P.str(L);
+    const sol=`左方 = ${m(Ls)}<br>${lhsExpanded?'':`　　 = ${m(P.str(L))}<br>`}右方 = ${m(Rs)}<br>　　 = ${m(P.str(Rm)+sg(k))}<br>　　 = ${m(P.str(Rp))}<br>${iden?'∵ 左方 = 右方　∴ 該方程<b>是</b>恆等式。':'∵ 左方 ≠ 右方　∴ 該方程<b>不是</b>恆等式。'}`;
+    return mkChoice({html:`判斷以下方程是否恆等式：<div style="margin:8px 0 0 10px">${m(Ls+'='+Rs)}</div>`,
+      hint:'把左方、右方<b>分開</b>展開及化簡，再比較兩邊是否完全相同。',sol},
+      ['是恆等式','不是恆等式'],iden?0:1,'把兩邊分別展開，逐項比較 x² 項、x 項和常數項。');
+  }
+}
+function g_idc1(){
+  if(Math.random()<.4){
+    const a=nz(-15,15),b=Math.random()<.25?0:nz(-12,12),c=nz(-15,15);const poly=P.str(new Map([['x2',a],['x1',b],['',c]].filter(e=>e[1])));
+    return mkFields({html:`若 ${m(poly+'≡Ax^2+Bx+C')}，求常數 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,
+      hint:'恆等式兩邊同類項的係數相等。注意：係數要連同前面的正負號；沒有出現的項，係數是 0。',
+      sol:`比較 ${m('x^2')} 項：${vv('A')} = ${a}<br>比較 ${m('x')} 項：${vv('B')} = ${b}<br>比較常數項：${vv('C')} = ${c}`},
+      [{label:'A',type:'number',target:a,ans:String(a)},{label:'B',type:'number',target:b,ans:String(b)},{label:'C',type:'number',target:c,ans:String(c)}]);
+  }
+  const a=ri(1,3),c=ri(1,2),b=nz(-7,7),d=nz(-7,7);const L=`(${co(a)}x${sg(b)})(${co(c)}x${sg(d)})`;const p=P.from(L);
+  const A=a*c,B=a*d+b*c,C=b*d;
+  return mkFields({html:`若 ${m(L+'≡Ax^2+Bx+C')}，求常數 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,
+    hint:'先把左方展開，再與右方逐項比較係數。',
+    sol:`左方 = ${m(P.str(p))}<br>比較係數：${vv('A')} = ${A}，${vv('B')} = ${B}，${vv('C')} = ${C}`},
+    [{label:'A',type:'number',target:A,ans:String(A)},{label:'B',type:'number',target:B,ans:String(B)},{label:'C',type:'number',target:C,ans:String(C)}]);
+}
+function g_idc2(){
+  for(;;){
+    const mm=ri(2,3),n=ri(1,4),p=mm*nz(-3,3),q=nz(-7,7);
+    const A=q+n*p/mm,B=p*q-A;if(A===0||B===0)continue;
+    const Rs=`(${mm}x${sg(p)})(${co(n)}x${sg(q)})`;const Rp=P.from(Rs);
+    return mkFields({html:`考慮 ${m(`${mm*n}x^2+A(${mm}x+1)+B≡${Rs}`)}，其中 ${vv('A')} 和 ${vv('B')} 都是常數。求 ${vv('A')} 及 ${vv('B')}。`,
+      hint:`左方展開得 ${m(`${mm*n}x^2+${mm}Ax+A+B`)}；右方也展開，再比較 ${m('x')} 項和常數項。`,
+      sol:`左方 = ${m(`${mm*n}x^2+${mm}Ax+A+B`)}<br>右方 = ${m(P.str(Rp))}<br>比較 ${m('x')} 項係數：${mm}${vv('A')} = ${mm*A}　⇒　<b>${vv('A')} = ${A}</b><br>比較常數項：${vv('A')} + ${vv('B')} = ${p*q}　⇒　${A} + ${vv('B')} = ${p*q}　⇒　<b>${vv('B')} = ${B}</b>`},
+      [{label:'A',type:'number',target:A,ans:String(A)},{label:'B',type:'number',target:B,ans:String(B)}]);
+  }
+}
+function g_idp(){
+  const v=ri(1,3);let id,steps,bad;
+  if(v===1){
+    let k,mm,n;do{k=ri(2,6);mm=ri(1,4);n=ri(1,9);}while(n-k*mm===0);
+    const L=`${k}(x-${co(mm)}y)+${co(n)}y`,Rr=`${k}x${sg(n-k*mm).replace(/(\d+)$/,'$1y').replace(/^([+-])1y$/,'$1y')}`;
+    id=`${L}≡${Rr}`;
+    steps=[`左方 = ${m(L)}`,`= ${m(`${k}x-${k*mm}y+${co(n)}y`)}`,`= ${m(Rr)}`,`= 右方`];
+    bad=`= ${m(`${k}x-${co(mm)}y+${co(n)}y`)}`;
+  }else if(v===2){
+    const a=ri(2,9);id=`(x+${a})^2-x^2≡${2*a}x+${a*a}`;
+    steps=[`左方 = ${m(`(x+${a})^2-x^2`)}`,`= ${m(`x^2+${2*a}x+${a*a}-x^2`)}`,`= ${m(`${2*a}x+${a*a}`)}`,`= 右方`];
+    bad=`= ${m(`x^2+${a*a}-x^2`)}`;
+  }else{
+    const a=ri(2,9);id=`(x+${a})(x-${a})+${a*a}≡x^2`;
+    steps=[`左方 = ${m(`(x+${a})(x-${a})+${a*a}`)}`,`= ${m(`x^2-${a*a}+${a*a}`)}`,`= ${m('x^2')}`,`= 右方`];
+    bad=`= ${m(`x^2-${2*a}x+${a*a}+${a*a}`)}`;
+  }
+  const concl=`∴ ${m(id)}`;
+  const all=[...steps,concl,bad];const order=shuffle(all.map((_,i)=>i));
+  const shown=order.map(i=>all[i]);const correctIdx=[0,1,2,3,4].map(i=>order.indexOf(i));
+  return mkOrder({html:`證明 ${m(id)}。<br><span class="small">選出正確的步驟並按次序排好（其中有一個步驟是錯的，不要選它）。</span>`,
+    hint:'由<b>左方</b>開始，逐步化簡，直至得出右方；最後一行寫結論「∴ …」。小心那個計錯了的步驟。',
+    sol:[...steps,concl].join('<br>')},shown,correctIdx);
+}
+
+/* ======================= 課題二：展開及因式分解 ======================= */
+function g_eof(){
+  const p=nz(-6,6),q=nz(-6,6);const f=`(x${sg(p)})(x${sg(q)})`,e=P.str(P.from(f));const isExp=Math.random()<.5;
+  const [a,b]=isExp?[f,e]:[e,f];
+  return mkChoice({html:`以下的運算是「展開」還是「因式分解」？<div style="margin:8px 0 0 14px">${m(a)}<br>${m('='+b)}</div>`,
+    hint:'由「積」（括號相乘）變成「和」（多項式）是展開；由「和」寫成「積」是因式分解。',
+    sol:isExp?'由括號相乘（積）變成多項式（和）　⇒　<b>展開</b>':'由多項式（和）寫成括號相乘（積）　⇒　<b>因式分解</b>'},
+    ['展開','因式分解'],isExp?0:1,'看看是由「積」變成「和」，還是由「和」變成「積」。');
+}
+function g_match(){
+  const [a,b]=pick([['a','b'],['x','y'],['p','q'],['m','n']]);
+  const rows=[`(${a}+${b})^2`,`(${a}-${b})^2`,`(${a}+${b})(${a}-${b})`];
+  const ex=[`${a}^2+2${a}${b}+${b}^2`,`${a}^2-2${a}${b}+${b}^2`,`${a}^2-${b}^2`];
+  const pool=shuffle([0,1,2]);const opts=pool.map(i=>m(ex[i]));
+  return mkSelect({html:'配對下列恆等式：為每一個式子選出它的展開式。',
+    hint:'和的平方有 +2ab；差的平方有 −2ab；平方差沒有中間項。',
+    sol:rows.map((r,i)=>`${m(r+'≡'+ex[i])}`).join('<br>')},
+    rows.map((r,i)=>({st:m(r)+' ≡',ans:pool.indexOf(i)})),opts);
+}
+function g_exp(){
+  const v=ri(1,3);let s,wr=[],hint;
+  if(v===1){const k=nz(-9,9);s=`(x${sg(k)})^2`;wr.push({p:P.from(`x^2+${k*k}`),msg:'漏了中間項 2ab！(a ± b)² 一定有中間項。'});wr.push({p:P.from(`x^2${sg(k)}x+${k*k}`),msg:'中間項應該是 2 × x × '+Math.abs(k)+'，不要漏了「2」。'});hint='用 (a ± b)² = a² ± 2ab + b²。';}
+  else if(v===2){const a=ri(2,5),b=nz(-7,7);s=`(${a}x${sg(b)})^2`;wr.push({p:P.from(`${a*a}x^2+${b*b}`),msg:'漏了中間項 2ab！'});wr.push({p:P.from(`${a}x^2${sg(2*a*b)}x+${b*b}`),msg:`(${a}x)² = ${a*a}x²，係數也要平方！`});wr.push({p:P.from(`${a*a}x^2${sg(a*b)}x+${b*b}`),msg:'中間項是 2ab，不要漏了「2」。'});hint=`把 ${a}x 看成 a：(${a}x)² 要寫成 ${a*a}x²。`;}
+  else{const a=ri(1,5),b=ri(1,9);s=Math.random()<.5?`(${co(a)}x-${b})(${co(a)}x+${b})`:`(${co(a)}x+${b})(${co(a)}x-${b})`;wr.push({p:P.from(`${a*a}x^2+${b*b}`),msg:'平方差：(a + b)(a − b) = a² − b²，中間是減號。'});if(a>1)wr.push({p:P.from(`${a}x^2-${b*b}`),msg:`(${a}x)² = ${a*a}x²，係數也要平方！`});hint='用平方差：(a + b)(a − b) = a² − b²。';}
+  const t=P.from(s);
+  return mkFields({html:`展開 ${m(s)}。`,hint,sol:`${m(s)} = <b>${m(P.str(t))}</b>`},
+    [{label:'答案',type:'expr',mode:'expand',target:t,ans:P.str(t),wrongs:wr}]);
+}
+function g_fac(){
+  const kind=pick(['cfnum','cflet','cf','cf','cf2','br','grp','dos','ps','cfps','cfdos','rev']);let disp,ans,hint,steps;
+  if(kind==='cfnum'){
+    let k,b;do{k=ri(2,9);b=nz(-6,6);}while(Math.abs(b)===1&&false);const [u,w]=pick([['x','y'],['a','b'],['p','q']]);ans=`${k}(${u}${b<0?'-':'+'}${co(Math.abs(b))}${w})`;disp=P.str(P.from(ans));
+    hint='兩項都有相同的數字因數，把它抽出來。';steps=`公因式是 ${k}`;
+  }else if(kind==='cflet'){
+    const [a,b,c]=pick([['a','b','c'],['x','y','z'],['p','q','r'],['m','n','k']]);const sgn=pick(['+','-']);ans=`${a}(${b}${sgn}${c})`;disp=P.str(P.from(ans));
+    hint=`兩項都有字母 ${m(a)}，把它抽出來。`;steps=`公因式是 ${m(a)}`;
+  }else if(kind==='cf'){
+    const k=ri(2,6),w=pick(['x','y']),n=pick([2,3]),sign=pick([1,1,-1]);const cs=[1,nz(-4,4),nz(-4,4)].slice(0,n);const ls=['a','b','c'];
+    const inner=lin(cs.map((c,i)=>[c,ls[i]]));const outer=sign*k;ans=`${outer<0?'-':''}${k}${w}(${inner})`;disp=P.str(P.from(ans));
+    hint=sign<0?'首項是負數，把負號連同公因式一起抽出來。':'找出各項共同的數字和字母，全部抽出來。';steps=`公因式是 ${m((outer<0?'-':'')+k+w)}`;
+  }else if(kind==='cf2'){
+    const k=ri(1,3),c=nz(-3,3);ans=`${co(k)}xy(x+y${sg(c)})`;disp=P.str(P.from(ans));hint='每一項都有 x 和 y，連同數字一起抽出來；抽完不要漏了常數項。';steps=`公因式是 ${m(co(k)+'xy')}`;
+  }else if(kind==='br'){
+    const mm=ri(2,9),c=nz(-6,6),plus=Math.random()<.4;disp=`${mm}(a${sg(c)})${plus?'+':'-'}y(a${sg(c)})`;ans=`(a${sg(c)})(${mm}${plus?'+':'-'}y)`;hint=`兩項都有括號 ${m(`(a${sg(c)})`)}，把它當作公因式抽出來。`;steps=`公因式是 ${m(`(a${sg(c)})`)}`;
+  }else if(kind==='grp'){
+    const k=nz(-6,6),[a,b,c]=pick([['a','b','c'],['a','b','x'],['p','q','y']]);ans=`(${a}+${b})(${c}${sg(k)})`;disp=P.str(P.from(ans));
+    hint='四項：兩項一組，各組抽公因式，再抽出相同的括號。';steps=`${m(`${c}(${a}+${b})${sg(k)}(${a}+${b})`)}`;
+  }else if(kind==='dos'){
+    let a,b;do{a=ri(1,9);b=ri(2,9);}while(gcd(a,b)>1);const [u,w]=pick([['a','b'],['x','y'],['p','q']]);disp=`${co(a*a)}${u}^2-${b*b}${w}^2`;ans=`(${co(a)}${u}+${b}${w})(${co(a)}${u}-${b}${w})`;
+    hint='兩項相減，而且都是平方數 → 用平方差 a² − b² = (a + b)(a − b)。';steps=`${m(`(${co(a)}${u})^2-(${b}${w})^2`)}`;
+  }else if(kind==='ps'){
+    let a,k;do{a=ri(1,3);k=ri(2,9);}while(gcd(a,k)>1);const s=pick(['+','-']);ans=`(${co(a)}x${s}${k}y)^2`;disp=P.str(P.from(ans));
+    hint='頭、尾都是平方數，中間項 = ±2 × 頭 × 尾 → 完全平方。';steps=`${m(`(${co(a)}x)^2${s}2(${co(a)}x)(${k}y)+(${k}y)^2`)}`;
+  }else if(kind==='cfps'){
+    const k=ri(2,5),c=nz(-6,6),sign=pick([1,-1]);ans=`${sign<0?'-':''}${k}(a${sg(c)})^2`;disp=P.str(P.from(ans));
+    hint=`先抽公因式 ${sign<0?'−':''}${k}，括號內就是完全平方。`;steps=`${m(`${sign<0?'-':''}${k}(${P.str(P.from(`(a${sg(c)})^2`))})`)}`;
+  }else if(kind==='cfdos'){
+    const k=ri(2,5),c=ri(2,9);ans=`${k}(x+${c})(x-${c})`;disp=P.str(P.from(ans));hint=`先抽公因式 ${k}，括號內是平方差。`;steps=`${m(`${k}(x^2-${c*c})`)}`;
+  }else{
+    const p=ri(2,5),c=ri(1,5),plus=Math.random()<.4;disp=`${p}a(y-${c})${plus?'+':'-'}b(${c}-y)`;ans=`(y-${c})(${p}a${plus?'-':'+'}b)`;
+    hint=`注意 ${m(`(${c}-y)`)} = ${m(`-(y-${c})`)}，先把括號變成相同。`;steps=`${m(`${p}a(y-${c})${plus?'-':'+'}b(y-${c})`)}`;
+  }
+  const t=P.from(disp);
+  return mkFields({html:`因式分解 ${m(disp)}。`,hint,sol:`${m(disp)}<br>${steps.startsWith('公因式')?steps:'= '+steps}<br>= <b>${m(ans)}</b>`},
+    [{label:'答案',type:'expr',mode:'factor',target:t,ans}]);
+}
+function g_two(){
+  const p=ri(1,6),q=ri(1,6);
+  const a=`xy-${p}y-${q}x+${p*q}`,b=`(y-${q})^2-xy+${p}y+${q}x-${p*q}`;
+  const aa=`(x-${p})(y-${q})`,ba=`(y-${q})(y-x${p===q?'':sg(p-q)})`;
+  return mkFields({html:`(a) 因式分解 ${m(a)}。<br>(b) 利用 (a) 的結果，因式分解 ${m(b)}。`,
+    hint:`(a) 用分組分解。(b) 把後面四項寫成 ${m(`-(${a})`)}，再代入 (a) 的答案，然後抽出公共括號。`,
+    sol:`(a)　${m(a)} = ${m(`y(x-${p})-${q}(x-${p})`)} = <b>${m(aa)}</b><br>(b)　原式 = ${m(`(y-${q})^2-(${a})`)}<br>　　　　 = ${m(`(y-${q})^2-(x-${p})(y-${q})`)}<br>　　　　 = ${m(`(y-${q})[(y-${q})-(x-${p})]`)}<br>　　　　 = <b>${m(ba)}</b>`},
+    [{label:'(a)',type:'expr',mode:'factor',target:P.from(a),ans:aa},{label:'(b)',type:'expr',mode:'factor',target:P.from(b),ans:ba}]);
+}
+
+/* ======================= 課題三：相似三角形 ======================= */
+function drawTriPair(T1,T2,L1,L2,o){ // o: sides1,sides2 (labels per side index 0:01,1:12,2:20), angs1, angs2 (labels per vertex), arcs (n per vertex)
+  const [a,b]=layoutPair(T1,T2);let s=G.poly(a)+G.poly(b);
+  for(const [pts,L,sides,angs] of [[a,L1,o.sides1,o.angs1],[b,L2,o.sides2,o.angs2]]){
+    const c=G.cen(...pts);
+    for(let i=0;i<3;i++){
+      const P0=pts[i],P1=pts[(i+1)%3],P2=pts[(i+2)%3];
+      s+=G.vlab(P0,c,L[i]);
+      if(sides&&sides[i]!=null)s+=G.slab(P0,P1,c,sides[i],15,/[a-z]/.test(sides[i]));
+      if(angs&&angs[i])s+=G.mark(P0,P1,P2,{r:20,label:angs[i],lr:40});
+      if(o.arcs&&o.arcs[i])s+=G.mark(P0,P1,P2,{r:16,n:o.arcs[i]});
+    }
+  }
+  return G.svg(440,210,s);
+}
+function g_cond(){
+  const kind=pick(['AAA','SSS','SAS']);const base=pick(TRIPLES);const [L1,L2]=shuffle(LETTERS).slice(0,2);
+  const [d,n]=pick([[1,2],[2,3],[2,5],[3,4],[3,5]]);
+  const s1=base.map(x=>x*d),s2=base.map(x=>x*n);
+  const T1=xform(triFromSides(...s1),ri(-15,15),false),T2=xform(triFromSides(...s2),pick([ri(-40,40),180+ri(-30,30)]),Math.random()<.5);
+  const A=triAngles(...base).map(Math.round);A[2]=180-A[0]-A[1];
+  const o={};let sol;const t1=L1.join(''),t2=L2.join('');
+  const sideNames=(L)=>[L[0]+L[1],L[1]+L[2],L[2]+L[0]];const n1=sideNames(L1),n2=sideNames(L2);
+  if(kind==='SSS'){o.sides1=s1.map(String);o.sides2=s2.map(String);sol=`${fr(vv(n1[0]),vv(n2[0]))} = ${fr(s1[0],s2[0])} = ${fr(d,n)}，${fr(vv(n1[1]),vv(n2[1]))} = ${fr(s1[1],s2[1])} = ${fr(d,n)}，${fr(vv(n1[2]),vv(n2[2]))} = ${fr(s1[2],s2[2])} = ${fr(d,n)}<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>三邊成比例</b>）`;}
+  else if(kind==='SAS'){o.sides1=[String(s1[0]),null,String(s1[2])];o.sides2=[String(s2[0]),null,String(s2[2])];o.angs1=[A[0]+'°'];o.angs2=[A[0]+'°'];
+    sol=`${fr(vv(n1[0]),vv(n2[0]))} = ${fr(s1[0],s2[0])} = ${fr(d,n)}，${fr(vv(n1[2]),vv(n2[2]))} = ${fr(s1[2],s2[2])} = ${fr(d,n)}，而且夾角 ${ag(L1[0])} = ${ag(L2[0])} = ${A[0]}°<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>兩邊成比例且夾角相等</b>）`;}
+  else{o.angs1=[A[0]+'°',A[1]+'°'];o.angs2=[A[0]+'°',A[1]+'°'];sol=`${ag(L1[0])} = ${ag(L2[0])} = ${A[0]}°，${ag(L1[1])} = ${ag(L2[1])} = ${A[1]}°，第三對角也相等（△內角和）<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>AAA</b>）`;}
+  const names={AAA:'AAA',SSS:'三邊成比例',SAS:'兩邊成比例且夾角相等'};const trap=pick(['SAS','SSS','RHS','ASA']);
+  const opts=shuffle([names.AAA,names.SSS,names.SAS,trap]);
+  return mkChoice({html:`圖中，${tr(t1)} ~ ${tr(t2)}。它們相似的原因是？`,fig:drawTriPair(T1,T2,L1,L2,o),
+    hint:'看圖中給了甚麼：三個角？三條邊？還是兩條邊和它們的夾角？記住 SAS、SSS、RHS 是<b>全等</b>的條件。',sol},
+    opts,opts.indexOf(names[kind]),r=>['SAS','SSS','RHS','ASA'].includes(opts[r])?`${opts[r]} 是<b>全等</b>三角形的條件，不可以用來證明相似！`:'再看看圖中給了哪些資料。');
+}
+function g_order(){
+  const base=pick(TRIPLES);const [L1,L2]=shuffle(LETTERS).slice(0,2);const k=pick([1.4,1.6,1.8]);
+  const T1=xform(triFromSides(...base),ri(-10,10),false),T2=xform(triFromSides(...base.map(x=>x*k)),ri(0,359),Math.random()<.5);
+  const lab2=shuffle(L2);const o={arcs:[1,2,3]};
+  const correct=lab2.join('');const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(p=>p.map(i=>L2[i]).join(''));
+  const opts=shuffle([correct,...shuffle(perms.filter(p=>p!==correct)).slice(0,3)]);
+  return mkChoice({html:`圖中，相同弧線數目的角相等。完成：${tr(L1.join(''))} ~ △＿＿＿`,fig:drawTriPair(T1,T2,L1,lab2,o),
+    hint:'先找 1 條弧線的角，對應頂點寫在第一位；然後 2 條弧線、3 條弧線。',
+    sol:`${ag(L1[0])} 對應 ${ag(lab2[0])}（1 條弧線），${ag(L1[1])} 對應 ${ag(lab2[1])}（2 條弧線），${ag(L1[2])} 對應 ${ag(lab2[2])}（3 條弧線）<br>∴ ${tr(L1.join(''))} ~ <b>${tr(correct)}</b>`},
+    opts.map(x=>tr(x)),opts.indexOf(correct),'頂點要按對應次序寫：相等的角放在同一個位置。');
+}
+function g_side(){
+  const base=pick(TRIPLES);const [d,n]=pick([[1,2],[2,3],[2,4],[2,5],[3,4],[3,5],[3,6],[4,6]]);const [L1,L2]=shuffle(LETTERS).slice(0,2);
+  const s1=base.map(x=>x*d),s2=base.map(x=>x*n);
+  const T1=xform(triFromSides(...s1),ri(-8,8),false),T2=xform(triFromSides(...s2),ri(-25,25),Math.random()<.4);
+  const o={sides1:[String(s1[0]),String(s1[1]),'y'],sides2:[String(s2[0]),'x',String(s2[2])]};
+  const [A,B,C]=L1,[Pp,Q,Rr]=L2;const x=s2[1],y=s1[2];
+  return mkFields({html:`圖中，${tr(A+B+C)} ~ ${tr(Pp+Q+Rr)}。求 ${vv('x')} 和 ${vv('y')}。`,fig:drawTriPair(T1,T2,L1,L2,o),
+    hint:`寫比例式：${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(B+C),vv(Q+Rr))} = ${fr(vv(A+C),vv(Pp+Rr))}，上面放 ${tr(A+B+C)} 的邊，下面放對應邊。`,
+    sol:`${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(B+C),vv(Q+Rr))}　（相似△的對應邊）<br>${fr(s1[0],s2[0])} = ${fr(s1[1],vv('x'))}　⇒　<b>${vv('x')} = ${x}</b><br>${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(A+C),vv(Pp+Rr))}　（相似△的對應邊）<br>${fr(s1[0],s2[0])} = ${fr(vv('y'),s2[2])}　⇒　<b>${vv('y')} = ${y}</b>`},
+    [{label:'x',type:'number',target:x,ans:String(x)},{label:'y',type:'number',target:y,ans:String(y)}]);
+}
+function rtFig(withN){
+  const Q=[170,215],R=[300,215],Pp=[300,18],M=[(Q[0]+Pp[0])/2,(Q[1]+Pp[1])/2];
+  let s=G.poly([Pp,Q,R])+G.ln(M,R)+G.rmark(R,Q,Pp)+G.tick(M,Pp,2)+G.tick(M,R,2);
+  let N=null;
+  if(withN){const dx=R[0]-M[0],dy=R[1]-M[1],t=((Q[0]-M[0])*dx+(Q[1]-M[1])*dy)/(dx*dx+dy*dy);N=[M[0]+dx*t,M[1]+dy*t];s+=G.ln(Q,N)+G.rmark(N,Q,R);s+=G.tx(N[0]+14,N[1]-2,'N');}
+  s+=G.tx(312,20,'P')+G.tx(158,230,'Q')+G.tx(312,230,'R')+G.tx(M[0]-16,M[1]-4,'M');
+  return {svg:G.svg(340,240,s),Q,R,P:Pp,M,N};
+}
+function g_rtcalc(){
+  const [a,b]=pick([[5,4],[5,6],[10,8],[10,12],[10,14],[4,4],[5,5]]);const ans=b*b/(2*a);
+  const f=rtFig(true);
+  return mkFields({html:`圖中，${tr('PQR')} 是直角三角形，${ag('PRQ')} = 90°，${vv('MP')} = ${vv('MQ')} = ${vv('MR')}，${vv('QN')} ⊥ ${vv('MR')}，而且 ${tr('PQR')} ~ ${tr('QRN')}。<br>若 ${vv('MP')} = ${a} cm，${vv('QR')} = ${b} cm，求 ${vv('RN')}。`,fig:f.svg,
+    hint:`先求 ${vv('PQ')} = ${vv('MP')} + ${vv('MQ')}，再寫比例式 ${fr(vv('RN'),vv('QR'))} = ${fr(vv('QR'),vv('PQ'))}（對應邊）。`,
+    sol:`${vv('PQ')} = ${a} + ${a} = ${2*a} cm<br>${fr(vv('RN'),vv('QR'))} = ${fr(vv('QR'),vv('PQ'))}　（相似△的對應邊）<br>${fr(vv('RN'),b)} = ${fr(b,2*a)}　⇒　<b>${vv('RN')} = ${ans} cm</b>`},
+    [{label:'RN',type:'number',target:ans,ans:String(ans),unit:'cm'}]);
+}
+function g_proof(){
+  const T=pick(['alt','vert','comm','sss','rt','eqside','rtsim']);let fig,rows,html,pool;
+  const POOL=['已知','已證','公共角','對頂角','△內角和','等腰△底角','等角對邊相等','AAA','三邊成比例','兩邊成比例且夾角相等','SAS','RHS'];
+  const row=(st,reason)=>({st,reason});
+  const red=(a,b)=>{const g=gcd(a,b);return fr(a/g,b/g);};
+  if(T==='alt'){
+    const A=[30,170],B=[300,170],D=[150,170],C=[150,36];
+    fig=G.svg(330,200,G.poly([A,B,C])+G.ln(C,D)+G.rmark(C,A,B)+G.rmark(D,A,C)+G.mark(A,B,C,{r:22})+G.tx(20,188,'A')+G.tx(310,188,'B')+G.tx(150,26,'C')+G.tx(150,192,'D'));
+    html=`圖中，${ag('ACB')} = 90°，${vv('D')} 是 ${vv('AB')} 上的一點，使 ${vv('CD')} ⊥ ${vv('AB')}。證明 ${tr('ABC')} ~ ${tr('ACD')}。`;
+    rows=[row(`${ag('ACB')} = ${ag('ADC')} = 90°`,'已知'),row(`${ag('CAB')} = ${ag('DAC')}`,'公共角'),row(`${ag('ABC')} = ${ag('ACD')}`,'△內角和'),row(`∴ ${tr('ABC')} ~ ${tr('ACD')}`,'AAA')];
+  }else if(T==='vert'){
+    const a=ri(2,6),b=ri(2,6),k=pick([2,3]);const E=[160,100],A=[106.6,73],C=[266.8,154],B=[88.8,136],D=[302.4,28];
+    fig=G.svg(340,180,G.ln(A,C)+G.ln(B,D)+G.ln(A,B)+G.ln(C,D)+G.mark(E,A,B,{r:14})+G.mark(E,C,D,{r:14})+G.tx(98,66,'A')+G.tx(80,152,'B')+G.tx(278,168,'C')+G.tx(312,26,'D')+G.tx(160,126,'E')+G.tx(136,80,a,{size:15})+G.tx(222,142,k*a,{size:15})+G.tx(118,132,b,{size:15})+G.tx(236,54,k*b,{size:15}));
+    html=`圖中，${vv('AEC')} 和 ${vv('BED')} 都是直線。證明 ${tr('AEB')} ~ ${tr('CED')}。`;
+    rows=[row(`${fr(vv('AE'),vv('CE'))} = ${fr(a,k*a)} = ${fr(1,k)}，${fr(vv('BE'),vv('DE'))} = ${fr(b,k*b)} = ${fr(1,k)}`,null),row(`${ag('AEB')} = ${ag('CED')}`,'對頂角'),row(`∴ ${tr('AEB')} ~ ${tr('CED')}`,'兩邊成比例且夾角相等')];
+  }else if(T==='comm'){
+    const [pp,qq]=pick([[2,3],[3,4],[4,5],[5,6],[3,5]]);let u,v;do{u=ri(2,9);v=ri(2,9);}while(u===v);
+    const AE=(qq-pp)*u,ED=pp*u,BC=(qq-pp)*v,BD=qq*v;
+    const A=[70,28],B=[40,200],D=[340,200];const E=[A[0]+(D[0]-A[0])*AE/(AE+ED),A[1]+(D[1]-A[1])*AE/(AE+ED)];const C=[B[0]+(D[0]-B[0])*BC/BD,200];
+    fig=G.svg(380,225,G.ln(A,D)+G.ln(B,D)+G.ln(A,B)+G.ln(E,C)+G.mark(D,A,B,{r:30})+G.tx(64,20,'A')+G.tx(30,214,'B')+G.tx(352,214,'D')+G.tx(E[0]+4,E[1]-10,'E')+G.tx(C[0],218,'C')
+      +G.tx((A[0]+E[0])/2+10,(A[1]+E[1])/2-6,AE,{size:15})+G.tx((E[0]+D[0])/2+8,(E[1]+D[1])/2-8,ED,{size:15})+G.tx((B[0]+C[0])/2,192,BC,{size:15}));
+    html=`圖中，${vv('AED')} 和 ${vv('BCD')} 都是直線，${vv('AE')} = ${AE}，${vv('ED')} = ${ED}，${vv('BC')} = ${BC}，${vv('BD')} = ${BD}。證明 ${tr('DEC')} ~ ${tr('DAB')}。`;
+    rows=[row(`${fr(vv('DE'),vv('DA'))} = ${fr(ED,`${ED} + ${AE}`)} = ${red(ED,AE+ED)}`,null),row(`${fr(vv('DC'),vv('DB'))} = ${fr(`${BD} − ${BC}`,BD)} = ${red(BD-BC,BD)}`,null),row(`${ag('EDC')} = ${ag('ADB')}`,'公共角'),row(`∴ ${tr('DEC')} ~ ${tr('DAB')}`,'兩邊成比例且夾角相等')];
+  }else if(T==='rt'){
+    const [a0,b0]=pick([[5,12],[3,4],[4,7],[5,8],[3,7],[6,7]]);const [d,n]=pick([[1,2],[2,3],[1,3],[2,5]]);
+    const a1=a0*d,b1=b0*d,a2=a0*n,b2=b0*n;
+    const T1=xform(triFromSides(a1,Math.hypot(a1,b1),b1),0,false),T2=xform(triFromSides(a2,Math.hypot(a2,b2),b2),ri(-40,40)+90,Math.random()<.5);
+    const [pa,pb]=layoutPair(T1,T2);const c1=G.cen(...pa),c2=G.cen(...pb);
+    let sv=G.poly(pa)+G.poly(pb)+G.rmark(pa[0],pa[1],pa[2])+G.rmark(pb[0],pb[1],pb[2]);
+    ['S','T','R'].forEach((L,i)=>sv+=G.vlab(pa[i],c1,L));['V','U','W'].forEach((L,i)=>sv+=G.vlab(pb[i],c2,L));
+    sv+=G.slab(pa[0],pa[1],c1,String(a1))+G.slab(pa[2],pa[0],c1,String(b1))+G.slab(pb[0],pb[1],c2,String(a2))+G.slab(pb[2],pb[0],c2,String(b2));
+    fig=G.svg(440,210,sv);
+    html=`圖中，證明 ${tr('RST')} ~ ${tr('WVU')}。`;
+    rows=[row(`${fr(vv('ST'),vv('VU'))} = ${fr(a1,a2)} = ${red(a1,a2)}，${fr(vv('RS'),vv('WV'))} = ${fr(b1,b2)} = ${red(b1,b2)}`,null),row(`${ag('RST')} = ${ag('WVU')} = 90°`,'已知'),row(`∴ ${tr('RST')} ~ ${tr('WVU')}`,'兩邊成比例且夾角相等')];
+  }else{
+    const f=rtFig(T==='rtsim');fig=f.svg;
+    if(T==='eqside'){
+      html=`圖中，${tr('PQR')} 是直角三角形，${ag('PRQ')} = 90°。${vv('M')} 是 ${vv('PQ')} 上的一點，使 ${vv('MP')} = ${vv('MR')}。證明 ${vv('MQ')} = ${vv('MR')}。`;
+      rows=[row(`${ag('MRP')} = ${ag('MPR')}`,'等腰△底角'),row(`${ag('MQR')} = 180° − 90° − ${ag('MPR')} = 90° − ${ag('MPR')}`,'△內角和'),row(`${ag('MRQ')} = 90° − ${ag('MRP')}`,'已知'),row(`∴ ${ag('MQR')} = ${ag('MRQ')}`,null),row(`∴ ${vv('MQ')} = ${vv('MR')}`,'等角對邊相等')];
+    }else{
+      html=`圖中，${tr('PQR')} 是直角三角形，${ag('PRQ')} = 90°，${vv('M')} 是 ${vv('PQ')} 上的一點，而且已證 ${vv('MQ')} = ${vv('MR')}。${vv('N')} 是 ${vv('MR')} 上的一點，使 ${vv('QN')} ⊥ ${vv('MR')}。證明 ${tr('PQR')} ~ ${tr('QRN')}。`;
+      rows=[row(`${ag('PRQ')} = ${ag('QNR')} = 90°`,'已知'),row(`${ag('PQR')} = ${ag('QRN')}`,'等腰△底角'),row(`${ag('QPR')} = ${ag('RQN')}`,'△內角和'),row(`∴ ${tr('PQR')} ~ ${tr('QRN')}`,'AAA')];
+    }
+  }
+  const need=[...new Set(rows.filter(r=>r.reason).map(r=>r.reason))];
+  pool=shuffle([...need,...shuffle(POOL.filter(x=>!need.includes(x))).slice(0,Math.max(3,7-need.length))]);
+  return mkSelect({html:html+'<br><span class="small">為每一行選出正確的理由。</span>',fig,
+    hint:'「公共角」是兩個三角形共用的角；「對頂角」是兩直線相交時相對的角；兩條邊相等 → 等腰△底角；兩個角相等 → 等角對邊相等；最後一行寫結論的條件。',
+    sol:'<table class="pf">'+rows.map(r=>`<tr><td>${r.st}</td><td>${r.reason?'（'+r.reason+'）':''}</td></tr>`).join('')+'</table>'},
+    rows.map(r=>({st:r.st,ans:r.reason?pool.indexOf(r.reason):null})),pool);
+}
+
+/* ======================= 課題四：三角形及多邊形的角 ======================= */
+function angQ(html,fig,ans,reason,used,hint,sol){
+  const q=mkFields({html,fig,hint,sol},[{label:'x',type:'number',target:ans,ans:String(ans),unit:'°'}]);
+  q.reason=reasonQ(reason,used);return q;
+}
+function g_line(){
+  const O=[200,140];let s=G.ln([30,140],[370,140]);
+  if(Math.random()<.5){
+    let t;do{t=ri(35,145);}while(Math.abs(t-90)<8);const E=G.pt(O,130,t);s+=G.ln(O,E);
+    const leftUnknown=Math.random()<.5;const given=leftUnknown?t:180-t,x=180-given;
+    s+=G.mark(O,[370,140],E,{r:26,label:leftUnknown?t+'°':'x',unknown:!leftUnknown})+G.mark(O,E,[30,140],{r:26,label:leftUnknown?'x':(180-t)+'°',unknown:leftUnknown});
+    return angQ(`圖中，直線上有一條射線。求 ${vv('x')}。`,G.svg(400,170,s),x,R.line,[],'直線上的鄰角相加 = 180°。',`${vv('x')} + ${given}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${x}°</b>`);
+  }
+  let t1,t2;do{t1=ri(30,75);t2=t1+ri(40,80);}while(t2>150);
+  const angs=[t1,t2-t1,180-t2];const u=ri(0,2);const E1=G.pt(O,130,t1),E2=G.pt(O,130,t2);s+=G.ln(O,E1)+G.ln(O,E2);
+  const lab=i=>i===u?'x':angs[i]+'°';
+  s+=G.mark(O,[370,140],E1,{r:28,label:lab(0),unknown:u===0})+G.mark(O,E1,E2,{r:28,label:lab(1),unknown:u===1})+G.mark(O,E2,[30,140],{r:28,label:lab(2),unknown:u===2});
+  const known=angs.filter((_,i)=>i!==u);
+  return angQ(`圖中，兩條射線由直線上的同一點出發。求 ${vv('x')}。`,G.svg(400,170,s),angs[u],R.line,[],'直線上的鄰角相加 = 180°。',`${vv('x')} + ${known[0]}° + ${known[1]}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${angs[u]}°</b>`);
+}
+function g_point(){
+  let a,b,x;do{a=ri(95,150);b=ri(80,140);x=360-a-b;}while(x<70||x>170);
+  const O=[200,130],d0=ri(0,40);const E0=G.pt(O,110,d0),E1=G.pt(O,110,d0+a),E2=G.pt(O,110,d0+a+b);
+  let s=G.ln(O,E0)+G.ln(O,E1)+G.ln(O,E2)+G.mark(O,E0,E1,{r:24,label:a+'°'})+G.mark(O,E1,E2,{r:24,label:b+'°'})+G.mark(O,E2,E0,{r:24,label:'x',unknown:true});
+  return angQ(`圖中，三條直線段由同一點出發。求 ${vv('x')}。`,G.svg(400,260,s),x,R.pt,[],'圍繞一點的角加起來 = 360°。',`${vv('x')} + ${a}° + ${b}° = 360°　（同頂角）<br>${vv('x')} = <b>${x}°</b>`);
+}
+function g_vert(){
+  let t;do{t=ri(40,140);}while(Math.abs(t-90)<10);const phi=ri(-15,15),O=[200,120];
+  const dirs=[phi,phi+t,phi+180,phi+180+t].map(d=>G.pt(O,140,d));let s=G.ln(dirs[0],dirs[2])+G.ln(dirs[1],dirs[3]);
+  const sizes=[t,180-t,t,180-t];const u=pick([1,2,3]);
+  s+=G.mark(O,dirs[0],dirs[1],{r:24,label:t+'°'})+G.mark(O,dirs[u],dirs[(u+1)%4],{r:24,label:'x',unknown:true});
+  const x=sizes[u];const isVert=u===2;
+  return angQ(`圖中，兩條直線相交。求 ${vv('x')}。`,G.svg(400,240,s),x,isVert?R.vert:R.line,isVert?[R.line]:[R.vert],
+    isVert?'兩直線相交，相對的角相等。':'這兩個角在同一條直線上，相加 = 180°。',
+    isVert?`${vv('x')} = <b>${t}°</b>　（對頂角）`:`${vv('x')} + ${t}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${x}°</b>`);
+}
+function g_par(){
+  const th=pick([ri(50,75),ri(105,130)]);const yT=70,yB=200;const Pp=[th<90?235:165,yT];
+  const L=(yB-yT)/Math.sin(th*Math.PI/180);const Q=G.pt(Pp,L,th+180);const top=G.pt(Pp,55,th),bot=G.pt(Q,55,th+180);
+  let s=G.ln([30,yT],[370,yT])+G.ln([30,yB],[370,yB])+G.ln(top,bot)+G.chev([30,yT],[370,yT],.12)+G.chev([30,yB],[370,yB],.12);
+  s+=G.tx(18,yT+6,'A')+G.tx(382,yT+6,'B')+G.tx(18,yB+6,'C')+G.tx(382,yB+6,'D');
+  const type=pick(['corr','alt','coint']);let ts,bs;
+  if(type==='corr'){ts=ri(0,3);bs=ts;}else if(type==='alt'){ts=pick([2,3]);bs=ts===2?0:1;}else{ts=pick([2,3]);bs=ts===2?1:0;}
+  const size=i=>i%2===0?th:180-th;const secRay=(c,i)=>{const d=[0,th,180,180+th][i];return [G.pt(c,60,d),G.pt(c,60,d+size(i))];};
+  const given=size(ts);const x=type==='coint'?180-given:given;
+  const [a1,a2]=secRay(Pp,ts),[b1,b2]=secRay(Q,bs);
+  s+=G.mark(Pp,a1,a2,{r:22,label:given+'°'})+G.mark(Q,b1,b2,{r:22,label:'x',unknown:true});
+  const rs={corr:R.corr,alt:R.alt,coint:R.coint}[type];const nm={corr:'同位角（F 形）',alt:'錯角（Z 形）',coint:'同旁內角（C 形）'}[type];
+  return angQ(`圖中，${vv('AB')} // ${vv('CD')}。求 ${vv('x')}。`,G.svg(400,260,s),x,rs,[],'先判斷兩個角是同位角（F 形）、錯角（Z 形）還是同旁內角（C 形）。',
+    type==='coint'?`${vv('x')} + ${given}° = 180°　（${rs}）<br>${vv('x')} = <b>${x}°</b>`:`${vv('x')} = <b>${x}°</b>　（${rs}）<br><span class="small">這兩個角是${nm}。</span>`);
+}
+function triPts(b,c){ // angles at B and C (deg) → math coords
+  const B=[0,0],C=[10,0];const a=b*Math.PI/180;const BA=10*Math.sin(c*Math.PI/180)/Math.sin((b+c)*Math.PI/180);return {A:[BA*Math.cos(a),BA*Math.sin(a)],B,C};
+}
+function g_tri(){
+  let a,b,c;do{b=ri(30,85);c=ri(30,85);a=180-b-c;}while(a<25);
+  const u=ri(0,2);const vals=[a,b,c];const p=G.fit(triPts(b,c),400,230,40);const cn=G.cen(p.A,p.B,p.C);
+  const lab=i=>i===u?'x':vals[i]+'°';
+  let s=G.poly([p.A,p.B,p.C])+G.vlab(p.A,cn,'A')+G.vlab(p.B,cn,'B')+G.vlab(p.C,cn,'C');
+  s+=G.mark(p.A,p.B,p.C,{r:22,label:lab(0),unknown:u===0})+G.mark(p.B,p.C,p.A,{r:22,label:lab(1),unknown:u===1})+G.mark(p.C,p.A,p.B,{r:22,label:lab(2),unknown:u===2});
+  const known=vals.filter((_,i)=>i!==u);
+  return angQ(`求 ${vv('x')}。`,G.svg(400,230,s),vals[u],R.tri,[],'三角形三個內角相加 = 180°。',`${vv('x')} + ${known[0]}° + ${known[1]}° = 180°　（△內角和）<br>${vv('x')} = <b>${vals[u]}°</b>`);
+}
+function g_ext(){
+  let a,b,c;do{a=ri(35,80);b=ri(35,80);c=180-a-b;}while(c<30);
+  const pm=triPts(b,c);pm.D=[14.5,0];const p=G.fit(pm,420,220,36);const cn=G.cen(p.A,p.B,p.C);const askB=Math.random()<.35;const ext=a+b;
+  let s=G.poly([p.A,p.B,p.C])+G.ln(p.C,p.D)+G.vlab(p.A,cn,'A')+G.vlab(p.B,cn,'B')+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+12,p.D[1]+6,'D');
+  s+=G.mark(p.A,p.B,p.C,{r:22,label:a+'°'})+G.mark(p.B,p.C,p.A,{r:22,label:askB?'x':b+'°',unknown:askB})+G.mark(p.C,p.D,p.A,{r:22,label:askB?ext+'°':'x',unknown:!askB});
+  return angQ(`圖中，${vv('BCD')} 是直線。求 ${vv('x')}。`,G.svg(420,220,s),askB?b:ext,R.ext,[],'三角形的外角 = 兩個內對角之和。',
+    askB?`${ext}° = ${vv('x')} + ${a}°　（△的外角）<br>${vv('x')} = <b>${b}°</b>`:`${vv('x')} = ${a}° + ${b}°　（△的外角）<br>${vv('x')} = <b>${ext}°</b>`);
+}
+function g_isos(){
+  const apex=2*ri(15,50);const base=(180-apex)/2;const v=ri(1,3);
+  const h=Math.tan(base*Math.PI/180);const pm={A:[1,h],B:[0,0],C:[2,0]};if(v===2)pm.D=[2.8,0];
+  const p=G.fit(pm,400,240,v===2?48:40);const cn=G.cen(p.A,p.B,p.C);
+  let s=G.poly([p.A,p.B,p.C])+G.tick(p.A,p.B)+G.tick(p.A,p.C)+G.vlab(p.B,cn,'B');
+  if(v===2){s+=G.ln(p.C,p.D)+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+12,p.D[1]+6,'D')+G.tx(p.A[0]-20,p.A[1]+4,'A');}else s+=G.vlab(p.C,cn,'C')+G.vlab(p.A,cn,'A');
+  if(v===1){s+=G.mark(p.A,p.B,p.C,{r:22,label:apex+'°'})+G.mark(p.B,p.C,p.A,{r:22,label:'x',unknown:true});
+    return angQ(`圖中，${vv('AB')} = ${vv('AC')}。求 ${vv('x')}。`,G.svg(400,240,s),base,R.isos,[R.tri],'兩腰相等 → 兩個底角相等，再用 △內角和。',
+      `${ag('ABC')} = ${ag('ACB')} = ${vv('x')}　（等腰△底角）<br>${vv('x')} + ${vv('x')} + ${apex}° = 180°　（△內角和）<br>${vv('x')} = <b>${base}°</b>`);}
+  if(v===3){s+=G.mark(p.B,p.C,p.A,{r:22,label:base+'°'})+G.mark(p.A,p.B,p.C,{r:22,label:'x',unknown:true});
+    return angQ(`圖中，${vv('AB')} = ${vv('AC')}。求 ${vv('x')}。`,G.svg(400,240,s),apex,R.isos,[R.tri],'兩腰相等 → 兩個底角相等，再用 △內角和。',
+      `${ag('ACB')} = ${ag('ABC')} = ${base}°　（等腰△底角）<br>${vv('x')} + ${base}° + ${base}° = 180°　（△內角和）<br>${vv('x')} = <b>${apex}°</b>`);}
+  s+=G.mark(p.A,p.B,p.C,{r:13,reflex:true,label:(360-apex)+'°',lr:30})+G.mark(p.C,p.D,p.A,{r:20,label:'x',unknown:true});
+  const x=180-base;
+  return angQ(`圖中，${vv('BCD')} 是直線，${vv('AB')} = ${vv('AC')}，${vv('A')} 處的優角是 ${360-apex}°。求 ${vv('x')}。`,G.svg(400,240,s),x,R.pt,[R.isos,R.tri,R.line,R.ext],
+    '先用 360° 減去優角，得出 ∠BAC（同頂角）；再用等腰△底角。',
+    `${ag('BAC')} = 360° − ${360-apex}° = ${apex}°　（同頂角）<br>${ag('ACB')} = (180° − ${apex}°) ÷ 2 = ${base}°　（等腰△底角，△內角和）<br>${vv('x')} = 180° − ${base}° = <b>${x}°</b>　（直線上的鄰角）`);
+}
+function g_equil(){
+  const a=ri(25,95);const x=120-a;const B=[0,0];const C=[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];const A=[Math.cos((a+60)*Math.PI/180),Math.sin((a+60)*Math.PI/180)];
+  const p=G.fit({A,B,C,D:[-1.3,0],E:[1.3,0]},420,220,30);
+  let s=G.ln(p.D,p.E)+G.poly([p.A,p.B,p.C])+G.tick(p.A,p.B,2)+G.tick(p.B,p.C,2)+G.tick(p.A,p.C,2);
+  s+=G.tx(p.A[0]-6,p.A[1]-10,'A')+G.tx(p.C[0]+12,p.C[1]-6,'C')+G.tx(p.B[0],p.B[1]+22,'B')+G.tx(p.D[0]-12,p.D[1]+6,'D')+G.tx(p.E[0]+12,p.E[1]+6,'E');
+  s+=G.mark(p.B,p.E,p.C,{r:30,label:a+'°'})+G.mark(p.B,p.A,p.D,{r:30,label:'x',unknown:true});
+  return angQ(`圖中，${tr('ABC')} 是等邊三角形，${vv('DBE')} 是直線。求 ${vv('x')}。`,G.svg(420,220,s),x,R.equil,[R.line],'等邊三角形每個角 = 60°，再用直線上的鄰角。',
+    `${ag('ABC')} = 60°　（等邊△性質）<br>${vv('x')} + 60° + ${a}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${x}°</b>`);
+}
+function g_isoprop(){
+  const a=ri(25,55),BD=ri(6,24),BC=2*BD,AB=Math.round(BD/Math.sin(a*Math.PI/180));
+  const p=G.fit({A:[0,BD/Math.tan(a*Math.PI/180)],B:[-BD,0],C:[BD,0],D:[0,0]},400,230,40);
+  let s=G.poly([p.A,p.B,p.C])+G.ln(p.A,p.D)+G.tick(p.A,p.B)+G.tick(p.A,p.C)+G.mark(p.A,p.B,p.D,{r:30,label:a+'°',lr:46})+G.mark(p.A,p.D,p.C,{r:30,label:a+'°',lr:46})+G.mark(p.D,p.C,p.A,{r:18,label:'x',unknown:true});
+  s+=G.tx(p.A[0],p.A[1]-10,'A')+G.tx(p.B[0]-12,p.B[1]+6,'B')+G.tx(p.C[0]+12,p.C[1]+6,'C')+G.tx(p.D[0],p.D[1]+22,'D')+G.slab(p.A,p.B,G.cen(p.A,p.B,p.C),AB+' cm')+G.slab(p.A,p.C,G.cen(p.A,p.B,p.C),AB+' cm')+G.tx((p.B[0]+p.D[0])/2,p.D[1]-8,'y cm',{unknown:true,size:15});
+  const q=mkFields({html:`圖中，${vv('AB')} = ${vv('AC')}，${vv('AD')} 平分 ${ag('BAC')}，${vv('BC')} = ${BC} cm。求 ${vv('x')} 和 ${vv('y')}。`,fig:G.svg(400,250,s),
+    hint:'等腰三角形頂角的平分線垂直平分底邊。',
+    sol:`${vv('x')} = <b>90°</b>　（等腰△性質）<br>${vv('y')} = ${BC} ÷ 2 = <b>${BD}</b>　（等腰△性質）`},
+    [{label:'x',type:'number',target:90,ans:'90',unit:'°'},{label:'y',type:'number',target:BD,ans:String(BD),unit:'cm'}]);
+  q.reason=reasonQ(R.isoprop,[]);return q;
+}
+function g_partri(){
+  const iso=Math.random()<.6;let b,g,a;
+  if(iso){b=ri(55,75);g=180-2*b;a=b;}else{do{b=ri(45,75);g=ri(35,70);a=180-b-g;}while(a<35||a===b);}
+  const BC=ri(5,15);
+  const BCl=Math.sin(a*Math.PI/180)/Math.sin(g*Math.PI/180);const pm={B:[0,0],A:[Math.cos(b*Math.PI/180),Math.sin(b*Math.PI/180)],C:[BCl,0]};
+  pm.D=[BCl+.75*Math.cos(b*Math.PI/180),.75*Math.sin(b*Math.PI/180)];pm.E=[Math.max(BCl+1,pm.D[0]+.3),0];
+  const p=G.fit(pm,420,230,34);
+  let s=G.ln(p.B,p.E)+G.ln(p.B,p.A)+G.ln(p.A,p.C)+G.ln(p.C,p.D)+G.chev(p.B,p.A,.55)+G.chev(p.C,p.D,.6);
+  s+=G.mark(p.A,p.B,p.C,{r:20,label:'x',unknown:true})+G.mark(p.C,p.A,p.B,{r:18,label:g+'°'})+G.mark(p.C,p.D,p.A,{r:28,label:'m',unknown:true})+G.mark(p.C,p.E,p.D,{r:22,label:b+'°'});
+  s+=G.tx(p.A[0]-4,p.A[1]-10,'A')+G.tx(p.B[0]-10,p.B[1]+18,'B')+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+8,p.D[1]-8,'D')+G.tx(p.E[0]+10,p.E[1]+6,'E')+G.tx((p.B[0]+p.C[0])/2,p.B[1]+20,BC,{size:15});
+  if(iso)s+=G.tx((p.A[0]+p.C[0])/2+12,(p.A[1]+p.C[1])/2,'y',{unknown:true});
+  const m_=180-b-g;
+  const fields=[{label:'m',type:'number',target:m_,ans:String(m_),unit:'°'},{label:'x',type:'number',target:a,ans:String(a),unit:'°'}];
+  if(iso)fields.push({label:'y',type:'number',target:BC,ans:String(BC)});
+  const q=mkFields({html:`圖中，${vv('BCE')} 是直線，${vv('AB')} // ${vv('CD')}${iso?`，${vv('BC')} = ${BC}`:''}。求 ${vv('m')}${iso?`、${vv('x')} 及 ${vv('y')}`:` 及 ${vv('x')}`}。`,fig:G.svg(420,250,s),
+    hint:`${vv('m')}：直線上的鄰角。${vv('x')}：先用同位角求 ${ag('ABC')}，再用 △內角和。${iso?`${vv('y')}：如果兩個角相等，對邊也相等。`:''}`,
+    sol:`${vv('m')} + ${g}° + ${b}° = 180°　（直線上的鄰角）　⇒　<b>${vv('m')} = ${m_}°</b><br>${ag('ABC')} = ${b}°　（同位角，${vv('AB')} // ${vv('CD')}）<br>${vv('x')} + ${b}° + ${g}° = 180°　（△內角和）　⇒　<b>${vv('x')} = ${a}°</b>${iso?`<br>∵ ${ag('BAC')} = ${ag('ABC')} = ${b}°<br>∴ ${vv('y')} = ${vv('AC')} = ${vv('BC')} = <b>${BC}</b>　（等角對邊相等）`:''}`},fields);
+  q.reason=reasonQ(iso?R.eqside:R.corr,iso?[R.corr,R.line,R.tri]:[R.line,R.tri]);return q;
+}
+const CN={3:'三',4:'四',5:'五',6:'六',8:'八',9:'九',10:'十',12:'十二',15:'十五',18:'十八',20:'二十',24:'二十四',30:'三十',36:'三十六'};
+function g_reg(){
+  const n=pick([5,6,8,9,10,12,15,18,20,24,30,36]);const ext=360/n,int=180-ext,sum=(n-2)*180;const v=ri(1,4);
+  const one=(html,ans,lab,unit,reason,used,hint,sol)=>{const q=mkFields({html,hint,sol},[{label:lab,type:'number',target:ans,ans:String(ans),unit}]);q.reason=reasonQ(reason,used);return q;};
+  if(v===1)return one(`一個正多邊形的每個內角是 ${int}°。求它的邊數。`,n,'邊數','',R.polyex,[R.line],'先計每個外角 = 180° − 內角，再用 360° ÷ 外角。',`每個外角 = 180° − ${int}° = ${ext}°　（直線上的鄰角）<br>邊數 = 360° ÷ ${ext}° = <b>${n}</b>　（多邊形外角和）`);
+  if(v===2)return one(`求一個正${CN[n]}邊形的內角和。`,sum,'內角和','°',R.polyin,[],'內角和 = (n − 2) × 180°。',`內角和 = (${n} − 2) × 180° = <b>${sum}°</b>　（多邊形內角和）`);
+  if(v===3)return one(`求一個正${CN[n]}邊形的每個外角。`,ext,'外角','°',R.polyex,[],'外角和 = 360°，正多邊形每個外角都相等。',`每個外角 = 360° ÷ ${n} = <b>${ext}°</b>　（多邊形外角和）`);
+  return one(`一個正 ${vv('n')} 邊形的內角和是 ${sum}°。求 ${vv('n')}。`,n,'n','',R.polyin,[],'(n − 2) × 180° = 內角和，解方程。',`(${vv('n')} − 2) × 180° = ${sum}°　（多邊形內角和）<br>${vv('n')} − 2 = ${n-2}　⇒　<b>${vv('n')} = ${n}</b>`);
+}
+function g_regmc(){
+  const n=pick([9,10,12,15,18,20,24]);const ext=360/n,int=180-ext,sum=(n-2)*180;
+  const T=[`${vv('n')} 的值為 ${n}。`,`該多邊形的每一外角均為 ${ext}°。`,`該多邊形的每一內角均為 ${int}°。`,'該多邊形的外角和為 360°。'];
+  const F=[`${vv('n')} 的值為 ${n+2}。`,`${vv('n')} 的值為 ${n-2}。`,`該多邊形的外角和為 ${sum}°。`,`該多邊形的每一內角均為 ${int-10}°。`,`該多邊形的每一外角均為 ${ext+10}°。`,`該多邊形的外角和為 ${int}°。`];
+  const t=pick(T);const opts=shuffle([t,...shuffle(F).slice(0,3)]);
+  return mkChoice({html:`若一個正 ${vv('n')} 邊形的內角和為 ${sum}°，下列哪一項正確？`,
+    hint:'先由 (n − 2) × 180° = 內角和 求 n，再計每個外角 = 360° ÷ n。外角和永遠是 360°。',
+    sol:`(${vv('n')} − 2) × 180° = ${sum}°　⇒　${vv('n')} = ${n}<br>每一外角 = 360° ÷ ${n} = ${ext}°；每一內角 = 180° − ${ext}° = ${int}°；外角和 = 360°<br>∴ 正確的是：<b>${t}</b>`},
+    opts,opts.indexOf(t),'先求 n，再逐項檢查。記住：外角和永遠是 360°。');
+}
+function g_polyx(){
+  if(Math.random()<.5){
+    const n=pick([5,6]);const S=(n-2)*180;let angs,x;
+    do{angs=Array.from({length:n-1},()=>ri(9,15)*10+pick([0,0,5]));x=S-angs.reduce((a,b)=>a+b,0);}while(x<80||x>170);
+    const names='ABCDEF'.slice(0,n).split('');const ui=ri(0,n-1);let i=0;
+    const list=names.map((L,k)=>k===ui?`${ag(L)} = ${vv('x')}`:`${ag(L)} = ${angs[i++]}°`).join('，');
+    const q=mkFields({html:`${CN[n]}邊形 ${vv(names.join(''))} 中，${list}。求 ${vv('x')}。`,hint:'n 邊形內角和 = (n − 2) × 180°。',
+      sol:`內角和 = (${n} − 2) × 180° = ${S}°　（多邊形內角和）<br>${angs.join('° + ')}° + ${vv('x')} = ${S}°<br>${vv('x')} = <b>${x}°</b>`},[{label:'x',type:'number',target:x,ans:String(x),unit:'°'}]);
+    q.reason=reasonQ(R.polyin,[]);return q;
+  }
+  const n=pick([4,5]);let angs,y;do{angs=Array.from({length:n-1},()=>ri(50,110));y=360-angs.reduce((a,b)=>a+b,0);}while(y<40||y>120);
+  const q=mkFields({html:`一個${CN[n]}邊形的${CN[n]}個外角分別是 ${angs.join('°、')}° 和 ${vv('y')}。求 ${vv('y')}。`,hint:'任何多邊形的外角和 = 360°。',
+    sol:`${angs.join('° + ')}° + ${vv('y')} = 360°　（多邊形外角和）<br>${vv('y')} = <b>${y}°</b>`},[{label:'y',type:'number',target:y,ans:String(y),unit:'°'}]);
+  q.reason=reasonQ(R.polyex,[]);return q;
+}
+
+/* ======================= 題型目錄 ======================= */
+const TOPICS=[
+  {name:'恆等式',color:'var(--t0)'},
+  {name:'展開及因式分解',color:'var(--t1)'},
+  {name:'相似三角形',color:'var(--t2)'},
+  {name:'三角形及多邊形的角',color:'var(--t3)'}
+];
+const GENS=[
+  {t:0,id:'idj',name:'判斷是否恆等式',f:g_idj},{t:0,id:'idc1',name:'比較係數（一）',f:g_idc1},{t:0,id:'idc2',name:'比較係數（二）',f:g_idc2},{t:0,id:'idp',name:'證明恆等式',f:g_idp},
+  {t:1,id:'eof',name:'展開還是因式分解',f:g_eof},{t:1,id:'match',name:'恆等式配對',f:g_match},{t:1,id:'exp',name:'展開',f:g_exp},{t:1,id:'fac',name:'因式分解',f:g_fac},{t:1,id:'two',name:'利用上一部的結果',f:g_two},
+  {t:2,id:'cond',name:'相似的條件',f:g_cond},{t:2,id:'order',name:'頂點次序',f:g_order},{t:2,id:'side',name:'求未知邊',f:g_side},{t:2,id:'proof',name:'證明題理由',f:g_proof},{t:2,id:'rtcalc',name:'直角三角形求邊',f:g_rtcalc},
+  {t:3,id:'line',name:'直線上的鄰角',f:g_line},{t:3,id:'point',name:'同頂角',f:g_point},{t:3,id:'vert',name:'對頂角',f:g_vert},{t:3,id:'par',name:'平行線',f:g_par},{t:3,id:'tri',name:'△內角和',f:g_tri},{t:3,id:'ext',name:'△的外角',f:g_ext},{t:3,id:'isos',name:'等腰三角形',f:g_isos},{t:3,id:'equil',name:'等邊三角形',f:g_equil},{t:3,id:'isoprop',name:'頂角平分線',f:g_isoprop},{t:3,id:'partri',name:'平行線＋三角形',f:g_partri},{t:3,id:'reg',name:'正多邊形',f:g_reg},{t:3,id:'regmc',name:'多邊形選擇題',f:g_regmc},{t:3,id:'polyx',name:'多邊形求未知數',f:g_polyx}
+];
+function makeQ(gen){const q=gen.f();q.t=gen.t;q.name=gen.name;q.gid=gen.id;return q;}
+
+/* ======================= 重點溫習及公式 ======================= */
+const REVIEW=[
+`<div class="must"><b>必背</b><ul><li>恆等式：對<b>所有</b>數值都成立，用「≡」。</li><li>證明：由左方化簡，直至得出右方。</li><li>判斷：左右兩邊<b>分開</b>展開再比較，最後寫結論。</li><li>比較係數：${m('x^2')} 項、${m('x')} 項、常數項逐項比較。</li></ul></div>
+<div class="trap"><b>⚠ 常見失分位</b><ul><li>不要把兩邊「搬來搬去」當方程解。</li><li>係數要連正負號：${m('12x^2-5x+2≡Ax^2+Bx+C')} ⇒ ${vv('B')} = −5。</li><li>沒有出現的項，係數是 0。</li></ul></div>`,
+`<div class="must"><b>必背</b><table class="tb"><tr><td>和的平方</td><td>${m('(a+b)^2≡a^2+2ab+b^2')}</td></tr><tr><td>差的平方</td><td>${m('(a-b)^2≡a^2-2ab+b^2')}</td></tr><tr><td>平方差</td><td>${m('(a+b)(a-b)≡a^2-b^2')}</td></tr></table>
+因式分解次序：① 抽公因式（含負號）→ ② 抽公共括號 → ③ 分組分解（4 項）→ ④ 平方差（2 項）→ ⑤ 完全平方（3 項）→ ⑥ 檢查</div>
+<div class="trap"><b>⚠ 常見失分位</b><ul><li>${m('(a+b)^2≠a^2+b^2')}，一定有中間項。</li><li>${m('(3x)^2=9x^2')}，係數也要平方。</li><li>${m('(1-y)=-(y-1)')}：括號次序相反時先抽負號。</li><li>公因式要抽<b>盡</b>：${m('3ax-6bx-9cx')} 要抽 ${m('3x')}。</li></ul></div>`,
+`<div class="must"><b>必背</b><ul><li>相似：對應角相等，對應邊成比例；頂點按對應次序寫。</li><li>相似條件：<b>AAA</b>／<b>三邊成比例</b>／<b>兩邊成比例且夾角相等</b></li><li>求邊：${fr(vv('AB'),vv('PQ'))} = ${fr(vv('BC'),vv('QR'))} = ${fr(vv('AC'),vv('PR'))}　（相似△的對應邊）</li></ul></div>
+<div class="trap"><b>⚠ 常見失分位</b><ul><li>SSS、SAS、ASA、AAS、RHS 是<b>全等</b>條件，不可用來證明相似。</li><li>比例式：同一個三角形的邊放在同一層。</li><li>「兩邊成比例」一定要配<b>夾角</b>相等。</li></ul></div>`,
+`<div class="must"><b>必背</b><table class="tb"><tr><td>直線上的角 = 180°</td><td>（直線上的鄰角）</td></tr><tr><td>一點上的角 = 360°</td><td>（同頂角）</td></tr><tr><td>相交直線相對的角</td><td>（對頂角）</td></tr><tr><td>F 形／Z 形／C 形</td><td>（同位角／錯角／同旁內角，AB // CD）</td></tr><tr><td>三角形三角 = 180°</td><td>（△內角和）</td></tr><tr><td>外角 = 兩內對角之和</td><td>（△的外角）</td></tr><tr><td>兩腰相等 ⇒ 底角相等</td><td>（等腰△底角）</td></tr><tr><td>等邊△每角 60°</td><td>（等邊△性質）</td></tr><tr><td>內角和 (n − 2) × 180°</td><td>（多邊形內角和）</td></tr><tr><td>外角和 360°</td><td>（多邊形外角和）</td></tr></table></div>
+<div class="trap"><b>⚠ 常見失分位</b><ul><li>由內角求邊數：先計外角（180° − 內角），再 360° ÷ 外角。</li><li>外角和<b>永遠</b>是 360°。</li><li>有優角（大於 180°）時，先用 360° 減去（同頂角）。</li></ul></div>`
+];
+const FORMULAS=[
+  {name:'恆等式',items:[['恆等式用甚麼符號？','≡（三條橫線）'],['恆等式和方程有甚麼分別？','恆等式對所有數值都成立；方程只對某些數值成立'],['怎樣證明恆等式？','由左方開始化簡，直至得出右方'],['怎樣判斷是否恆等式？','左方、右方分開展開化簡再比較，最後寫結論'],['怎樣用比較係數求常數？',`兩邊展開，${m('x^2')} 項、${m('x')} 項、常數項的係數逐一相等（連正負號）`]]},
+  {name:'展開及因式分解',items:[[m('(a+b)^2≡?'),m('a^2+2ab+b^2')],[m('(a-b)^2≡?'),m('a^2-2ab+b^2')],[m('(a+b)(a-b)≡?'),m('a^2-b^2')],[m('(a+b)(c+d)≡?'),m('ac+ad+bc+bd')],['展開 vs 因式分解','展開：積 → 和；因式分解：和 → 積'],['因式分解的次序','抽公因式 → 抽公共括號 → 分組 → 平方差 → 完全平方 → 檢查'],[m('(1-y)=?'),m('-(y-1)')]]},
+  {name:'相似三角形',items:[['相似三角形的特點','對應角相等，對應邊成比例'],['證明相似的三個條件','AAA／三邊成比例／兩邊成比例且夾角相等'],['哪些是全等條件（不可用於相似）？','SSS、SAS、ASA、AAS、RHS'],[`${tr('ABC')} ~ ${tr('PQR')} 的比例式`,`${fr(vv('AB'),vv('PQ'))} = ${fr(vv('BC'),vv('QR'))} = ${fr(vv('AC'),vv('PR'))}`],['求邊時寫的理由','（相似△的對應邊）'],['求角時寫的理由','（相似△的對應角）']]},
+  {name:'三角形及多邊形的角',items:[['直線上的鄰角之和','180°（直線上的鄰角）'],['一點上（同頂角）的角之和','360°（同頂角）'],['兩直線相交，相對的角','相等（對頂角）'],['平行線 F 形的角','相等（同位角，AB // CD）'],['平行線 Z 形的角','相等（錯角，AB // CD）'],['平行線 C 形的角','相加 = 180°（同旁內角，AB // CD）'],['三角形內角和','180°（△內角和）'],['三角形的外角','= 兩個內對角之和（△的外角）'],['等腰三角形的底角','相等（等腰△底角）'],['兩角相等 ⇒ ?','對邊相等（等角對邊相等）'],['等邊三角形每個角','60°（等邊△性質）'],['n 邊形內角和','(n − 2) × 180°（多邊形內角和）'],['多邊形外角和','360°（多邊形外角和）'],['正 n 邊形每個外角','360° ÷ n'],['由每個外角求邊數','n = 360° ÷ 每個外角']]}
+];
+
+/* ======================= 儲存 ======================= */
+const KEY='mkss-f2-math-review-v1';
+function freshStore(){return {t:TOPICS.map(()=>({c:0,a:0})),stars:0,best:null,badges:{},quickBest:0,maxStreak:0,reveal:0};}
+let store=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.t)&&s.t.length===4)return Object.assign(freshStore(),s);}catch(e){}return freshStore();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+const TARGET=20;
+let streak=0;
+function updateStat(){document.getElementById('stat').innerHTML=`⭐ ${store.stars}　🔥 ${streak}`;}
+const LEVELS=[[0,'數學新手','🌱'],[15,'公式學徒','📗'],[40,'解題能手','✏️'],[80,'幾何高手','📐'],[130,'代數達人','🧮'],[200,'考試大師','🏆'],[300,'傳說級數學家','🐉']];
+function levelOf(st){let i=0;while(i+1<LEVELS.length&&st>=LEVELS[i+1][0])i++;const cur=LEVELS[i],nx=LEVELS[i+1];return {i,name:cur[1],icon:cur[2],from:cur[0],to:nx?nx[0]:null};}
+const BADGES=[
+  {id:'first',icon:'🎯',name:'第一步',desc:'答對第一題',ok:()=>store.t.some(t=>t.c>0)},
+  {id:'s5',icon:'🔥',name:'五連勝',desc:'連續答對 5 題',ok:()=>store.maxStreak>=5},
+  {id:'s10',icon:'⚡',name:'十連勝',desc:'連續答對 10 題',ok:()=>store.maxStreak>=10},
+  {id:'s20',icon:'🌋',name:'停不了',desc:'連續答對 20 題',ok:()=>store.maxStreak>=20},
+  {id:'t0',icon:'⚖️',name:'恆等式達人',desc:'恆等式答對 20 題',ok:()=>store.t[0].c>=TARGET},
+  {id:'t1',icon:'🧩',name:'因式分解王',desc:'展開及因式分解答對 20 題',ok:()=>store.t[1].c>=TARGET},
+  {id:'t2',icon:'🔺',name:'相似偵探',desc:'相似三角形答對 20 題',ok:()=>store.t[2].c>=TARGET},
+  {id:'t3',icon:'📐',name:'角度獵人',desc:'三角形及多邊形的角答對 20 題',ok:()=>store.t[3].c>=TARGET},
+  {id:'all',icon:'👑',name:'全能王',desc:'四個課題全部達標',ok:()=>store.t.every(t=>t.c>=TARGET)},
+  {id:'q12',icon:'📝',name:'模擬考合格',desc:'模擬測驗 12 分或以上',ok:()=>store.best!=null&&store.best>=12},
+  {id:'q15',icon:'💯',name:'滿分！',desc:'模擬測驗 15 / 15',ok:()=>store.best===15},
+  {id:'k150',icon:'⏱️',name:'快手',desc:'快問快答 150 分或以上',ok:()=>store.quickBest>=150},
+  {id:'k300',icon:'🚀',name:'閃電腦袋',desc:'快問快答 300 分或以上',ok:()=>store.quickBest>=300},
+  {id:'rev',icon:'📘',name:'溫故知新',desc:'在公式速查翻開 15 個答案',ok:()=>store.reveal>=15},
+  {id:'st100',icon:'🌟',name:'星星收藏家',desc:'累積 100 粒星',ok:()=>store.stars>=100}
+];
+const OWL='🦉';
+const PRAISE=['一次答中，好嘢！','完全正確！','厲害！Pi 博士都要拍手！','冇難到你！','漂亮！繼續保持！','你真係識㗎！'];
+const ENCOURAGE=['唔緊要，睇清楚提示再試！','差少少！再檢查一次。','錯咗唔怕，最緊要搞清楚點解。','深呼吸，再嚟一次！'];
+function toast(html){const t=document.createElement('div');t.className='toast';t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>{t.style.transition='opacity .4s';t.style.opacity='0';setTimeout(()=>t.remove(),450);},2600);}
+function confetti(el){
+  try{const r=(el||document.body).getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+Math.min(r.height/2,200);
+    const cols=['#3d7aa8','#7a5ca8','#2f8a7a','#c0723a','#e2b23a','#d35b4b'];
+    for(let i=0;i<22;i++){const d=document.createElement('span');d.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;width:8px;height:12px;background:${pick(cols)};border-radius:2px;z-index:60;pointer-events:none`;document.body.appendChild(d);
+      const ang=Math.random()*Math.PI*2,dist=80+Math.random()*120;
+      const a=d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+60}px) rotate(${ri(180,540)}deg)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.2,.7,.4,1)'});
+      a.onfinish=()=>d.remove();}
+  }catch(e){}
+}
+function checkBadges(){
+  const lvBefore=store._lv??levelOf(store.stars).i;const lv=levelOf(store.stars);
+  if(lv.i>lvBefore){toast(`${lv.icon} 升級！你而家係「${lv.name}」`);confetti();}
+  store._lv=lv.i;
+  for(const b of BADGES){if(!store.badges[b.id]&&b.ok()){store.badges[b.id]=Date.now();setTimeout(()=>{toast(`🏅 解鎖成就：${b.icon} ${b.name}`);confetti();},700);}}
+  save();
+}
+function bumpStreak(ok){if(ok){streak++;if(streak>store.maxStreak)store.maxStreak=streak;}else streak=0;}
+
+/* ======================= 畫面 ======================= */
+const app=document.getElementById('app');
+document.getElementById('homeBtn').onclick=()=>showHome();
+function toTop(){stopQuick();try{window.scrollTo({top:0});}catch(e){}}
+
+function showHome(){
+  toTop();
+  const cards=TOPICS.map((T,i)=>{const s=store.t[i];const pct=Math.min(100,Math.round(s.c/TARGET*100));
+    return `<button class="tcard" style="--c:${T.color}" data-t="${i}"><div class="num">課題 ${'一二三四'[i]}</div><div class="name">${T.name}</div><div class="bar"><span style="width:${pct}%"></span></div><div class="meta">已答對 ${s.c} 題　·　目標 ${TARGET} 題</div></button>`;}).join('');
+  const lv=levelOf(store.stars);const nb=Object.keys(store.badges).length;
+  const pct=lv.to?Math.round((store.stars-lv.from)/(lv.to-lv.from)*100):100;
+  app.innerHTML=`<div class="player"><div class="owl">${lv.icon}</div><div class="grow"><div class="lv">${lv.name}</div><div class="bar" style="--c:#e2b23a;margin:6px 0 4px"><span style="width:${pct}%"></span></div><div class="sub2">⭐ ${store.stars}${lv.to?`　·　再取 ${lv.to-store.stars} 粒星升級`:'　·　已達最高等級！'}</div></div><button class="btn" id="goB">🏅 成就 ${nb}/${BADGES.length}</button></div>
+  <div class="mascot"><div class="owl">${OWL}</div><div class="bubble"><b>Pi 博士：</b>${pick(['今日想挑戰邊個課題？答對有星星，連續答對仲有成就解鎖！','考試前記得做一次「綜合模擬測驗」，睇下自己邊度要加油。','未夠熱身？試下「90 秒快問快答」，同自己嘅最高分比賽！','公式未背熟？去「公式速查」遮住答案自己考自己。'])}</div></div>
+  <div class="grid">${cards}
+    <button class="tcard wide tool" style="--c:#d35b4b" id="goK"><span class="ic">⚡</span><div><div class="name">90 秒快問快答</div><div class="meta">限時挑戰，連續答對分數加倍${store.quickBest?`　·　最高分 ${store.quickBest}`:''}</div></div></button>
+    <button class="tcard wide tool" style="--c:#8a8578" id="goF"><span class="ic">📘</span><div><div class="name">公式速查</div><div class="meta">所有必背公式和幾何理由，可以遮住答案自我測試</div></div></button>
+    <button class="tcard wide tool" style="--c:#8a8578" id="goQ"><span class="ic">📝</span><div><div class="name">綜合模擬測驗</div><div class="meta">四個課題隨機抽 15 題${store.best!=null?`　·　最佳成績 ${store.best} / 15`:''}</div></div></button>
+  </div>
+  <p class="small" style="margin-top:18px;text-align:right"><button class="back" id="reset">重設學習紀錄</button></p>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>showTopic(+b.dataset.t));
+  document.getElementById('goF').onclick=()=>showFormulas(0);
+  document.getElementById('goQ').onclick=()=>startQuiz();
+  document.getElementById('goK').onclick=()=>showQuickIntro();
+  document.getElementById('goB').onclick=()=>showBadges();
+  document.getElementById('reset').onclick=e=>{const b=e.target;if(b.dataset.c){store=freshStore();save();streak=0;updateStat();showHome();}else{b.dataset.c='1';b.textContent='再按一次確認重設';}};
+  updateStat();
+}
+
+function showFormulas(tab,hide){
+  toTop();const F=FORMULAS[tab];hide=!!hide;
+  app.innerHTML=`<button class="back" id="bk">← 返回主頁</button><h2>📘 公式速查</h2>
+  <div class="tabs">${FORMULAS.map((f,i)=>`<button class="chip ${i===tab?'on':''}" data-tab="${i}">${f.name}</button>`).join('')}</div>
+  <label class="switch"><input type="checkbox" id="hide" ${hide?'checked':''}> 遮住答案（自我測試）</label>
+  <div id="flist">${F.items.map(([q,a],i)=>`<div class="fitem"><div class="fq">${q}</div><div class="fa">${hide?`<button class="cover" data-i="${i}">點擊顯示答案</button>`:a}</div></div>`).join('')}</div>`;
+  document.getElementById('bk').onclick=()=>showHome();
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showFormulas(+b.dataset.tab,document.getElementById('hide').checked));
+  document.getElementById('hide').onchange=e=>showFormulas(tab,e.target.checked);
+  app.querySelectorAll('.cover').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=F.items[+b.dataset.i][1];store.reveal=(store.reveal||0)+1;checkBadges();});
+}
+
+let cur={topic:0,filter:'all',q:null};
+function showTopic(t,filter){
+  toTop();cur.topic=t;cur.filter=filter||'all';const gens=GENS.filter(g=>g.t===t);
+  app.innerHTML=`<button class="back" id="bk">← 返回主頁</button><h2 style="color:${TOPICS[t].color}">課題${'一二三四'[t]}：${TOPICS[t].name}</h2>
+  <details class="review"><summary>重點溫習（必背公式＋常見失分位）</summary><div class="rc">${REVIEW[t]}</div></details>
+  <div class="chips"><button class="chip ${cur.filter==='all'?'on':''}" data-g="all">全部隨機</button>${gens.map(g=>`<button class="chip ${cur.filter===g.id?'on':''}" data-g="${g.id}">${g.name}</button>`).join('')}</div>
+  <div id="qbox"></div>`;
+  document.getElementById('bk').onclick=()=>showHome();
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cur.filter=b.dataset.g;app.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));nextQ();});
+  nextQ();
+}
+function nextQ(){
+  const gens=GENS.filter(g=>g.t===cur.topic&&(cur.filter==='all'||g.id===cur.filter));
+  const q=makeQ(pick(gens));cur.q=q;
+  renderQ(document.getElementById('qbox'),q,{mode:'practice'});
+}
+
+/* --- 題目繪畫 --- */
+function inputsHTML(q){
+  if(q.kind==='choice')return `<div class="opts">${q.options.map((o,i)=>`<button class="opt" data-o="${i}">${String.fromCharCode(65+i)}.　${o}</button>`).join('')}</div>`;
+  if(q.kind==='fields'){
+    const hasExpr=q.fields.some(f=>f.type==='expr');
+    return q.fields.map((f,i)=>`<div class="field"><label>${/^[a-zA-Z]$/.test(f.label)?vv(f.label)+' =':f.label}</label><input data-f="${i}" class="${f.type==='expr'?'expr':''}" ${f.type==='number'?'inputmode="decimal"':'autocapitalize="off" autocomplete="off" spellcheck="false"'} placeholder="${f.type==='number'?'輸入數字':'例：(x-3)(y-2)'}">${f.unit?`<span class="unit">${f.unit}</span>`:''}${f.type==='expr'?`<div class="preview" data-p="${i}"></div>`:''}</div>`).join('')
+      +(hasExpr?`<div class="tip">輸入方法：${m('x^2')} 打 <code>x^2</code>；減號打 <code>-</code>；括號照打，例如 <code>-3(a+4)^2</code>、<code>(x-3)(y-2)</code></div>`:'');
+  }
+  if(q.kind==='select')return q.rows.map((r,i)=>`<div class="selrow ${r.ans===null?'fixed':''}"><div class="st">${r.st}</div>${r.ans===null?'':`<select data-s="${i}"><option value="-1">— 選擇 —</option>${q.pool.map((p,j)=>`<option value="${j}">${p}</option>`).join('')}</select>`}</div>`).join('');
+  if(q.kind==='order')return `<div class="small">你的證明：</div><div class="order-ans"></div><div class="small">可選的步驟（按一下加入；在上面按一下可移除）：</div><div class="order-pool">${q.steps.map((s,i)=>`<button class="step" data-st="${i}">${s}</button>`).join('')}</div>`;
+  return '';
+}
+function getResp(box,q){
+  if(q.kind==='choice'){const s=box.querySelector('.opt.sel');return s?+s.dataset.o:null;}
+  if(q.kind==='fields')return q.fields.map((_,i)=>box.querySelector(`[data-f="${i}"]`).value);
+  if(q.kind==='select')return q.rows.map((r,i)=>r.ans===null?null:+box.querySelector(`[data-s="${i}"]`).value);
+  if(q.kind==='order')return [...box.querySelectorAll('.order-ans .step')].map(b=>+b.dataset.st);
+}
+function respEmpty(q,r){
+  if(q.kind==='choice')return r===null;
+  if(q.kind==='fields')return r.some(x=>!String(x).trim());
+  if(q.kind==='select')return r.some((x,i)=>q.rows[i].ans!==null&&x<0);
+  if(q.kind==='order')return r.length===0;
+}
+function answerHTML(q,r){
+  if(q.kind==='choice')return r==null?'（未作答）':q.options[r];
+  if(q.kind==='fields')return q.fields.map((f,i)=>`${q.fields.length>1?(/^[a-zA-Z]$/.test(f.label)?vv(f.label):f.label)+' = ':''}${f.type==='expr'?m(r[i]||'—'):esc(r[i]||'—')+(f.unit&&r[i]?f.unit:'')}`).join('，');
+  if(q.kind==='select')return q.rows.map((row,i)=>row.ans===null?null:(r[i]>=0?q.pool[r[i]]:'—')).filter(x=>x!==null).join('；');
+  if(q.kind==='order')return r.map(i=>q.steps[i]).join('<br>')||'—';
+}
+function renderQ(box,q,opt){
+  const practice=opt.mode==='practice';
+  box.innerHTML=`<div class="qcard"><div class="qhead"><span class="qtype">${q.name}</span><span class="qcount">${opt.counter||''}</span></div>
+    <div class="qtext">${q.html}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}
+    <div class="inp">${inputsHTML(q)}</div>
+    <div class="actions">${practice?'<button class="btn ghost" data-a="hint">💡 提示</button>':''}<button class="btn primary" data-a="submit">${practice?'提交':(opt.btnText||'確定，下一題')}</button></div>
+    <div class="slot"></div></div>`;
+  const card=box.querySelector('.qcard'),slot=card.querySelector('.slot');
+  let solved=false,tried=false,counted=false;
+  // interactions
+  if(q.kind==='choice')card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(solved)return;card.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','wrong'));b.classList.add('sel');});
+  if(q.kind==='fields'){card.querySelectorAll('input[data-f]').forEach(inp=>{inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();card.querySelector('[data-a="submit"]').click();}});const pv=card.querySelector(`[data-p="${inp.dataset.f}"]`);if(pv)inp.addEventListener('input',()=>{pv.innerHTML=inp.value.trim()?'預覽：'+m(inp.value.replace(/[−–]/g,'-')):'';});});}
+  if(q.kind==='order'){const ans=card.querySelector('.order-ans'),pool=card.querySelector('.order-pool');
+    const renum=()=>ans.querySelectorAll('.step').forEach((b,i)=>b.dataset.n=i+1);
+    card.querySelectorAll('.step').forEach(b=>b.onclick=()=>{if(solved)return;(b.parentNode===pool?ans:pool).appendChild(b);if(b.parentNode===pool){const items=[...pool.children].sort((x,y)=>x.dataset.st-y.dataset.st);items.forEach(x=>pool.appendChild(x));}renum();});}
+  const showSol=()=>{if(!slot.querySelector('.sol'))slot.insertAdjacentHTML('beforeend',`<div class="sol"><div class="t">完整步驟</div>${q.sol}</div>`);const b=card.querySelector('[data-a="sol"]');if(b)b.remove();};
+  card.querySelector('[data-a="submit"]').onclick=()=>{
+    const r=getResp(card,q);
+    if(!practice){const res=respEmpty(q,r)?{ok:false}:q.check(r);opt.onAnswer(res.ok,r);return;}
+    if(solved){nextQ();return;}
+    if(respEmpty(q,r)){flash('請先完成作答。');return;}
+    const res=q.check(r);
+    if(!counted){store.t[q.t].a++;counted=true;}
+    // mark per-part
+    if(q.kind==='select'&&res.each)card.querySelectorAll('select[data-s]').forEach(s=>{const i=+s.dataset.s;s.classList.toggle('right',res.each[i]);s.classList.toggle('wrong',!res.each[i]);});
+    if(q.kind==='choice'){const s=card.querySelector('.opt.sel');s.classList.add(res.ok?'right':'wrong');}
+    if(q.kind==='fields'&&res.each)card.querySelectorAll('input[data-f]').forEach(inp=>{inp.style.borderColor=res.each[+inp.dataset.f]?'var(--ok)':'var(--bad)';});
+    slot.querySelectorAll('.fb').forEach(x=>x.remove());
+    if(res.ok){
+      solved=true;store.t[q.t].c++;if(!tried){store.stars++;}bumpStreak(true);save();updateStat();
+      const praise=tried?'答對了！改正得好。':pick(PRAISE);
+      slot.insertAdjacentHTML('afterbegin',`<div class="fb ok"><b class="h">${OWL} ✔ ${praise}</b>${tried?'':'獲得 1 粒星 ⭐'}${streak>=3?`　<span class="combo">🔥 連續答對 ${streak} 題</span>`:''}</div>`);
+      if(!tried)confetti(card);checkBadges();
+      card.querySelectorAll('.opt,input,select').forEach(x=>x.disabled=true);
+      const hb=card.querySelector('[data-a="hint"]');if(hb)hb.remove();
+      const sub=card.querySelector('[data-a="submit"]');sub.textContent='下一題 →';
+      if(!slot.querySelector('.sol'))slot.insertAdjacentHTML('beforeend',`<details class="review" style="margin-top:12px"><summary>看看完整步驟</summary><div class="rc">${q.sol}</div></details>`);
+      if(q.reason){sub.disabled=true;
+        slot.insertAdjacentHTML('beforeend',`<div class="reasonq"><b>追問：</b>${q.reason.q}<div class="opts">${q.reason.options.map((o,i)=>`<button class="opt" data-ro="${i}">${o}</button>`).join('')}</div><div class="rfb"></div></div>`);
+        slot.querySelectorAll('[data-ro]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ro;const ok=i===q.reason.correct;
+          slot.querySelectorAll('[data-ro]').forEach(x=>{x.disabled=true;if(+x.dataset.ro===q.reason.correct)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+          if(ok){store.stars++;save();updateStat();checkBadges();}
+          slot.querySelector('.rfb').innerHTML=ok?'<div class="fb ok">✔ 理由正確！額外 +1 ⭐</div>':`<div class="fb bad">正確的理由是「${q.reason.options[q.reason.correct]}」。</div>`;sub.disabled=false;});}
+    }else{
+      tried=true;bumpStreak(false);save();updateStat();
+      slot.insertAdjacentHTML('afterbegin',`<div class="fb bad"><b class="h">${OWL} ${pick(ENCOURAGE)}</b>${res.msg||''}<div class="small" style="margin-top:4px">修改後可以再提交一次。</div></div>`);
+      if(!card.querySelector('[data-a="sol"]')&&!slot.querySelector('.sol'))card.querySelector('.actions').insertAdjacentHTML('beforeend','<button class="btn" data-a="sol">📖 顯示步驟</button>');
+      const sb=card.querySelector('[data-a="sol"]');if(sb)sb.onclick=showSol;
+    }
+  };
+  const hb=card.querySelector('[data-a="hint"]');
+  if(hb)hb.onclick=()=>{if(!slot.querySelector('.hintbox'))slot.insertAdjacentHTML('beforeend',`<div class="hintbox">💡 ${q.hint}</div>`);};
+  function flash(t){slot.querySelectorAll('.fb').forEach(x=>x.remove());slot.insertAdjacentHTML('afterbegin',`<div class="fb bad">${t}</div>`);}
+}
+
+/* --- 模擬測驗 --- */
+let quiz=null;
+function startQuiz(){
+  const plan=shuffle([0,0,0,0,1,1,1,1,2,2,2,3,3,3,3]);const used={};
+  const qs=plan.map(t=>{const gens=shuffle(GENS.filter(g=>g.t===t));const g=gens.find(x=>!used[x.id])||gens[0];used[g.id]=1;return makeQ(g);});
+  qs.sort((a,b)=>a.t-b.t);
+  quiz={qs,i:0,res:[]};showQuizQ();
+}
+function showQuizQ(){
+  toTop();const n=quiz.qs.length,i=quiz.i;
+  app.innerHTML=`<button class="back" id="bk">← 放棄測驗，返回主頁</button><h2>📝 綜合模擬測驗</h2><div class="pbar"><span style="width:${i/n*100}%"></span></div><div id="qbox"></div>`;
+  document.getElementById('bk').onclick=()=>{quiz=null;showHome();};
+  renderQ(document.getElementById('qbox'),quiz.qs[i],{mode:'quiz',counter:`第 ${i+1} / ${n} 題`,onAnswer:(ok,r)=>{quiz.res.push({ok,r});quiz.i++;if(quiz.i<n)showQuizQ();else showQuizResult();}});
+}
+function showQuizResult(){
+  toTop();const n=quiz.qs.length,score=quiz.res.filter(x=>x.ok).length;
+  if(store.best==null||score>store.best)store.best=score;store.stars+=score;save();updateStat();checkBadges();if(score>=12)confetti();
+  const per=TOPICS.map((T,t)=>{const idx=quiz.qs.map((q,i)=>q.t===t?i:-1).filter(i=>i>=0);const ok=idx.filter(i=>quiz.res[i].ok).length;return {T,t,ok,tot:idx.length};});
+  const weak=per.filter(p=>p.tot&&p.ok/p.tot<.7);
+  app.innerHTML=`<button class="back" id="bk">← 返回主頁</button><h2>📝 測驗結果</h2>
+  <div class="qcard"><p class="score">${score} / ${n}</p><p>${score===n?'滿分！太厲害了！':score>=12?'做得很好！看看錯了哪幾題。':score>=8?'不錯，再溫習一下弱項就更好。':'不要灰心，先回到各課題慢慢練習。'}</p>
+  <table class="tb">${per.map(p=>`<tr><td>${p.T.name}</td><td>${p.ok} / ${p.tot}</td></tr>`).join('')}</table>
+  ${weak.length?`<p><b>建議重溫：</b>${weak.map(p=>`<button class="chip" data-t="${p.t}">${p.T.name}</button>`).join(' ')}</p>`:'<p>四個課題都掌握得不錯！</p>'}
+  <div class="actions"><button class="btn primary" id="again">再做一次</button></div></div>
+  <h3>逐題檢討</h3>${quiz.qs.map((q,i)=>{const r=quiz.res[i];return `<details class="rev ${r.ok?'okc':'badc'}"><summary>${r.ok?'✔':'✘'} 第 ${i+1} 題 · ${q.name}</summary><div style="margin-top:8px">${q.html}${q.fig?`<div class="fig">${q.fig}</div>`:''}<p><b>你的答案：</b>${answerHTML(q,r.r)}</p><div class="sol"><div class="t">完整步驟</div>${q.sol}</div></div></details>`;}).join('')}`;
+  document.getElementById('bk').onclick=()=>showHome();document.getElementById('again').onclick=()=>startQuiz();
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>showTopic(+b.dataset.t));
+}
+
+/* --- 成就牆 --- */
+function showBadges(){
+  toTop();const lv=levelOf(store.stars);
+  app.innerHTML=`<button class="back" id="bk">← 返回主頁</button><h2>🏅 成就牆</h2>
+  <p class="small">目前等級：${lv.icon} <b>${lv.name}</b>　·　⭐ ${store.stars}　·　最長連續答對 ${store.maxStreak} 題</p>
+  <div class="badges">${BADGES.map(b=>`<div class="badge ${store.badges[b.id]?'':'locked'}"><div class="bi">${b.icon}</div><div class="bn">${b.name}</div><div class="bd">${b.desc}</div></div>`).join('')}</div>
+  <h3>等級</h3><table class="tb">${LEVELS.map((L,i)=>`<tr${i===lv.i?' style="background:#fff6dc;font-weight:700"':''}><td>${L[2]} ${L[1]}</td><td>⭐ ${L[0]}+</td></tr>`).join('')}</table>`;
+  document.getElementById('bk').onclick=()=>showHome();
+}
+
+/* --- 90 秒快問快答 --- */
+const QUICK_IDS=['idj','eof','cond','order','line','vert','par','tri','ext','isos','equil','reg','regmc','point'];
+let quick=null;
+function stopQuick(){if(quick&&quick.timer){clearInterval(quick.timer);quick.timer=null;}}
+function showQuickIntro(){
+  toTop();
+  app.innerHTML=`<button class="back" id="bk">← 返回主頁</button><h2>⚡ 90 秒快問快答</h2>
+  <div class="qcard"><div class="mascot"><div class="owl">${OWL}</div><div class="bubble">90 秒內答得幾多得幾多！每題 10 分，<b>連續答對</b>每題再加 5 分（最多每題 30 分）。答錯會顯示正確答案，連勝歸零。</div></div>
+  <p>題目來自四個課題的選擇題和快速計算題。${store.quickBest?`你的最高分：<b>${store.quickBest}</b>`:'仲未有紀錄，試下啦！'}</p>
+  <div class="actions"><button class="btn primary" id="go">開始！</button></div></div>`;
+  document.getElementById('bk').onclick=()=>showHome();document.getElementById('go').onclick=()=>startQuick();
+}
+function startQuick(){
+  stopQuick();quick={left:90,score:0,combo:0,n:0,ok:0,missed:[],busy:false};
+  toTop();quick.left=90;
+  app.innerHTML=`<button class="back" id="bk">← 結束，返回主頁</button><div class="qhud"><span>⏱️ <span id="kt">90</span> 秒</span><span id="kc"></span><span class="big" id="ks">0 分</span></div><div class="timer"><span id="kb" style="width:100%"></span></div><div class="qwrap" id="qbox"></div>`;
+  document.getElementById('bk').onclick=()=>showHome();
+  quick.timer=setInterval(()=>{if(!quick)return;quick.left--;const t=document.getElementById('kt');if(!t){stopQuick();return;}t.textContent=quick.left;document.getElementById('kb').style.width=(quick.left/90*100)+'%';if(quick.left<=0){stopQuick();endQuick();}},1000);
+  nextQuick();
+}
+function nextQuick(){
+  if(!quick||quick.left<=0)return;
+  const qid=pick(QUICK_IDS);const g=GENS.find(x=>x.id===qid);const q=makeQ(g);quick.q=q;quick.busy=false;
+  const box=document.getElementById('qbox');if(!box)return;
+  renderQ(box,q,{mode:'quiz',btnText:'確定',counter:`第 ${quick.n+1} 題`,onAnswer:(ok)=>{
+    if(quick.busy)return;quick.busy=true;quick.n++;
+    let html;
+    if(ok){quick.combo++;quick.ok++;const pts=Math.min(30,10+5*(quick.combo-1));quick.score+=pts;bumpStreak(true);html=`<div class="flash ok"><div class="pts">+${pts}</div>${quick.combo>=2?`🔥 ${quick.combo} 連勝！`:'答對！'}</div>`;}
+    else{quick.combo=0;bumpStreak(false);quick.missed.push(q);html=`<div class="flash bad"><b>${OWL} 正確答案：</b><div style="margin-top:6px">${answerHTML(q,q.answer)}</div></div>`;}
+    document.getElementById('ks').textContent=quick.score+' 分';document.getElementById('kc').innerHTML=quick.combo>=2?`<span class="combo">🔥 ×${quick.combo}</span>`:'';
+    box.querySelector('.qcard').insertAdjacentHTML('beforeend',html);updateStat();
+    setTimeout(()=>{if(quick&&quick.left>0)nextQuick();},ok?650:1900);
+  }});
+  const card=box.querySelector('.qcard');
+  if(q.kind==='choice')card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>card.querySelector('[data-a="submit"]').click()));
+  const inp=card.querySelector('input');if(inp)try{inp.focus({preventScroll:true});}catch(e){}
+}
+function endQuick(){
+  const k=quick;if(!k)return;const isBest=k.score>store.quickBest;if(isBest)store.quickBest=k.score;store.stars+=Math.floor(k.score/30);save();updateStat();checkBadges();
+  toTop();quick=null;
+  app.innerHTML=`<button class="back" id="bk">← 返回主頁</button><h2>⚡ 時間到！</h2>
+  <div class="qcard"><p class="score">${k.score} 分</p><p>${isBest?'🎉 打破你的最高分紀錄！':'最高分：'+store.quickBest}　·　答對 ${k.ok} / ${k.n} 題　·　獲得 ${Math.floor(k.score/30)} 粒星</p>
+  <div class="actions"><button class="btn primary" id="again">再挑戰一次</button></div></div>
+  ${k.missed.length?`<h3>答錯的題目</h3>${k.missed.map((q,i)=>`<details class="rev badc"><summary>${q.name}</summary><div style="margin-top:8px">${q.html}${q.fig?`<div class="fig">${q.fig}</div>`:''}<div class="sol"><div class="t">完整步驟</div>${q.sol}</div></div></details>`).join('')}`:''}`;
+  if(isBest&&k.score>0)confetti();
+  document.getElementById('bk').onclick=()=>showHome();document.getElementById('again').onclick=()=>startQuick();
+}
+
+/* --- 自我測試（開發用）--- */
+window.__selfTest=function(N=40){
+  const errs=[];
+  for(const g of GENS)for(let k=0;k<N;k++){
+    let q;try{q=makeQ(g);}catch(e){errs.push(`${g.id}: 生成出錯 ${e.message}`);continue;}
+    const blob=[q.html,q.fig||'',q.sol,q.hint,JSON.stringify(q.options||[]),JSON.stringify(q.steps||[]),JSON.stringify(q.pool||[]),q.rows?q.rows.map(r=>r.st).join(''):''].join(' ');
+    if(/NaN|undefined|Infinity/.test(blob))errs.push(`${g.id}: 內容有 NaN/undefined`);
+    if(/−\d+°|-\d+°/.test(blob.replace(/360° − \d+°|180° − \d+°|\d+° − \d+°/g,'')))errs.push(`${g.id}: 出現負角度`);
+    let res;try{res=q.check(q.answer);}catch(e){errs.push(`${g.id}: 檢查出錯 ${e.message}`);continue;}
+    if(!res.ok)errs.push(`${g.id}: 正確答案被判錯 ${JSON.stringify(q.answer)} → ${res.msg}`);
+    if(q.kind==='fields'){const wrong=q.fields.map(f=>f.type==='number'?String(f.target+1):'0');if(q.check(wrong).ok)errs.push(`${g.id}: 錯誤答案被判對`);}
+    if(q.kind==='choice'){const w=(q.correct+1)%q.options.length;if(q.check(w).ok)errs.push(`${g.id}: 錯誤選項被判對`);}
+    if(q.reason&&(q.reason.correct<0||new Set(q.reason.options).size!==4))errs.push(`${g.id}: 追問選項有問題`);
+    if(q.kind==='select'&&q.rows.some(r=>r.ans===-1))errs.push(`${g.id}: 理由不在選項中`);
+    if(q.kind==='fields')for(const f of q.fields)if(f.type==='number'&&(!Number.isInteger(Math.round(f.target*10*1e6)/1e6)))errs.push(`${g.id}: 答案不是整數 ${f.target}`);
+  }
+  return errs;
+};
+window.__checkExpr=(s,t,mode)=>exprCheck(s,P.from(t),mode);
+
+showHome();
+</script>
+</body>
+</html>
