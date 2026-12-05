@@ -816,6 +816,16 @@ function g_proof(){
     html=`圖中，${vv('AEC')} 和 ${vv('BED')} 都是直線。證明 ${tr('AEB')} ~ ${tr('CED')}。`;
     rows=[row(`${fr(vv('AE'),vv('CE'))} = ${fr(a,k*a)} = ${fr(1,k)}，${fr(vv('BE'),vv('DE'))} = ${fr(b,k*b)} = ${fr(1,k)}`,null),row(`${ag('AEB')} = ${ag('CED')}`,'對頂角'),row(`∴ ${tr('AEB')} ~ ${tr('CED')}`,'兩邊成比例且夾角相等')];
     features={verticalAngles:true,cond:'SAS'};nums=[a,k*a,b,k*b];
+  }else if(T==='sss'){ // 兩個分開的三角形，三邊都已知，以「三邊成比例」證明相似
+    const base=pick(TRIPLES);const [d,n]=pick([[1,2],[2,3],[1,3],[3,4],[2,5]]);const s1=base.map(x=>x*d),s2=base.map(x=>x*n);
+    const [L1,L2]=pick([[['A','B','C'],['P','Q','R']],[['K','L','M'],['X','Y','Z']],[['D','E','F'],['U','V','W']],[['G','H','J'],['R','S','T']]]);
+    const perm=shuffle([0,1,2]);const lab2=perm.map(i=>L2[i]); // 第二個三角形的頂點名稱打亂，學生要自己配對
+    const T1=xform(triFromSides(...s1),ri(-20,20),RNG()<.3),T2=xform(triFromSides(...s2),ri(120,240),RNG()<.5);
+    fig=drawTriPair(T1,T2,L1,lab2,{sides1:s1.map(String),sides2:s2.map(String)}).svg;
+    const t1=L1.join(''),t2=lab2.join('');const sd=(L,i)=>L[i]+L[(i+1)%3];
+    html=`圖中，證明 ${tr(t1)} ~ ${tr(t2)}。`;
+    rows=[row([0,1,2].map(i=>`${fr(vv(sd(L1,i)),vv(sd(lab2,i)))} = ${fr(s1[i],s2[i])} = ${red(s1[i],s2[i])}`).join('，'),null),row(`∴ ${tr(t1)} ~ ${tr(t2)}`,'三邊成比例')];
+    features={separateTriangles:true,rightTriangle:false,cond:'SSS'};nums=[...s1,...s2];
   }else if(T==='cross'){ // D 在 AB 上、E 在 AC 上，交叉對應：△ADE ~ △ACB
     for(;;){const [p,r]=pick([[1,2],[2,3],[1,3],[3,4],[2,5]]);const AC=r*ri(2,4),AB=r*ri(2,5);if(AB===AC)continue;
       const AD=AC*p/r,AE=AB*p/r;if(AD>=AB||AE>=AC)continue;
@@ -1107,7 +1117,7 @@ const REVIEW=[
 <div class="trap"><b>⚠ 常見失分位</b><ul><li>不要把兩邊「搬來搬去」當方程解。</li><li>係數要連正負號：${m('12x^2-5x+2≡Ax^2+Bx+C')} ⇒ ${vv('B')} = −5。</li><li>沒有出現的項，係數是 0。</li></ul></div>`,
 `<div class="must"><b>必背</b><table class="tb"><tr><td>和的平方</td><td>${m('(a+b)^2≡a^2+2ab+b^2')}</td></tr><tr><td>差的平方</td><td>${m('(a-b)^2≡a^2-2ab+b^2')}</td></tr><tr><td>平方差</td><td>${m('(a+b)(a-b)≡a^2-b^2')}</td></tr></table>
 因式分解次序：① 抽公因式（含負號）→ ② 抽公共括號 → ③ 分組分解（4 項）→ ④ 平方差（2 項）→ ⑤ 完全平方（3 項）→ ⑥ 檢查</div>
-<div class="trap"><b>⚠ 常見失分位</b><ul><li>${m('(a+b)^2≠a^2+b^2')}，一定有中間項。</li><li>${m('(3x)^2=9x^2')}，係數也要平方。</li><li>${m('(1-y)=-(y-1)')}：括號次序相反時先抽負號。</li><li>公因式要抽<b>盡</b>：${m('3ax-6bx-9cx')} 要抽 ${m('3x')}。</li></ul></div>`,
+<div class="trap"><b>⚠ 常見失分位</b><ul><li>${m('(a+b)^2≠a^2+b^2')}，一定有中間項。</li><li>${m('(3x)^2=9x^2')}，係數也要平方。</li><li>${m('(3-x)=-(x-3)')}：括號次序相反時先抽負號。</li><li>公因式要抽<b>盡</b>：${m('8mp+12mq-20m')} 要抽 ${m('4m')}。</li></ul></div>`,
 `<div class="must"><b>必背</b><ul><li>相似：對應角相等，對應邊成比例；頂點按對應次序寫。</li><li>相似條件：<b>AAA</b>／<b>三邊成比例</b>／<b>兩邊成比例且夾角相等</b></li><li>求邊：${fr(vv('AB'),vv('PQ'))} = ${fr(vv('BC'),vv('QR'))} = ${fr(vv('AC'),vv('PR'))}　（相似△的對應邊）</li></ul></div>
 <div class="trap"><b>⚠ 常見失分位</b><ul><li>SSS、SAS、ASA、AAS、RHS 是<b>全等</b>條件，不可用來證明相似。</li><li>比例式：同一個三角形的邊放在同一層。</li><li>「兩邊成比例」一定要配<b>夾角</b>相等。</li></ul></div>`,
 `<div class="must"><b>必背</b><table class="tb"><tr><td>直線上的角 = 180°</td><td>（直線上的鄰角）</td></tr><tr><td>一點上的角 = 360°</td><td>（同頂角）</td></tr><tr><td>相交直線相對的角</td><td>（對頂角）</td></tr><tr><td>F 形／Z 形／C 形</td><td>（同位角／錯角／同旁內角，AB // CD）</td></tr><tr><td>三角形三角 = 180°</td><td>（△內角和）</td></tr><tr><td>外角 = 兩內對角之和</td><td>（△的外角）</td></tr><tr><td>兩腰相等 ⇒ 底角相等</td><td>（等腰△底角）</td></tr><tr><td>等邊△每角 60°</td><td>（等邊△性質）</td></tr><tr><td>內角和 (n − 2) × 180°</td><td>（多邊形內角和）</td></tr><tr><td>外角和 360°</td><td>（多邊形外角和）</td></tr></table></div>
@@ -1115,7 +1125,7 @@ const REVIEW=[
 ];
 const FORMULAS=[
   {name:'恆等式',items:[['恆等式用甚麼符號？','≡（三條橫線）'],['恆等式和方程有甚麼分別？','恆等式對所有數值都成立；方程只對某些數值成立'],['怎樣證明恆等式？','由左方開始化簡，直至得出右方'],['怎樣判斷是否恆等式？','左方、右方分開展開化簡再比較，最後寫結論'],['怎樣用比較係數求常數？',`兩邊展開，${m('x^2')} 項、${m('x')} 項、常數項的係數逐一相等（連正負號）`]]},
-  {name:'展開及因式分解',items:[[m('(a+b)^2≡?'),m('a^2+2ab+b^2')],[m('(a-b)^2≡?'),m('a^2-2ab+b^2')],[m('(a+b)(a-b)≡?'),m('a^2-b^2')],[m('(a+b)(c+d)≡?'),m('ac+ad+bc+bd')],['展開 vs 因式分解','展開：積 → 和；因式分解：和 → 積'],['因式分解的次序','抽公因式 → 抽公共括號 → 分組 → 平方差 → 完全平方 → 檢查'],[m('(1-y)=?'),m('-(y-1)')]]},
+  {name:'展開及因式分解',items:[[m('(a+b)^2≡?'),m('a^2+2ab+b^2')],[m('(a-b)^2≡?'),m('a^2-2ab+b^2')],[m('(a+b)(a-b)≡?'),m('a^2-b^2')],[m('(a+b)(c+d)≡?'),m('ac+ad+bc+bd')],['展開 vs 因式分解','展開：積 → 和；因式分解：和 → 積'],['因式分解的次序','抽公因式 → 抽公共括號 → 分組 → 平方差 → 完全平方 → 檢查'],[m('(3-x)=?'),m('-(x-3)')]]},
   {name:'相似三角形',items:[['相似三角形的特點','對應角相等，對應邊成比例'],['證明相似的三個條件','AAA／三邊成比例／兩邊成比例且夾角相等'],['哪些是全等條件（不可用於相似）？','SSS、SAS、ASA、AAS、RHS'],[`${tr('ABC')} ~ ${tr('PQR')} 的比例式`,`${fr(vv('AB'),vv('PQ'))} = ${fr(vv('BC'),vv('QR'))} = ${fr(vv('AC'),vv('PR'))}`],['求邊時寫的理由','（相似△的對應邊）'],['求角時寫的理由','（相似△的對應角）']]},
   {name:'三角形及多邊形的角',items:[['直線上的鄰角之和','180°（直線上的鄰角）'],['一點上（同頂角）的角之和','360°（同頂角）'],['兩直線相交，相對的角','相等（對頂角）'],['平行線 F 形的角','相等（同位角，AB // CD）'],['平行線 Z 形的角','相等（錯角，AB // CD）'],['平行線 C 形的角','相加 = 180°（同旁內角，AB // CD）'],['三角形內角和','180°（△內角和）'],['三角形的外角','= 兩個內對角之和（△的外角）'],['等腰三角形的底角','相等（等腰△底角）'],['兩角相等 ⇒ ?','對邊相等（等角對邊相等）'],['等邊三角形每個角','60°（等邊△性質）'],['n 邊形內角和','(n − 2) × 180°（多邊形內角和）'],['多邊形外角和','360°（多邊形外角和）'],['正 n 邊形每個外角','360° ÷ n'],['由每個外角求邊數','n = 360° ÷ 每個外角']]}
 ];
