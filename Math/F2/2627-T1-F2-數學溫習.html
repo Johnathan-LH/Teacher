@@ -178,9 +178,11 @@ table.pf td{padding:2px 18px 2px 0;vertical-align:middle}
 <script>
 "use strict";
 /* ================= 基本工具 ================= */
-const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let RNG=Math.random;
+function seedRNG(seed){let a=seed>>>0;RNG=function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+const ri=(a,b)=>a+Math.floor(RNG()*(b-a+1));
+const pick=a=>a[Math.floor(RNG()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const nz=(a,b)=>{let x;do{x=ri(a,b);}while(x===0);return x;};
 const gcd=(a,b)=>{a=Math.abs(Math.round(a));b=Math.abs(Math.round(b));while(b){[a,b]=[b,a%b];}return a;};
 const sg=n=>n<0?`-${-n}`:`+${n}`;
@@ -412,232 +414,394 @@ function layoutPair(t1,t2,W=440,H=210,pad=30){
   return [map(t1,b1,x0),map(t2,b2,x0+b1.w*s+gap)];
 }
 const LETTERS=[['A','B','C'],['P','Q','R'],['L','M','N'],['D','E','F'],['X','Y','Z'],['R','S','T'],['U','V','W'],['H','J','K']];
-const TRIPLES=[[4,5,6],[5,6,7],[4,6,7],[3,5,6],[5,7,8],[6,7,8],[4,7,8],[5,6,8],[3,4,6],[4,5,7]];
+const TRIPLES=[[4,5,6],[5,6,7],[4,6,7],[3,5,6],[5,7,8],[6,7,8],[4,7,8],[5,6,8],[6,7,9],[6,8,9]];
+
+/* ======================= 題目資料（meta）說明 =======================
+ 每題可附 q.meta：
+   alg  : [{role, s}]  題目中出現的代數式（ASCII，例如 "(x-3)^2"），供自動驗證用
+   chk  : 驗證資料（例如比較係數題的代入式）
+   geo  : 幾何題的已知數值及結構特徵
+   draw : [[頂點, 射線點1, 射線點2, 度數, 優角?]] 按比例繪畫的角，用來核對圖形與標註一致
+   opts : 選擇題每個選項是否正確（必須只有一個 true）
+   struct : 題型結構名稱
+ ================================================================== */
+const DRAW=(c,p,q,deg,reflex=false)=>[c,p,q,deg,reflex];
+/* 參數安全規則：單一字母的平方／平方差題，常數只用 K_SQ 內的數；其他規則寫在各生成器內 */
+const K_SQ=[2,4,8,9,10,11,12];
+const kSq=()=>pick(K_SQ)*pick([1,-1]);
+function isSpecial(p){const iss=factorIssue(p);return !!iss&&/完全平方|平方差/.test(iss);}
+function primitive(p){return [...p.values()].reduce((a,b)=>gcd(a,b))===1;}
 
 /* ======================= 課題一：恆等式 ======================= */
 function g_idj(){
   for(;;){
-    const iden=Math.random()<.5,v2=Math.random()<.5;let Ls,Rs,L,Rm,k;
-    if(!v2){
-      const p=nz(-6,6),q=nz(-6,6);let r=nz(-6,6),s=p+q-r;if(s===0||(r===p&&s===q)||(r===q&&s===p))continue;
+    const v=pick(['prod','sqdiff','dos','sqerr']);const iden=RNG()<.5;let Ls,Rs;
+    if(v==='prod'){
+      const p=kSq(),q=kSq();if(p===q)continue;let r=nz(-6,6),s=p+q-r;if(s===0||(r===p&&s===q)||(r===q&&s===p))continue;
       if(!iden){s+=pick([-2,-1,1,2]);if(s===0)continue;}
-      k=p*q-r*s;if(k===0)continue;
-      Ls=`(x${sg(p)})(x${sg(q)})`;Rs=`(x${sg(r)})(x${sg(s)})${sg(k)}`;L=P.from(Ls);Rm=P.from(`(x${sg(r)})(x${sg(s)})`);
+      const k=p*q-r*s;if(k===0)continue;
+      Ls=`(x${sg(p)})(x${sg(q)})`;Rs=`(x${sg(r)})(x${sg(s)})${sg(k)}`;if(!iden&&isSpecial(P.from(Rs)))continue;
+    }else if(v==='sqdiff'){
+      const p=nz(-7,7);let q=nz(-7,7);if(q===p||q===-p)continue;
+      let a=2*(p-q),b=p*p-q*q;if(!iden){if(RNG()<.5)b+=pick([-3,-2,-1,1,2,3]);else a+=pick([-2,2]);}
+      if(a===0)continue;
+      Ls=`(x${sg(p)})^2-(x${sg(q)})^2`;Rs=lin([[a,'x'],[b,'']]);
+    }else if(v==='dos'){
+      const k=ri(2,5),p=Math.abs(kSq());const c=iden?k*p*p:pick([p*p,k*p*p+pick([-3,-2,-1,1,2,3])]);if(!iden&&(c===k*p*p||c%k===0))continue;
+      Ls=`${k}(x+${p})(x-${p})`;Rs=`${k}x^2-${c}`;
     }else{
-      const p=nz(-5,5),q=nz(-5,5);let r=nz(-5,5),s=p+2*q-2*r;if(s===0)continue;
-      if(!iden){s+=pick([-2,-1,1,2]);if(s===0)continue;}
-      k=p*q-r*s;if(k===0)continue;
-      Ls=`(2x${sg(p)})(x${sg(q)})`;Rs=`(x${sg(r)})(2x${sg(s)})${sg(k)}`;L=P.from(Ls);Rm=P.from(`(x${sg(r)})(2x${sg(s)})`);
+      const a=pick([1,2,4]);const b=a===1?Math.abs(kSq()):ri(1,9);if(gcd(a,b)>1)continue;const s=pick(['+','-']);
+      Ls=`(${co(a)}x${s}${b})^2`;Rs=iden?P.str(P.from(Ls)):`${co(a*a)}x^2+${b*b}`;
     }
-    const Rp=P.add(Rm,P.c(k));
-    const lhsExpanded=Math.random()<.4;if(lhsExpanded)Ls=P.str(L);
-    const sol=`左方 = ${m(Ls)}<br>${lhsExpanded?'':`　　 = ${m(P.str(L))}<br>`}右方 = ${m(Rs)}<br>　　 = ${m(P.str(Rm)+sg(k))}<br>　　 = ${m(P.str(Rp))}<br>${iden?'∵ 左方 = 右方　∴ 該方程<b>是</b>恆等式。':'∵ 左方 ≠ 右方　∴ 該方程<b>不是</b>恆等式。'}`;
-    return mkChoice({html:`判斷以下方程是否恆等式：<div style="margin:8px 0 0 10px">${m(Ls+'='+Rs)}</div>`,
+    const L=P.from(Ls),Rp=P.from(Rs);const truth=P.eq(L,Rp);if(truth!==iden)continue;
+    const sol=`左方 = ${m(Ls)}<br>　　 = ${m(P.str(L))}<br>右方 = ${m(Rs)}<br>　　 = ${m(P.str(Rp))}<br>${iden?'∵ 左方 = 右方　∴ 該方程<b>是</b>恆等式。':'∵ 左方 ≠ 右方　∴ 該方程<b>不是</b>恆等式。'}`;
+    const q=mkChoice({html:`判斷以下方程是否恆等式：<div style="margin:8px 0 0 10px">${m(Ls+'='+Rs)}</div>`,
       hint:'把左方、右方<b>分開</b>展開及化簡，再比較兩邊是否完全相同。',sol},
       ['是恆等式','不是恆等式'],iden?0:1,'把兩邊分別展開，逐項比較 x² 項、x 項和常數項。');
+    q.meta={struct:'idj:'+v,alg:[{role:'lhs',s:Ls},{role:'rhs',s:Rs}],opts:[truth,!truth],geo:{lhsExpanded:false}};
+    return q;
   }
 }
 function g_idc1(){
-  if(Math.random()<.4){
-    const a=nz(-15,15),b=Math.random()<.25?0:nz(-12,12),c=nz(-15,15);const poly=P.str(new Map([['x2',a],['x1',b],['',c]].filter(e=>e[1])));
-    return mkFields({html:`若 ${m(poly+'≡Ax^2+Bx+C')}，求常數 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,
-      hint:'恆等式兩邊同類項的係數相等。注意：係數要連同前面的正負號；沒有出現的項，係數是 0。',
-      sol:`比較 ${m('x^2')} 項：${vv('A')} = ${a}<br>比較 ${m('x')} 項：${vv('B')} = ${b}<br>比較常數項：${vv('C')} = ${c}`},
-      [{label:'A',type:'number',target:a,ans:String(a)},{label:'B',type:'number',target:b,ans:String(b)},{label:'C',type:'number',target:c,ans:String(c)}]);
+  const v=pick(['collect','prod','square']);
+  if(v==='collect'){
+    for(;;){
+      const a=pick([1,-1])*ri(3,9),b=nz(-9,9),c=nz(-12,12);if(gcd(gcd(a,b),c)>1)continue;
+      const split=n=>{let u;do{u=nz(-9,9);}while(u===n);return [u,n-u];};
+      const [a1,a2]=split(a),[b1,b2]=split(b),[c1,c2]=split(c);
+      const terms=shuffle([[a1,'x^2'],[a2,'x^2'],[b1,'x'],[b2,'x'],[c1,''],[c2,'']]).filter(t=>t[0]!==0);
+      const disp=lin(terms);if(!P.eq(P.from(disp),P.from(lin([[a,'x^2'],[b,'x'],[c,'']]))))continue;
+      const q=mkFields({html:`若 ${m(disp+'≡Ax^2+Bx+C')}，求常數 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,
+        hint:'先把左方的同類項合併，再與右方逐項比較係數（連正負號）。',
+        sol:`左方 = ${m(lin([[a,'x^2'],[b,'x'],[c,'']]))}<br>比較係數：<b>${vv('A')} = ${a}</b>，<b>${vv('B')} = ${b}</b>，<b>${vv('C')} = ${c}</b>`},
+        [{label:'A',type:'number',target:a,ans:String(a)},{label:'B',type:'number',target:b,ans:String(b)},{label:'C',type:'number',target:c,ans:String(c)}]);
+      q.meta={struct:'idc1:collect',alg:[{role:'lhs',s:disp}],chk:{lhs:disp,rhs:'A*x^2+B*x+C',vars:['A','B','C']}};
+      return q;
+    }
   }
-  const a=ri(1,3),c=ri(1,2),b=nz(-7,7),d=nz(-7,7);const L=`(${co(a)}x${sg(b)})(${co(c)}x${sg(d)})`;const p=P.from(L);
-  const A=a*c,B=a*d+b*c,C=b*d;
-  return mkFields({html:`若 ${m(L+'≡Ax^2+Bx+C')}，求常數 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,
-    hint:'先把左方展開，再與右方逐項比較係數。',
-    sol:`左方 = ${m(P.str(p))}<br>比較係數：${vv('A')} = ${A}，${vv('B')} = ${B}，${vv('C')} = ${C}`},
-    [{label:'A',type:'number',target:A,ans:String(A)},{label:'B',type:'number',target:B,ans:String(B)},{label:'C',type:'number',target:C,ans:String(C)}]);
+  if(v==='prod'){
+    const [a,c]=pick([[3,1],[3,2],[1,3],[2,3]]);let b,d;do{b=nz(-7,7);d=nz(-7,7);}while(gcd(a,b)>1||gcd(c,d)>1);const L=`(${co(a)}x${sg(b)})(${co(c)}x${sg(d)})`;const p=P.from(L);
+    const A=a*c,B=a*d+b*c,C=b*d;
+    const q=mkFields({html:`若 ${m(L+'≡Ax^2+Bx+C')}，求常數 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,
+      hint:'先把左方展開，再與右方逐項比較係數。',
+      sol:`左方 = ${m(P.str(p))}<br>比較係數：<b>${vv('A')} = ${A}</b>，<b>${vv('B')} = ${B}</b>，<b>${vv('C')} = ${C}</b>`},
+      [{label:'A',type:'number',target:A,ans:String(A)},{label:'B',type:'number',target:B,ans:String(B)},{label:'C',type:'number',target:C,ans:String(C)}]);
+    q.meta={struct:'idc1:prod',alg:[{role:'lhs',s:L}],chk:{lhs:L,rhs:'A*x^2+B*x+C',vars:['A','B','C']}};
+    return q;
+  }
+  const A=kSq();
+  const B=2*A,C=A*A;const R_=`x^2${sg(B)}x+C`;
+  const q=mkFields({html:`若 ${m(`(x+A)^2≡${R_}`)}，求常數 ${vv('A')} 及 ${vv('C')}。`,
+    hint:`展開左方：${m('(x+A)^2=x^2+2Ax+A^2')}，再比較 ${m('x')} 項和常數項。`,
+    sol:`左方 = ${m('x^2+2Ax+A^2')}<br>比較 ${m('x')} 項係數：2${vv('A')} = ${B}　⇒　<b>${vv('A')} = ${A}</b><br>比較常數項：${vv('C')} = ${vv('A')}² = <b>${C}</b>`},
+    [{label:'A',type:'number',target:A,ans:String(A)},{label:'C',type:'number',target:C,ans:String(C)}]);
+  q.meta={struct:'idc1:square',alg:[{role:'rhs',s:`x^2${sg(B)}x`}],chk:{lhs:'(x+A)^2',rhs:R_,vars:['A','C']}};
+  return q;
 }
 function g_idc2(){
-  for(;;){
-    const mm=ri(2,3),n=ri(1,4),p=mm*nz(-3,3),q=nz(-7,7);
-    const A=q+n*p/mm,B=p*q-A;if(A===0||B===0)continue;
-    const Rs=`(${mm}x${sg(p)})(${co(n)}x${sg(q)})`;const Rp=P.from(Rs);
-    return mkFields({html:`考慮 ${m(`${mm*n}x^2+A(${mm}x+1)+B≡${Rs}`)}，其中 ${vv('A')} 和 ${vv('B')} 都是常數。求 ${vv('A')} 及 ${vv('B')}。`,
-      hint:`左方展開得 ${m(`${mm*n}x^2+${mm}Ax+A+B`)}；右方也展開，再比較 ${m('x')} 項和常數項。`,
-      sol:`左方 = ${m(`${mm*n}x^2+${mm}Ax+A+B`)}<br>右方 = ${m(P.str(Rp))}<br>比較 ${m('x')} 項係數：${mm}${vv('A')} = ${mm*A}　⇒　<b>${vv('A')} = ${A}</b><br>比較常數項：${vv('A')} + ${vv('B')} = ${p*q}　⇒　${A} + ${vv('B')} = ${p*q}　⇒　<b>${vv('B')} = ${B}</b>`},
+  const v=pick(['brk','sq','two']);
+  if(v==='brk'){
+    const q0=nz(-6,6),A=nz(-7,7),B=nz(-9,9),lead=pick([3,4,5]);if(lead*q0+A===0||!primitive(P.from(`(${lead}x${sg(A)})(x${sg(q0)})${sg(B)}`)))return g_idc2();
+    const L=`(${co(lead)}x+A)(x${sg(q0)})+B`;const Rp=P.str(P.from(`(${co(lead)}x${sg(A)})(x${sg(q0)})${sg(B)}`));
+    const bx=lead*q0+A,c0=A*q0;
+    const q=mkFields({html:`若 ${m(`${L}≡${Rp}`)}，其中 ${vv('A')} 和 ${vv('B')} 都是常數。求 ${vv('A')} 及 ${vv('B')}。`,
+      hint:`先把左方展開，再比較 ${m('x')} 項和常數項。`,
+      sol:`左方 = ${m(`${co(lead)}x^2${sg(lead*q0)}x+Ax${sg(q0)}A+B`)}<br>比較 ${m('x')} 項係數：${lead*q0} + ${vv('A')} = ${bx}　⇒　<b>${vv('A')} = ${A}</b><br>比較常數項：${q0}${vv('A')} + ${vv('B')} = ${c0+B}　⇒　${c0} + ${vv('B')} = ${c0+B}　⇒　<b>${vv('B')} = ${B}</b>`},
       [{label:'A',type:'number',target:A,ans:String(A)},{label:'B',type:'number',target:B,ans:String(B)}]);
+    q.meta={struct:'idc2:bracket-unknown',alg:[{role:'rhs',s:Rp}],chk:{lhs:L,rhs:Rp,vars:['A','B']},geo:{form:'(ax+A)(x+q)+B'}};
+    return q;
+  }
+  if(v==='sq'){
+    const A=ri(2,4),B=nz(-5,5),C=nz(-9,9);if(!primitive(P.from(`${A}(x${sg(B)})^2${sg(C)}`)))return g_idc2();const Rp=P.str(P.from(`${A}(x${sg(B)})^2${sg(C)}`));
+    const q=mkFields({html:`若 ${m(`A(x+B)^2+C≡${Rp}`)}，其中 ${vv('A')}、${vv('B')} 和 ${vv('C')} 都是常數。求 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,
+      hint:`展開左方：${m('A(x+B)^2+C=Ax^2+2ABx+AB^2+C')}，由 ${m('x^2')} 項開始逐項比較。`,
+      sol:`左方 = ${m('Ax^2+2ABx+AB^2+C')}<br>比較 ${m('x^2')} 項：<b>${vv('A')} = ${A}</b><br>比較 ${m('x')} 項：2(${A})${vv('B')} = ${2*A*B}　⇒　<b>${vv('B')} = ${B}</b><br>比較常數項：${A}(${B})² + ${vv('C')} = ${A*B*B+C}　⇒　<b>${vv('C')} = ${C}</b>`},
+      [{label:'A',type:'number',target:A,ans:String(A)},{label:'B',type:'number',target:B,ans:String(B)},{label:'C',type:'number',target:C,ans:String(C)}]);
+    q.meta={struct:'idc2:square-form',alg:[{role:'rhs',s:Rp}],chk:{lhs:'A(x+B)^2+C',rhs:Rp,vars:['A','B','C']},geo:{form:'A(x+B)^2+C'}};
+    return q;
+  }
+  for(;;){
+    const A=pick([2,3,5]),p=nz(-5,5),B=nz(-7,7);if(A*B+2*p===0||gcd(A,p)>1||B%2===0)continue;
+    const Rp=P.str(P.from(`(${A}x${sg(p)})(2x${sg(B)})`));
+    const q=mkFields({html:`若 ${m(`(Ax${sg(p)})(2x+B)≡${Rp}`)}，其中 ${vv('A')} 和 ${vv('B')} 都是常數。求 ${vv('A')} 及 ${vv('B')}。`,
+      hint:`展開左方：${m(`(Ax${sg(p)})(2x+B)=2Ax^2+ABx${sg(2*p)}x${sg(p)}B`)}，先比較 ${m('x^2')} 項，再比較常數項。`,
+      sol:`左方 = ${m(`2Ax^2+(AB${sg(2*p)})x${sg(p)}B`)}<br>比較 ${m('x^2')} 項：2${vv('A')} = ${2*A}　⇒　<b>${vv('A')} = ${A}</b><br>比較常數項：${p}${vv('B')} = ${p*B}　⇒　<b>${vv('B')} = ${B}</b><br><span class="small">核對 ${m('x')} 項：${A}(${B}) ${sg(2*p).replace('-','− ').replace('+','+ ')} = ${A*B+2*p} ✓</span>`},
+      [{label:'A',type:'number',target:A,ans:String(A)},{label:'B',type:'number',target:B,ans:String(B)}]);
+    q.meta={struct:'idc2:two-brackets',alg:[{role:'rhs',s:Rp}],chk:{lhs:`(A*x${sg(p)})(2x+B)`,rhs:Rp,vars:['A','B']},geo:{form:'(Ax+p)(2x+B)'}};
+    return q;
   }
 }
 function g_idp(){
-  const v=ri(1,3);let id,steps,bad;
+  const v=ri(1,3);let id,steps,bad,L,Rr;
   if(v===1){
-    let k,mm,n;do{k=ri(2,6);mm=ri(1,4);n=ri(1,9);}while(n-k*mm===0);
-    const L=`${k}(x-${co(mm)}y)+${co(n)}y`,Rr=`${k}x${sg(n-k*mm).replace(/(\d+)$/,'$1y').replace(/^([+-])1y$/,'$1y')}`;
+    let k,mm,n,c;do{k=ri(2,6);mm=ri(1,4);n=ri(1,9);c=nz(-9,9);}while(n-k*mm===0);
+    L=`${k}(x-${co(mm)}y)+${co(n)}y${sg(c)}`;Rr=lin([[k,'x'],[n-k*mm,'y'],[c,'']]);
     id=`${L}≡${Rr}`;
-    steps=[`左方 = ${m(L)}`,`= ${m(`${k}x-${k*mm}y+${co(n)}y`)}`,`= ${m(Rr)}`,`= 右方`];
-    bad=`= ${m(`${k}x-${co(mm)}y+${co(n)}y`)}`;
+    steps=[`左方 = ${m(L)}`,`= ${m(`${k}x-${k*mm}y+${co(n)}y${sg(c)}`)}`,`= ${m(Rr)}`,`= 右方`];
+    bad=`= ${m(`${k}x-${co(mm)}y+${co(n)}y${sg(c)}`)}`;
   }else if(v===2){
-    const a=ri(2,9);id=`(x+${a})^2-x^2≡${2*a}x+${a*a}`;
-    steps=[`左方 = ${m(`(x+${a})^2-x^2`)}`,`= ${m(`x^2+${2*a}x+${a*a}-x^2`)}`,`= ${m(`${2*a}x+${a*a}`)}`,`= 右方`];
+    const a=ri(2,9);L=`(x+${a})^2-x^2`;Rr=`${2*a}x+${a*a}`;id=`${L}≡${Rr}`;
+    steps=[`左方 = ${m(L)}`,`= ${m(`x^2+${2*a}x+${a*a}-x^2`)}`,`= ${m(Rr)}`,`= 右方`];
     bad=`= ${m(`x^2+${a*a}-x^2`)}`;
   }else{
-    const a=ri(2,9);id=`(x+${a})(x-${a})+${a*a}≡x^2`;
-    steps=[`左方 = ${m(`(x+${a})(x-${a})+${a*a}`)}`,`= ${m(`x^2-${a*a}+${a*a}`)}`,`= ${m('x^2')}`,`= 右方`];
+    const a=ri(2,9);L=`(x+${a})(x-${a})+${a*a}`;Rr='x^2';id=`${L}≡${Rr}`;
+    steps=[`左方 = ${m(L)}`,`= ${m(`x^2-${a*a}+${a*a}`)}`,`= ${m('x^2')}`,`= 右方`];
     bad=`= ${m(`x^2-${2*a}x+${a*a}+${a*a}`)}`;
   }
   const concl=`∴ ${m(id)}`;
   const all=[...steps,concl,bad];const order=shuffle(all.map((_,i)=>i));
   const shown=order.map(i=>all[i]);const correctIdx=[0,1,2,3,4].map(i=>order.indexOf(i));
-  return mkOrder({html:`證明 ${m(id)}。<br><span class="small">選出正確的步驟並按次序排好（其中有一個步驟是錯的，不要選它）。</span>`,
+  const q=mkOrder({html:`證明 ${m(id)}。<br><span class="small">選出正確的步驟並按次序排好（其中有一個步驟是錯的，不要選它）。</span>`,
     hint:'由<b>左方</b>開始，逐步化簡，直至得出右方；最後一行寫結論「∴ …」。小心那個計錯了的步驟。',
     sol:[...steps,concl].join('<br>')},shown,correctIdx);
+  q.meta={struct:'idp:'+v,alg:[{role:'lhs',s:L},{role:'rhs',s:Rr}],chk:{proofL:L,proofR:Rr}};
+  return q;
 }
 
 /* ======================= 課題二：展開及因式分解 ======================= */
 function g_eof(){
-  const p=nz(-6,6),q=nz(-6,6);const f=`(x${sg(p)})(x${sg(q)})`,e=P.str(P.from(f));const isExp=Math.random()<.5;
-  const [a,b]=isExp?[f,e]:[e,f];
-  return mkChoice({html:`以下的運算是「展開」還是「因式分解」？<div style="margin:8px 0 0 14px">${m(a)}<br>${m('='+b)}</div>`,
-    hint:'由「積」（括號相乘）變成「和」（多項式）是展開；由「和」寫成「積」是因式分解。',
-    sol:isExp?'由括號相乘（積）變成多項式（和）　⇒　<b>展開</b>':'由多項式（和）寫成括號相乘（積）　⇒　<b>因式分解</b>'},
-    ['展開','因式分解'],isExp?0:1,'看看是由「積」變成「和」，還是由「和」變成「積」。');
+  for(;;){
+    const form=pick(['mono','dos','nonmonic','ps']);let f;
+    if(form==='mono'){const k=ri(2,6),c=ri(2,7);const [u,w]=pick([['a','b'],['p','q'],['x','y'],['m','n']]);f=`${k}${u}(${u}-${c}${w})`;}
+    else if(form==='dos'){const a=pick([1,3,4,5]),b=a===1?Math.abs(kSq()):ri(2,9);if(gcd(a,b)>1)continue;f=`(${co(a)}x+${b})(${co(a)}x-${b})`;}
+    else if(form==='nonmonic'){const p=nz(-6,6),q=nz(-6,6);if(gcd(3,p)>1)continue;f=`(3x${sg(p)})(x${sg(q)})`;}
+    else{const k=nz(-6,6);if(Math.abs(k)===1)continue;f=`(x${sg(k)}y)^2`;}
+    const e=P.str(P.from(f));const isExp=RNG()<.5;const [a,b]=isExp?[f,e]:[e,f];
+    const q=mkChoice({html:`以下的運算是「展開」還是「因式分解」？<div style="margin:8px 0 0 14px">${m(a)}<br>${m('='+b)}</div>`,
+      hint:'由「積」（括號相乘）變成「和」（多項式）是展開；由「和」寫成「積」是因式分解。',
+      sol:isExp?'由括號相乘（積）變成多項式（和）　⇒　<b>展開</b>':'由多項式（和）寫成括號相乘（積）　⇒　<b>因式分解</b>'},
+      ['展開','因式分解'],isExp?0:1,'看看是由「積」變成「和」，還是由「和」變成「積」。');
+    q.meta={struct:'eof:'+form,alg:[{role:'prod',s:f},{role:'sum',s:e}],opts:[isExp,!isExp]};
+    return q;
+  }
 }
-function g_match(){
-  const [a,b]=pick([['a','b'],['x','y'],['p','q'],['m','n']]);
-  const rows=[`(${a}+${b})^2`,`(${a}-${b})^2`,`(${a}+${b})(${a}-${b})`];
-  const ex=[`${a}^2+2${a}${b}+${b}^2`,`${a}^2-2${a}${b}+${b}^2`,`${a}^2-${b}^2`];
-  const pool=shuffle([0,1,2]);const opts=pool.map(i=>m(ex[i]));
-  return mkSelect({html:'配對下列恆等式：為每一個式子選出它的展開式。',
-    hint:'和的平方有 +2ab；差的平方有 −2ab；平方差沒有中間項。',
-    sol:rows.map((r,i)=>`${m(r+'≡'+ex[i])}`).join('<br>')},
-    rows.map((r,i)=>({st:m(r)+' ≡',ans:pool.indexOf(i)})),opts);
+function g_idform(){
+  const [a,b]=pick([['a','b'],['x','y'],['p','q'],['m','n'],['h','k']]);
+  const v=pick(['fill','wrong','pick']);
+  const ID=[{l:`(${a}+${b})^2`,r:`${a}^2+2${a}${b}+${b}^2`},{l:`(${a}-${b})^2`,r:`${a}^2-2${a}${b}+${b}^2`},{l:`(${a}+${b})(${a}-${b})`,r:`${a}^2-${b}^2`}];
+  if(v==='fill'){
+    const i=ri(0,2);let stem,opts,truth;
+    if(i<2){stem=`${m(ID[i].l)} ≡ ${m(`${a}^2`)} ＿＿＿ ${m(`+${b}^2`)}`;const raw=[`+2${a}${b}`,`-2${a}${b}`,`+${a}${b}`,`-${a}${b}`];
+      opts=shuffle(raw);truth=opts.map(o=>P.eq(P.from(`${a}^2${o}+${b}^2`),P.from(ID[i].l)));}
+    else{stem=`${m(ID[2].l)} ≡ ${m(`${a}^2`)} ＿＿＿`;const raw=[`-${b}^2`,`+${b}^2`,`-2${a}${b}`,`-2${b}^2`];
+      opts=shuffle(raw);truth=opts.map(o=>P.eq(P.from(`${a}^2${o}`),P.from(ID[2].l)));}
+    const ci=truth.indexOf(true);
+    const q=mkChoice({html:`在空格填上適當的項，使它成為恆等式：<div style="margin:8px 0 0 14px">${stem}</div>`,
+      hint:'和的平方：+2ab；差的平方：−2ab；平方差：沒有中間項，最後是 −b²。',sol:`${m(ID[i].l+'≡'+ID[i].r)}　∴ 空格是 <b>${m(opts[ci])}</b>`},
+      opts.map(o=>m(o)),ci,'把左方展開再比較。');
+    q.meta={struct:'idform:fill',alg:[],opts:truth};return q;
+  }
+  if(v==='wrong'){
+    const WR=[{l:`(${a}+${b})^2`,r:`${a}^2+${b}^2`},{l:`(${a}-${b})^2`,r:`${a}^2-${b}^2`},{l:`(${a}-${b})^2`,r:`${a}^2-2${a}${b}-${b}^2`},{l:`(${a}+${b})(${a}-${b})`,r:`${a}^2+${b}^2`},{l:`(${a}+${b})(${a}-${b})`,r:`${a}^2-2${a}${b}-${b}^2`}];
+    const w=pick(WR);const items=shuffle([...ID,w]);const truth=items.map(it=>!P.eq(P.from(it.l),P.from(it.r)));
+    const ci=truth.indexOf(true);
+    const q=mkChoice({html:'下列哪一個<b>不是</b>恆等式？',hint:'把每個左方展開，看看是否等於右方。',
+      sol:`${m(items[ci].l)} = ${m(P.str(P.from(items[ci].l)))}，不等於 ${m(items[ci].r)}<br>∴ 答案是 <b>${m(items[ci].l+'≡'+items[ci].r)}</b>`},
+      items.map(it=>m(it.l+'≡'+it.r)),ci,'把每個左方展開，逐一比較。');
+    q.meta={struct:'idform:wrong',alg:[],opts:truth};return q;
+  }
+  for(;;){
+    const kind=pick(['ps','ms','dos']);const p=ri(2,5),r=ri(2,5);if(gcd(p,r)>1)continue;
+    let e;if(kind==='ps')e=`(${p}${a}+${r}${b})^2`;else if(kind==='ms')e=`(${p}${a}-${r}${b})^2`;else e=`(${p}${a}+${r}${b})(${p}${a}-${r}${b})`;
+    const right=P.str(P.from(e));
+    const cands=[right,`${p*p}${a}^2+${r*r}${b}^2`,`${p}${a}^2${kind==='ms'?'-':'+'}${2*p*r}${a}${b}+${r}${b}^2`,`${p*p}${a}^2${kind==='ms'?'-':'+'}${p*r}${a}${b}+${r*r}${b}^2`,`${p*p}${a}^2-${r*r}${b}^2`,`${p*p}${a}^2-${2*p*r}${a}${b}-${r*r}${b}^2`];
+    const uniq=[];for(const c of cands){if(!uniq.some(u=>P.eq(P.from(u),P.from(c))))uniq.push(c);}
+    const wrong=shuffle(uniq.slice(1)).slice(0,3);if(wrong.length<3)continue;const opts=shuffle([right,...wrong]);
+    const truth=opts.map(o=>P.eq(P.from(o),P.from(e)));const ci=truth.indexOf(true);
+    const q=mkChoice({html:`${m(e)} 的展開式是？`,hint:'先認出是哪一條恆等式；有係數時，整項一起平方。',sol:`${m(e)} = <b>${m(right)}</b>`},
+      opts.map(o=>m(o)),ci,'記住：整項一起平方，中間項是 2ab。');
+    q.meta={struct:'idform:pick',alg:[{role:'expr',s:e}],opts:truth};return q;
+  }
 }
 function g_exp(){
-  const v=ri(1,3);let s,wr=[],hint;
-  if(v===1){const k=nz(-9,9);s=`(x${sg(k)})^2`;wr.push({p:P.from(`x^2+${k*k}`),msg:'漏了中間項 2ab！(a ± b)² 一定有中間項。'});wr.push({p:P.from(`x^2${sg(k)}x+${k*k}`),msg:'中間項應該是 2 × x × '+Math.abs(k)+'，不要漏了「2」。'});hint='用 (a ± b)² = a² ± 2ab + b²。';}
-  else if(v===2){const a=ri(2,5),b=nz(-7,7);s=`(${a}x${sg(b)})^2`;wr.push({p:P.from(`${a*a}x^2+${b*b}`),msg:'漏了中間項 2ab！'});wr.push({p:P.from(`${a}x^2${sg(2*a*b)}x+${b*b}`),msg:`(${a}x)² = ${a*a}x²，係數也要平方！`});wr.push({p:P.from(`${a*a}x^2${sg(a*b)}x+${b*b}`),msg:'中間項是 2ab，不要漏了「2」。'});hint=`把 ${a}x 看成 a：(${a}x)² 要寫成 ${a*a}x²。`;}
-  else{const a=ri(1,5),b=ri(1,9);s=Math.random()<.5?`(${co(a)}x-${b})(${co(a)}x+${b})`:`(${co(a)}x+${b})(${co(a)}x-${b})`;wr.push({p:P.from(`${a*a}x^2+${b*b}`),msg:'平方差：(a + b)(a − b) = a² − b²，中間是減號。'});if(a>1)wr.push({p:P.from(`${a}x^2-${b*b}`),msg:`(${a}x)² = ${a*a}x²，係數也要平方！`});hint='用平方差：(a + b)(a − b) = a² − b²。';}
-  const t=P.from(s);
-  return mkFields({html:`展開 ${m(s)}。`,hint,sol:`${m(s)} = <b>${m(P.str(t))}</b>`},
-    [{label:'答案',type:'expr',mode:'expand',target:t,ans:P.str(t),wrongs:wr}]);
+  for(;;){
+    const form=pick(['sq1','sq2','sq3','dos1','dos2','dos3']);let s,wr=[],hint;
+    if(form==='sq1'){const k=pick([1,-1])*ri(8,12);s=`(x${sg(k)})^2`;wr.push({p:P.from(`x^2+${k*k}`),msg:'漏了中間項 2ab！(a ± b)² 一定有中間項。'});wr.push({p:P.from(`x^2${sg(k)}x+${k*k}`),msg:'中間項應該是 2 × x × '+Math.abs(k)+'，不要漏了「2」。'});hint='用 (a ± b)² = a² ± 2ab + b²。';}
+    else if(form==='sq2'){const a=pick([2,4,5]),b=nz(-9,9);if(gcd(a,b)>1)continue;s=`(${a}x${sg(b)})^2`;wr.push({p:P.from(`${a*a}x^2+${b*b}`),msg:'漏了中間項 2ab！'});wr.push({p:P.from(`${a}x^2${sg(2*a*b)}x+${b*b}`),msg:`(${a}x)² = ${a*a}x²，係數也要平方！`});wr.push({p:P.from(`${a*a}x^2${sg(a*b)}x+${b*b}`),msg:'中間項是 2ab，不要漏了「2」。'});hint=`把 ${a}x 看成 a：(${a}x)² 要寫成 ${a*a}x²。`;}
+    else if(form==='sq3'){const a=ri(1,4),b=nz(-7,7);if(Math.abs(b)===1||gcd(a,b)>1)continue;s=`(${co(a)}x${sg(b)}y)^2`;wr.push({p:P.from(`${a*a}x^2+${b*b}y^2`),msg:'漏了中間項 2ab！'});if(a>1)wr.push({p:P.from(`${a}x^2${sg(2*a*b)}xy+${b*b}y^2`),msg:`(${a}x)² = ${a*a}x²，係數也要平方！`});hint='兩個字母也一樣：(a ± b)² = a² ± 2ab + b²，中間項是 2 × 頭 × 尾。';}
+    else if(form==='dos1'){const k=ri(8,12);s=RNG()<.5?`(x-${k})(x+${k})`:`(x+${k})(x-${k})`;wr.push({p:P.from(`x^2+${k*k}`),msg:'平方差：(a + b)(a − b) = a² − b²，中間是減號。'});hint='用平方差：(a + b)(a − b) = a² − b²。';}
+    else if(form==='dos2'){const a=ri(3,5),b=ri(1,9);if(gcd(a,b)>1)continue;s=RNG()<.5?`(${a}x-${b})(${a}x+${b})`:`(${a}x+${b})(${a}x-${b})`;wr.push({p:P.from(`${a*a}x^2+${b*b}`),msg:'平方差：(a + b)(a − b) = a² − b²，中間是減號。'});wr.push({p:P.from(`${a}x^2-${b*b}`),msg:`(${a}x)² = ${a*a}x²，係數也要平方！`});hint='用平方差：(a + b)(a − b) = a² − b²。';}
+    else{const a=ri(1,5),b=ri(2,7);if(gcd(a,b)>1)continue;s=`(${co(a)}x+${b}y)(${co(a)}x-${b}y)`;wr.push({p:P.from(`${a*a}x^2+${b*b}y^2`),msg:'平方差：(a + b)(a − b) = a² − b²，中間是減號。'});hint='用平方差：(a + b)(a − b) = a² − b²。';}
+    const t=P.from(s);
+    const q=mkFields({html:`展開 ${m(s)}。`,hint,sol:`${m(s)} = <b>${m(P.str(t))}</b>`},
+      [{label:'答案',type:'expr',mode:'expand',target:t,ans:P.str(t),wrongs:wr}]);
+    q.meta={struct:'exp:'+form,alg:[{role:'expr',s}]};return q;
+  }
 }
 function g_fac(){
-  const kind=pick(['cfnum','cflet','cf','cf','cf2','br','grp','dos','ps','cfps','cfdos','rev']);let disp,ans,hint,steps;
-  if(kind==='cfnum'){
-    let k,b;do{k=ri(2,9);b=nz(-6,6);}while(Math.abs(b)===1&&false);const [u,w]=pick([['x','y'],['a','b'],['p','q']]);ans=`${k}(${u}${b<0?'-':'+'}${co(Math.abs(b))}${w})`;disp=P.str(P.from(ans));
-    hint='兩項都有相同的數字因數，把它抽出來。';steps=`公因式是 ${k}`;
-  }else if(kind==='cflet'){
-    const [a,b,c]=pick([['a','b','c'],['x','y','z'],['p','q','r'],['m','n','k']]);const sgn=pick(['+','-']);ans=`${a}(${b}${sgn}${c})`;disp=P.str(P.from(ans));
-    hint=`兩項都有字母 ${m(a)}，把它抽出來。`;steps=`公因式是 ${m(a)}`;
-  }else if(kind==='cf'){
-    const k=ri(2,6),w=pick(['x','y']),n=pick([2,3]),sign=pick([1,1,-1]);const cs=[1,nz(-4,4),nz(-4,4)].slice(0,n);const ls=['a','b','c'];
-    const inner=lin(cs.map((c,i)=>[c,ls[i]]));const outer=sign*k;ans=`${outer<0?'-':''}${k}${w}(${inner})`;disp=P.str(P.from(ans));
-    hint=sign<0?'首項是負數，把負號連同公因式一起抽出來。':'找出各項共同的數字和字母，全部抽出來。';steps=`公因式是 ${m((outer<0?'-':'')+k+w)}`;
-  }else if(kind==='cf2'){
-    const k=ri(1,3),c=nz(-3,3);ans=`${co(k)}xy(x+y${sg(c)})`;disp=P.str(P.from(ans));hint='每一項都有 x 和 y，連同數字一起抽出來；抽完不要漏了常數項。';steps=`公因式是 ${m(co(k)+'xy')}`;
-  }else if(kind==='br'){
-    const mm=ri(2,9),c=nz(-6,6),plus=Math.random()<.4;disp=`${mm}(a${sg(c)})${plus?'+':'-'}y(a${sg(c)})`;ans=`(a${sg(c)})(${mm}${plus?'+':'-'}y)`;hint=`兩項都有括號 ${m(`(a${sg(c)})`)}，把它當作公因式抽出來。`;steps=`公因式是 ${m(`(a${sg(c)})`)}`;
-  }else if(kind==='grp'){
-    const k=nz(-6,6),[a,b,c]=pick([['a','b','c'],['a','b','x'],['p','q','y']]);ans=`(${a}+${b})(${c}${sg(k)})`;disp=P.str(P.from(ans));
-    hint='四項：兩項一組，各組抽公因式，再抽出相同的括號。';steps=`${m(`${c}(${a}+${b})${sg(k)}(${a}+${b})`)}`;
-  }else if(kind==='dos'){
-    let a,b;do{a=ri(1,9);b=ri(2,9);}while(gcd(a,b)>1);const [u,w]=pick([['a','b'],['x','y'],['p','q']]);disp=`${co(a*a)}${u}^2-${b*b}${w}^2`;ans=`(${co(a)}${u}+${b}${w})(${co(a)}${u}-${b}${w})`;
-    hint='兩項相減，而且都是平方數 → 用平方差 a² − b² = (a + b)(a − b)。';steps=`${m(`(${co(a)}${u})^2-(${b}${w})^2`)}`;
-  }else if(kind==='ps'){
-    let a,k;do{a=ri(1,3);k=ri(2,9);}while(gcd(a,k)>1);const s=pick(['+','-']);ans=`(${co(a)}x${s}${k}y)^2`;disp=P.str(P.from(ans));
-    hint='頭、尾都是平方數，中間項 = ±2 × 頭 × 尾 → 完全平方。';steps=`${m(`(${co(a)}x)^2${s}2(${co(a)}x)(${k}y)+(${k}y)^2`)}`;
-  }else if(kind==='cfps'){
-    const k=ri(2,5),c=nz(-6,6),sign=pick([1,-1]);ans=`${sign<0?'-':''}${k}(a${sg(c)})^2`;disp=P.str(P.from(ans));
-    hint=`先抽公因式 ${sign<0?'−':''}${k}，括號內就是完全平方。`;steps=`${m(`${sign<0?'-':''}${k}(${P.str(P.from(`(a${sg(c)})^2`))})`)}`;
-  }else if(kind==='cfdos'){
-    const k=ri(2,5),c=ri(2,9);ans=`${k}(x+${c})(x-${c})`;disp=P.str(P.from(ans));hint=`先抽公因式 ${k}，括號內是平方差。`;steps=`${m(`${k}(x^2-${c*c})`)}`;
-  }else{
-    const p=ri(2,5),c=ri(1,5),plus=Math.random()<.4;disp=`${p}a(y-${c})${plus?'+':'-'}b(${c}-y)`;ans=`(y-${c})(${p}a${plus?'-':'+'}b)`;
-    hint=`注意 ${m(`(${c}-y)`)} = ${m(`-(y-${c})`)}，先把括號變成相同。`;steps=`${m(`${p}a(y-${c})${plus?'-':'+'}b(y-${c})`)}`;
+  for(;;){
+    const kind=pick(['cfnum','cflet','cf','cf2','br','grp','dos','ps','cfps','cfdos','rev']);let disp,ans,hint,steps;
+    if(kind==='cfnum'){
+      const k=ri(2,9),a=ri(2,7),b=ri(2,7);if(gcd(a,b)>1)continue;const [u,w]=pick([['x','y'],['a','b'],['p','q'],['m','n']]);const three=RNG()<.4,c=nz(-9,9);
+      if(three&&gcd(gcd(a,b),c)>1)continue;
+      ans=`${k}(${a}${u}${pick(['+','-'])}${b}${w}${three?sg(c):''})`;disp=P.str(P.from(ans));hint='各項都有相同的數字因數，把最大的公因數抽出來。';steps=`公因式是 ${k}`;
+    }else if(kind==='cflet'){
+      const [u,w,z]=pick([['a','b','c'],['x','y','z'],['p','q','r'],['m','n','k']]);const t=ri(1,3);const s=pick(['+','-']);
+      if(t===1){ans=`${u}(${u}${s}${w})`;steps=`公因式是 ${m(u)}`;}
+      else if(t===2){ans=`${u}${w}(${u}${s}${w})`;steps=`公因式是 ${m(u+w)}`;}
+      else{ans=`${u}(${w}${s}${z}${pick(['+','-'])}${u})`;steps=`公因式是 ${m(u)}`;}
+      disp=P.str(P.from(ans));hint='找出每一項都有的字母（包括次方），把它抽出來。';
+    }else if(kind==='cf'){
+      const k=ri(2,6),w=pick(['x','y']),sign=pick([1,1,-1]);const c2=nz(-4,4),c3=nz(-5,5);const sq=RNG()<.35;
+      const inner=sq?lin([[1,'a'],[c2,'b']]):lin([[1,'a'],[c2,'b'],[c3,'']]);const outer=sign*k;const ow=sq?`${w}^2`:w;
+      ans=`${outer<0?'-':''}${k}${ow}(${inner})`;disp=P.str(P.from(ans));
+      hint=sign<0?'首項是負數，把負號連同公因式一起抽出來。':'找出各項共同的數字和字母，全部抽出來。';steps=`公因式是 ${m((outer<0?'-':'')+k+ow)}`;
+    }else if(kind==='cf2'){
+      const k=ri(1,3),c=nz(-3,3);ans=`${co(k)}xy(x+y${sg(c)})`;disp=P.str(P.from(ans));hint='每一項都有 x 和 y，連同數字一起抽出來；抽完不要漏了常數項。';steps=`公因式是 ${m(co(k)+'xy')}`;
+    }else if(kind==='br'){
+      const p=ri(2,6),r=ri(2,6),c=nz(-6,6),plus=RNG()<.5;if(gcd(p,r)>1)continue;const [u,w,v]=pick([['a','b','x'],['p','q','y'],['m','n','t']]);
+      disp=`${p}${u}(${v}${sg(c)})${plus?'+':'-'}${r}${w}(${v}${sg(c)})`;ans=`(${v}${sg(c)})(${p}${u}${plus?'+':'-'}${r}${w})`;hint=`兩項都有括號 ${m(`(${v}${sg(c)})`)}，把它當作公因式抽出來。`;steps=`公因式是 ${m(`(${v}${sg(c)})`)}`;
+    }else if(kind==='grp'){
+      const k=nz(-6,6),p=ri(1,3),r=ri(1,3);if((p===1&&r===1)||gcd(p,r)>1||Math.abs(k)===1)continue;const [a,b,c]=pick([['a','b','c'],['a','b','x'],['p','q','y'],['m','n','t']]);
+      ans=`(${co(p)}${a}+${co(r)}${b})(${c}${sg(k)})`;disp=P.str(P.from(ans));
+      hint='四項：兩項一組，各組抽公因式，再抽出相同的括號。';steps=`${m(`${c}(${co(p)}${a}+${co(r)}${b})${sg(k)}(${co(p)}${a}+${co(r)}${b})`)}`;
+    }else if(kind==='dos'){
+      const a=ri(2,9),b=ri(2,9);if(gcd(a,b)>1)continue;const [u,w]=pick([['a','b'],['x','y'],['p','q'],['m','n']]);disp=`${a*a}${u}^2-${b*b}${w}^2`;ans=`(${a}${u}+${b}${w})(${a}${u}-${b}${w})`;
+      hint='兩項相減，而且都是平方數 → 用平方差 a² − b² = (a + b)(a − b)。';steps=`${m(`(${a}${u})^2-(${b}${w})^2`)}`;
+    }else if(kind==='ps'){
+      const a=ri(2,4),k=ri(1,9);if(gcd(a,k)>1)continue;const s=pick(['+','-']);ans=`(${a}x${s}${co(k)}y)^2`;disp=P.str(P.from(ans));
+      hint='頭、尾都是平方數，中間項 = ±2 × 頭 × 尾 → 完全平方。';steps=`${m(`(${a}x)^2${s}2(${a}x)(${co(k)}y)+(${co(k)}y)^2`)}`;
+    }else if(kind==='cfps'){
+      const k=ri(2,5),c=nz(-5,5),sign=pick([1,-1]);ans=`${sign<0?'-':''}${k}(a${sg(c)}b)^2`.replace(/([+-])1b/,'$1b');disp=P.str(P.from(ans));
+      const inner=P.str(P.from(ans.replace(/^-?\d+/,'')));
+      hint=`先抽公因式 ${sign<0?'−':''}${k}，括號內就是完全平方。`;steps=`${m(`${sign<0?'-':''}${k}(${inner})`)}`;
+    }else if(kind==='cfdos'){
+      const k=ri(2,5),c=Math.abs(kSq());ans=`${k}(x+${c})(x-${c})`;disp=P.str(P.from(ans));hint=`先抽公因式 ${k}，括號內是平方差。`;steps=`${m(`${k}(x^2-${c*c})`)}`;
+    }else{
+      const p=ri(2,5),c=ri(2,6),plus=RNG()<.4;const [u,w,v]=pick([['a','b','y'],['m','n','x'],['h','k','t']]);
+      disp=`${p}${u}(${v}-${c})${plus?'+':'-'}${w}(${c}-${v})`;ans=`(${v}-${c})(${p}${u}${plus?'-':'+'}${w})`;
+      hint=`注意 ${m(`(${c}-${v})`)} = ${m(`-(${v}-${c})`)}，先把括號變成相同。`;steps=`${m(`${p}${u}(${v}-${c})${plus?'-':'+'}${w}(${v}-${c})`)}`;
+    }
+    const t=P.from(disp);
+    const q=mkFields({html:`因式分解 ${m(disp)}。`,hint,sol:`${m(disp)}<br>${steps.startsWith('公因式')?steps:'= '+steps}<br>= <b>${m(ans)}</b>`},
+      [{label:'答案',type:'expr',mode:'factor',target:t,ans}]);
+    q.meta={struct:'fac:'+kind,alg:[{role:'expr',s:disp},{role:'ans',s:ans}]};return q;
   }
-  const t=P.from(disp);
-  return mkFields({html:`因式分解 ${m(disp)}。`,hint,sol:`${m(disp)}<br>${steps.startsWith('公因式')?steps:'= '+steps}<br>= <b>${m(ans)}</b>`},
-    [{label:'答案',type:'expr',mode:'factor',target:t,ans}]);
 }
 function g_two(){
-  const p=ri(1,6),q=ri(1,6);
-  const a=`xy-${p}y-${q}x+${p*q}`,b=`(y-${q})^2-xy+${p}y+${q}x-${p*q}`;
-  const aa=`(x-${p})(y-${q})`,ba=`(y-${q})(y-x${p===q?'':sg(p-q)})`;
-  return mkFields({html:`(a) 因式分解 ${m(a)}。<br>(b) 利用 (a) 的結果，因式分解 ${m(b)}。`,
-    hint:`(a) 用分組分解。(b) 把後面四項寫成 ${m(`-(${a})`)}，再代入 (a) 的答案，然後抽出公共括號。`,
-    sol:`(a)　${m(a)} = ${m(`y(x-${p})-${q}(x-${p})`)} = <b>${m(aa)}</b><br>(b)　原式 = ${m(`(y-${q})^2-(${a})`)}<br>　　　　 = ${m(`(y-${q})^2-(x-${p})(y-${q})`)}<br>　　　　 = ${m(`(y-${q})[(y-${q})-(x-${p})]`)}<br>　　　　 = <b>${m(ba)}</b>`},
+  const v=pick(['dosx','psd','cfg']);let a,b,aa,ba,hint,sol;
+  if(v==='dosx'){
+    const k=Math.abs(kSq()),w=pick(['y','m','t']);a=`x^2-${k*k}`;b=`x^2-${k*k}+${w}(x+${k})`;aa=`(x+${k})(x-${k})`;ba=`(x+${k})(x-${k}+${w})`;
+    hint=`(b) 前兩項就是 (a) 的式子，寫成 ${m(aa)}，再抽出公共括號 ${m(`(x+${k})`)}。`;
+    sol=`(a)　${m(a)} = ${m(`x^2-${k}^2`)} = <b>${m(aa)}</b><br>(b)　原式 = ${m(`(x+${k})(x-${k})+${w}(x+${k})`)}<br>　　　　 = <b>${m(ba)}</b>`;
+  }else if(v==='psd'){
+    const k=kSq(),c=ri(2,5);a=P.str(P.from(`(x${sg(k)})^2`));b=`${a}-${c*c}y^2`;aa=`(x${sg(k)})^2`;ba=`(x${sg(k)}+${c}y)(x${sg(k)}-${c}y)`;
+    hint=`(b) 前三項就是 (a) 的式子，變成 ${m(`(x${sg(k)})^2-(${c}y)^2`)}，再用平方差。`;
+    sol=`(a)　${m(a)} = <b>${m(aa)}</b><br>(b)　原式 = ${m(`(x${sg(k)})^2-(${c}y)^2`)}<br>　　　　 = <b>${m(ba)}</b>`;
+  }else{
+    const k=ri(2,9);a=`${k}x+${k}y`;b=`${k}x+${k}y+x^2-y^2`;aa=`${k}(x+y)`;ba=`(x+y)(${k}+x-y)`;
+    hint=`(b) 前兩項用 (a) 的結果，後兩項用平方差，再抽出公共括號 ${m('(x+y)')}。`;
+    sol=`(a)　${m(a)} = <b>${m(aa)}</b><br>(b)　原式 = ${m(`${k}(x+y)+(x+y)(x-y)`)}<br>　　　　 = <b>${m(ba)}</b>`;
+  }
+  const q=mkFields({html:`(a) 因式分解 ${m(a)}。<br>(b) 利用 (a) 的結果，因式分解 ${m(b)}。`,hint,sol},
     [{label:'(a)',type:'expr',mode:'factor',target:P.from(a),ans:aa},{label:'(b)',type:'expr',mode:'factor',target:P.from(b),ans:ba}]);
+  q.meta={struct:'two:'+v,alg:[{role:'a',s:a},{role:'b',s:b}],geo:{partA:{dosx:'difference-of-squares',psd:'perfect-square',cfg:'common-factor'}[v],partB:{dosx:'common-bracket',psd:'difference-of-squares',cfg:'common-bracket+dos'}[v]}};
+  return q;
 }
 
 /* ======================= 課題三：相似三角形 ======================= */
 function drawTriPair(T1,T2,L1,L2,o){ // o: sides1,sides2 (labels per side index 0:01,1:12,2:20), angs1, angs2 (labels per vertex), arcs (n per vertex)
-  const [a,b]=layoutPair(T1,T2);let s=G.poly(a)+G.poly(b);
+  const [a,b]=layoutPair(T1,T2);let s=G.poly(a)+G.poly(b);const draw=[];
   for(const [pts,L,sides,angs] of [[a,L1,o.sides1,o.angs1],[b,L2,o.sides2,o.angs2]]){
     const c=G.cen(...pts);
     for(let i=0;i<3;i++){
       const P0=pts[i],P1=pts[(i+1)%3],P2=pts[(i+2)%3];
       s+=G.vlab(P0,c,L[i]);
       if(sides&&sides[i]!=null)s+=G.slab(P0,P1,c,sides[i],15,/[a-z]/.test(sides[i]));
-      if(angs&&angs[i])s+=G.mark(P0,P1,P2,{r:20,label:angs[i],lr:40});
+      if(angs&&angs[i]){s+=G.mark(P0,P1,P2,{r:20,label:angs[i],lr:40});const d=parseFloat(angs[i]);if(!isNaN(d))draw.push(DRAW(P0,P1,P2,d));}
       if(o.arcs&&o.arcs[i])s+=G.mark(P0,P1,P2,{r:16,n:o.arcs[i]});
     }
   }
-  return G.svg(440,210,s);
+  return {svg:G.svg(440,210,s),draw,pts:[a,b]};
 }
+function sideRatio(s){const g=s.reduce((x,y)=>gcd(x,y));return s.map(x=>x/g);}
 function g_cond(){
   const kind=pick(['AAA','SSS','SAS']);const base=pick(TRIPLES);const [L1,L2]=shuffle(LETTERS).slice(0,2);
   const [d,n]=pick([[1,2],[2,3],[2,5],[3,4],[3,5]]);
   const s1=base.map(x=>x*d),s2=base.map(x=>x*n);
-  const T1=xform(triFromSides(...s1),ri(-15,15),false),T2=xform(triFromSides(...s2),pick([ri(-40,40),180+ri(-30,30)]),Math.random()<.5);
+  const T1=xform(triFromSides(...s1),ri(-15,15),RNG()<.3),T2=xform(triFromSides(...s2),pick([ri(-40,40),180+ri(-30,30),90+ri(-20,20)]),RNG()<.5);
   const A=triAngles(...base).map(Math.round);A[2]=180-A[0]-A[1];
-  const o={};let sol;const t1=L1.join(''),t2=L2.join('');
+  const o={};let sol;const t1=L1.join(''),t2=L2.join('');let shown=[];
   const sideNames=(L)=>[L[0]+L[1],L[1]+L[2],L[2]+L[0]];const n1=sideNames(L1),n2=sideNames(L2);
   if(kind==='SSS'){o.sides1=s1.map(String);o.sides2=s2.map(String);sol=`${fr(vv(n1[0]),vv(n2[0]))} = ${fr(s1[0],s2[0])} = ${fr(d,n)}，${fr(vv(n1[1]),vv(n2[1]))} = ${fr(s1[1],s2[1])} = ${fr(d,n)}，${fr(vv(n1[2]),vv(n2[2]))} = ${fr(s1[2],s2[2])} = ${fr(d,n)}<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>三邊成比例</b>）`;}
-  else if(kind==='SAS'){o.sides1=[String(s1[0]),null,String(s1[2])];o.sides2=[String(s2[0]),null,String(s2[2])];o.angs1=[A[0]+'°'];o.angs2=[A[0]+'°'];
+  else if(kind==='SAS'){o.sides1=[String(s1[0]),null,String(s1[2])];o.sides2=[String(s2[0]),null,String(s2[2])];o.angs1=[A[0]+'°'];o.angs2=[A[0]+'°'];shown=[A[0]];
     sol=`${fr(vv(n1[0]),vv(n2[0]))} = ${fr(s1[0],s2[0])} = ${fr(d,n)}，${fr(vv(n1[2]),vv(n2[2]))} = ${fr(s1[2],s2[2])} = ${fr(d,n)}，而且夾角 ${ag(L1[0])} = ${ag(L2[0])} = ${A[0]}°<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>兩邊成比例且夾角相等</b>）`;}
-  else{o.angs1=[A[0]+'°',A[1]+'°'];o.angs2=[A[0]+'°',A[1]+'°'];sol=`${ag(L1[0])} = ${ag(L2[0])} = ${A[0]}°，${ag(L1[1])} = ${ag(L2[1])} = ${A[1]}°，第三對角也相等（△內角和）<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>AAA</b>）`;}
-  const names={AAA:'AAA',SSS:'三邊成比例',SAS:'兩邊成比例且夾角相等'};const trap=pick(['SAS','SSS','RHS','ASA']);
-  const opts=shuffle([names.AAA,names.SSS,names.SAS,trap]);
-  return mkChoice({html:`圖中，${tr(t1)} ~ ${tr(t2)}。它們相似的原因是？`,fig:drawTriPair(T1,T2,L1,L2,o),
+  else{
+    const other=RNG()<.5;o.angs1=[A[0]+'°',A[1]+'°'];o.angs2=other?[A[0]+'°',null,A[2]+'°']:[A[0]+'°',A[1]+'°'];shown=[A[0],A[1],...(other?[A[2]]:[])];
+    sol=other?`${tr(t2)} 中，${ag(L2[1])} = 180° − ${A[0]}° − ${A[2]}° = ${A[1]}°（△內角和）<br>∴ ${ag(L1[0])} = ${ag(L2[0])}，${ag(L1[1])} = ${ag(L2[1])}，${ag(L1[2])} = ${ag(L2[2])}<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>AAA</b>）`
+      :`${ag(L1[0])} = ${ag(L2[0])} = ${A[0]}°，${ag(L1[1])} = ${ag(L2[1])} = ${A[1]}°，第三對角也相等（△內角和）<br>∴ ${tr(t1)} ~ ${tr(t2)}（<b>AAA</b>）`;}
+  const names={AAA:'AAA',SSS:'三邊成比例',SAS:'兩邊成比例且夾角相等'};const trap=pick(['SAS','SSS','RHS','ASA','AAS']);
+  const opts=shuffle([names.AAA,names.SSS,names.SAS,trap]);const F=drawTriPair(T1,T2,L1,L2,o);
+  const q=mkChoice({html:`圖中，${tr(t1)} ~ ${tr(t2)}。它們相似的原因是？`,fig:F.svg,
     hint:'看圖中給了甚麼：三個角？三條邊？還是兩條邊和它們的夾角？記住 SAS、SSS、RHS 是<b>全等</b>的條件。',sol},
-    opts,opts.indexOf(names[kind]),r=>['SAS','SSS','RHS','ASA'].includes(opts[r])?`${opts[r]} 是<b>全等</b>三角形的條件，不可以用來證明相似！`:'再看看圖中給了哪些資料。');
+    opts,opts.indexOf(names[kind]),r=>['SAS','SSS','RHS','ASA','AAS'].includes(opts[r])?`${opts[r]} 是<b>全等</b>三角形的條件，不可以用來證明相似！`:'再看看圖中給了哪些資料。');
+  q.meta={struct:'cond:'+kind,geo:{type:'simcond',kind,s1:kind==='AAA'?[]:(kind==='SAS'?[s1[0],s1[2]]:s1),s2:kind==='AAA'?[]:(kind==='SAS'?[s2[0],s2[2]]:s2),ratio:sideRatio(base),angles:shown,right:false,opts:opts.slice()},draw:F.draw,opts:opts.map(x=>x===names[kind])};
+  return q;
 }
 function g_order(){
   const base=pick(TRIPLES);const [L1,L2]=shuffle(LETTERS).slice(0,2);const k=pick([1.4,1.6,1.8]);
-  const T1=xform(triFromSides(...base),ri(-10,10),false),T2=xform(triFromSides(...base.map(x=>x*k)),ri(0,359),Math.random()<.5);
+  const T1=xform(triFromSides(...base),ri(-10,10),RNG()<.3),T2=xform(triFromSides(...base.map(x=>x*k)),ri(0,359),RNG()<.5);
   const lab2=shuffle(L2);const o={arcs:[1,2,3]};
   const correct=lab2.join('');const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(p=>p.map(i=>L2[i]).join(''));
   const opts=shuffle([correct,...shuffle(perms.filter(p=>p!==correct)).slice(0,3)]);
-  return mkChoice({html:`圖中，相同弧線數目的角相等。完成：${tr(L1.join(''))} ~ △＿＿＿`,fig:drawTriPair(T1,T2,L1,lab2,o),
+  const q=mkChoice({html:`圖中，相同弧線數目的角相等。完成：${tr(L1.join(''))} ~ △＿＿＿`,fig:drawTriPair(T1,T2,L1,lab2,o).svg,
     hint:'先找 1 條弧線的角，對應頂點寫在第一位；然後 2 條弧線、3 條弧線。',
     sol:`${ag(L1[0])} 對應 ${ag(lab2[0])}（1 條弧線），${ag(L1[1])} 對應 ${ag(lab2[1])}（2 條弧線），${ag(L1[2])} 對應 ${ag(lab2[2])}（3 條弧線）<br>∴ ${tr(L1.join(''))} ~ <b>${tr(correct)}</b>`},
     opts.map(x=>tr(x)),opts.indexOf(correct),'頂點要按對應次序寫：相等的角放在同一個位置。');
+  q.meta={struct:'order',geo:{type:'simorder',ratio:sideRatio(base)},opts:opts.map(x=>x===correct)};
+  return q;
 }
 function g_side(){
   const base=pick(TRIPLES);const [d,n]=pick([[1,2],[2,3],[2,4],[2,5],[3,4],[3,5],[3,6],[4,6]]);const [L1,L2]=shuffle(LETTERS).slice(0,2);
   const s1=base.map(x=>x*d),s2=base.map(x=>x*n);
-  const T1=xform(triFromSides(...s1),ri(-8,8),false),T2=xform(triFromSides(...s2),ri(-25,25),Math.random()<.4);
-  const o={sides1:[String(s1[0]),String(s1[1]),'y'],sides2:[String(s2[0]),'x',String(s2[2])]};
-  const [A,B,C]=L1,[Pp,Q,Rr]=L2;const x=s2[1],y=s1[2];
-  return mkFields({html:`圖中，${tr(A+B+C)} ~ ${tr(Pp+Q+Rr)}。求 ${vv('x')} 和 ${vv('y')}。`,fig:drawTriPair(T1,T2,L1,L2,o),
+  const T1=xform(triFromSides(...s1),ri(-8,8),RNG()<.3),T2=xform(triFromSides(...s2),pick([ri(-25,25),ri(155,205)]),RNG()<.4);
+  const [A,B,C]=L1,[Pp,Q,Rr]=L2;
+  if(RNG()<.4){ // 求一條邊及一隻角
+    const ang=triAngles(...base).map(Math.round);const vi=ri(0,2);
+    const o={sides1:[String(s1[0]),String(s1[1]),null],sides2:[String(s2[0]),'x',null],angs1:[null,null,null],angs2:[null,null,null]};o.angs1[vi]=ang[vi]+'°';o.angs2[vi]='θ';
+    const x=s2[1];const F=drawTriPair(T1,T2,L1,L2,o);
+    const q=mkFields({html:`圖中，${tr(A+B+C)} ~ ${tr(Pp+Q+Rr)}。求 ${vv('x')} 和 θ。`,fig:F.svg,
+      hint:`對應角相等：θ 與 ${ag(L1[vi])} 是對應角。邊：${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(B+C),vv(Q+Rr))}。`,
+      sol:`θ = ${ag(L1[vi])} = <b>${ang[vi]}°</b>　（相似△的對應角）<br>${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(B+C),vv(Q+Rr))}　（相似△的對應邊）<br>${fr(s1[0],s2[0])} = ${fr(s1[1],vv('x'))}　⇒　<b>${vv('x')} = ${x}</b>`},
+      [{label:'x',type:'number',target:x,ans:String(x)},{label:'θ',type:'number',target:ang[vi],ans:String(ang[vi]),unit:'°'}]);
+    q.meta={struct:'side:angle',geo:{type:'simside',knowns:[s1[0],s1[1],s2[0]],angle:ang[vi],ratio:sideRatio(base),s1,s2},draw:F.draw};return q;
+  }
+  const o={sides1:[String(s1[0]),String(s1[1]),'y'],sides2:[String(s2[0]),'x',String(s2[2])]};const x=s2[1],y=s1[2];
+  const q=mkFields({html:`圖中，${tr(A+B+C)} ~ ${tr(Pp+Q+Rr)}。求 ${vv('x')} 和 ${vv('y')}。`,fig:drawTriPair(T1,T2,L1,L2,o).svg,
     hint:`寫比例式：${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(B+C),vv(Q+Rr))} = ${fr(vv(A+C),vv(Pp+Rr))}，上面放 ${tr(A+B+C)} 的邊，下面放對應邊。`,
     sol:`${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(B+C),vv(Q+Rr))}　（相似△的對應邊）<br>${fr(s1[0],s2[0])} = ${fr(s1[1],vv('x'))}　⇒　<b>${vv('x')} = ${x}</b><br>${fr(vv(A+B),vv(Pp+Q))} = ${fr(vv(A+C),vv(Pp+Rr))}　（相似△的對應邊）<br>${fr(s1[0],s2[0])} = ${fr(vv('y'),s2[2])}　⇒　<b>${vv('y')} = ${y}</b>`},
     [{label:'x',type:'number',target:x,ans:String(x)},{label:'y',type:'number',target:y,ans:String(y)}]);
+  q.meta={struct:'side:two-sides',geo:{type:'simside',knowns:[s1[0],s1[1],s2[0],s2[2]],ratio:sideRatio(base),s1,s2}};
+  return q;
 }
-function rtFig(withN){
-  const Q=[170,215],R=[300,215],Pp=[300,18],M=[(Q[0]+Pp[0])/2,(Q[1]+Pp[1])/2];
-  let s=G.poly([Pp,Q,R])+G.ln(M,R)+G.rmark(R,Q,Pp)+G.tick(M,Pp,2)+G.tick(M,R,2);
-  let N=null;
-  if(withN){const dx=R[0]-M[0],dy=R[1]-M[1],t=((Q[0]-M[0])*dx+(Q[1]-M[1])*dy)/(dx*dx+dy*dy);N=[M[0]+dx*t,M[1]+dy*t];s+=G.ln(Q,N)+G.rmark(N,Q,R);s+=G.tx(N[0]+14,N[1]-2,'N');}
-  s+=G.tx(312,20,'P')+G.tx(158,230,'Q')+G.tx(312,230,'R')+G.tx(M[0]-16,M[1]-4,'M');
-  return {svg:G.svg(340,240,s),Q,R,P:Pp,M,N};
+/* 平行線「沙漏」圖：AB // DC，AC 與 BD 相交於 E */
+function hourFig(r){ // r = CE/AE
+  const E=[180,110];const A=[E[0]-120/(1+r)*1.0-10,E[1]-70/(1+r)],B=[E[0]+150/(1+r),E[1]-70/(1+r)];
+  const C=[E[0]+(E[0]-A[0])*r,E[1]+(E[1]-A[1])*r],D=[E[0]+(E[0]-B[0])*r,E[1]+(E[1]-B[1])*r];
+  const pts={A,B,C,D,E};const xs=Object.values(pts).map(p=>p[0]),ys=Object.values(pts).map(p=>p[1]);
+  const W=380,H=230,minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);const s=Math.min((W-80)/(maxx-minx),(H-60)/(maxy-miny));
+  const T=p=>[40+(p[0]-minx)*s+((W-80)-(maxx-minx)*s)/2,30+(p[1]-miny)*s];const q={};for(const k in pts)q[k]=T(pts[k]);
+  let sv=G.ln(q.A,q.B)+G.ln(q.D,q.C)+G.ln(q.A,q.C)+G.ln(q.B,q.D)+G.chev(q.A,q.B,.3)+G.chev(q.D,q.C,.3);
+  sv+=G.tx(q.A[0]-12,q.A[1]-6,'A')+G.tx(q.B[0]+12,q.B[1]-6,'B')+G.tx(q.C[0]+12,q.C[1]+14,'C')+G.tx(q.D[0]-12,q.D[1]+14,'D')+G.tx(q.E[0]+18,q.E[1]+5,'E');
+  return {q,sv,W,H};
 }
-function g_rtcalc(){
-  const [a,b]=pick([[5,4],[5,6],[10,8],[10,12],[10,14],[4,4],[5,5]]);const ans=b*b/(2*a);
-  const f=rtFig(true);
-  return mkFields({html:`圖中，${tr('PQR')} 是直角三角形，${ag('PRQ')} = 90°，${vv('MP')} = ${vv('MQ')} = ${vv('MR')}，${vv('QN')} ⊥ ${vv('MR')}，而且 ${tr('PQR')} ~ ${tr('QRN')}。<br>若 ${vv('MP')} = ${a} cm，${vv('QR')} = ${b} cm，求 ${vv('RN')}。`,fig:f.svg,
-    hint:`先求 ${vv('PQ')} = ${vv('MP')} + ${vv('MQ')}，再寫比例式 ${fr(vv('RN'),vv('QR'))} = ${fr(vv('QR'),vv('PQ'))}（對應邊）。`,
-    sol:`${vv('PQ')} = ${a} + ${a} = ${2*a} cm<br>${fr(vv('RN'),vv('QR'))} = ${fr(vv('QR'),vv('PQ'))}　（相似△的對應邊）<br>${fr(vv('RN'),b)} = ${fr(b,2*a)}　⇒　<b>${vv('RN')} = ${ans} cm</b>`},
-    [{label:'RN',type:'number',target:ans,ans:String(ans),unit:'cm'}]);
+function g_hourcalc(){
+  const [p,r]=pick([[2,3],[3,4],[2,5],[3,5],[4,5],[1,2],[1,3],[2,3]]);const u=ri(1,4),w=ri(2,5);
+  const AE=p*u,CE=r*u,AB=p*w,CD=r*w;const F=hourFig(r/p);
+  const askCD=RNG()<.6;let sv=F.sv;const q_=F.q;
+  sv+=G.tx((q_.A[0]+q_.E[0])/2-10,(q_.A[1]+q_.E[1])/2+16,AE,{size:15})+G.tx((q_.E[0]+q_.C[0])/2+12,(q_.E[1]+q_.C[1])/2-4,CE,{size:15});
+  sv+=G.tx((q_.A[0]+q_.B[0])/2,(q_.A[1]+q_.B[1])/2-10,askCD?AB:'x',{size:15,unknown:!askCD})+G.tx((q_.D[0]+q_.C[0])/2,(q_.D[1]+q_.C[1])/2+20,askCD?'x':CD,{size:15,unknown:askCD});
+  const ans=askCD?CD:AB;
+  const q=mkFields({html:`圖中，${vv('AB')} // ${vv('DC')}，${vv('AC')} 與 ${vv('BD')} 相交於 ${vv('E')}，而且 ${tr('ABE')} ~ ${tr('CDE')}。求 ${vv('x')}。`,fig:G.svg(F.W,F.H,sv),
+    hint:`${vv('AE')} 與 ${vv('CE')} 是對應邊，${vv('AB')} 與 ${vv('CD')} 是對應邊：${fr(vv('AB'),vv('CD'))} = ${fr(vv('AE'),vv('CE'))}。`,
+    sol:`${fr(vv('AB'),vv('CD'))} = ${fr(vv('AE'),vv('CE'))}　（相似△的對應邊）<br>${askCD?`${fr(AB,vv('x'))} = ${fr(AE,CE)}`:`${fr(vv('x'),CD)} = ${fr(AE,CE)}`}　⇒　<b>${vv('x')} = ${ans}</b>`},
+    [{label:'x',type:'number',target:ans,ans:String(ans)}]);
+  q.meta={struct:'hourcalc',geo:{type:'hour',nums:[AE,CE,askCD?AB:CD],features:{parallel:true,crossingDiagonals:true,rightTriangle:false}}};
+  return q;
 }
 function g_proof(){
-  const T=pick(['alt','vert','comm','sss','rt','eqside','rtsim']);let fig,rows,html,pool;
-  const POOL=['已知','已證','公共角','對頂角','△內角和','等腰△底角','等角對邊相等','AAA','三邊成比例','兩邊成比例且夾角相等','SAS','RHS'];
+  const T=pick(['alt','vert','sss','cross','sas2','pareq','hour']);let fig,rows,html,pool,features={},nums=[];
+  const POOL=['已知','已證','公共角','對頂角','△內角和','等腰△底角','等角對邊相等','同位角，AD // BC','錯角，AD // BC','錯角，AB // DC','AAA','三邊成比例','兩邊成比例且夾角相等','SAS','RHS'];
   const row=(st,reason)=>({st,reason});
   const red=(a,b)=>{const g=gcd(a,b);return fr(a/g,b/g);};
   if(T==='alt'){
@@ -645,46 +809,51 @@ function g_proof(){
     fig=G.svg(330,200,G.poly([A,B,C])+G.ln(C,D)+G.rmark(C,A,B)+G.rmark(D,A,C)+G.mark(A,B,C,{r:22})+G.tx(20,188,'A')+G.tx(310,188,'B')+G.tx(150,26,'C')+G.tx(150,192,'D'));
     html=`圖中，${ag('ACB')} = 90°，${vv('D')} 是 ${vv('AB')} 上的一點，使 ${vv('CD')} ⊥ ${vv('AB')}。證明 ${tr('ABC')} ~ ${tr('ACD')}。`;
     rows=[row(`${ag('ACB')} = ${ag('ADC')} = 90°`,'已知'),row(`${ag('CAB')} = ${ag('DAC')}`,'公共角'),row(`${ag('ABC')} = ${ag('ACD')}`,'△內角和'),row(`∴ ${tr('ABC')} ~ ${tr('ACD')}`,'AAA')];
+    features={rightTriangle:true,altitude:true,commonAngle:true,cond:'AAA'};
   }else if(T==='vert'){
     const a=ri(2,6),b=ri(2,6),k=pick([2,3]);const E=[160,100],A=[106.6,73],C=[266.8,154],B=[88.8,136],D=[302.4,28];
     fig=G.svg(340,180,G.ln(A,C)+G.ln(B,D)+G.ln(A,B)+G.ln(C,D)+G.mark(E,A,B,{r:14})+G.mark(E,C,D,{r:14})+G.tx(98,66,'A')+G.tx(80,152,'B')+G.tx(278,168,'C')+G.tx(312,26,'D')+G.tx(160,126,'E')+G.tx(136,80,a,{size:15})+G.tx(222,142,k*a,{size:15})+G.tx(118,132,b,{size:15})+G.tx(236,54,k*b,{size:15}));
     html=`圖中，${vv('AEC')} 和 ${vv('BED')} 都是直線。證明 ${tr('AEB')} ~ ${tr('CED')}。`;
     rows=[row(`${fr(vv('AE'),vv('CE'))} = ${fr(a,k*a)} = ${fr(1,k)}，${fr(vv('BE'),vv('DE'))} = ${fr(b,k*b)} = ${fr(1,k)}`,null),row(`${ag('AEB')} = ${ag('CED')}`,'對頂角'),row(`∴ ${tr('AEB')} ~ ${tr('CED')}`,'兩邊成比例且夾角相等')];
-  }else if(T==='comm'){
-    const [pp,qq]=pick([[2,3],[3,4],[4,5],[5,6],[3,5]]);let u,v;do{u=ri(2,9);v=ri(2,9);}while(u===v);
-    const AE=(qq-pp)*u,ED=pp*u,BC=(qq-pp)*v,BD=qq*v;
-    const A=[70,28],B=[40,200],D=[340,200];const E=[A[0]+(D[0]-A[0])*AE/(AE+ED),A[1]+(D[1]-A[1])*AE/(AE+ED)];const C=[B[0]+(D[0]-B[0])*BC/BD,200];
-    fig=G.svg(380,225,G.ln(A,D)+G.ln(B,D)+G.ln(A,B)+G.ln(E,C)+G.mark(D,A,B,{r:30})+G.tx(64,20,'A')+G.tx(30,214,'B')+G.tx(352,214,'D')+G.tx(E[0]+4,E[1]-10,'E')+G.tx(C[0],218,'C')
-      +G.tx((A[0]+E[0])/2+10,(A[1]+E[1])/2-6,AE,{size:15})+G.tx((E[0]+D[0])/2+8,(E[1]+D[1])/2-8,ED,{size:15})+G.tx((B[0]+C[0])/2,192,BC,{size:15}));
-    html=`圖中，${vv('AED')} 和 ${vv('BCD')} 都是直線，${vv('AE')} = ${AE}，${vv('ED')} = ${ED}，${vv('BC')} = ${BC}，${vv('BD')} = ${BD}。證明 ${tr('DEC')} ~ ${tr('DAB')}。`;
-    rows=[row(`${fr(vv('DE'),vv('DA'))} = ${fr(ED,`${ED} + ${AE}`)} = ${red(ED,AE+ED)}`,null),row(`${fr(vv('DC'),vv('DB'))} = ${fr(`${BD} − ${BC}`,BD)} = ${red(BD-BC,BD)}`,null),row(`${ag('EDC')} = ${ag('ADB')}`,'公共角'),row(`∴ ${tr('DEC')} ~ ${tr('DAB')}`,'兩邊成比例且夾角相等')];
-  }else if(T==='rt'){
-    const [a0,b0]=pick([[5,12],[3,4],[4,7],[5,8],[3,7],[6,7]]);const [d,n]=pick([[1,2],[2,3],[1,3],[2,5]]);
-    const a1=a0*d,b1=b0*d,a2=a0*n,b2=b0*n;
-    const T1=xform(triFromSides(a1,Math.hypot(a1,b1),b1),0,false),T2=xform(triFromSides(a2,Math.hypot(a2,b2),b2),ri(-40,40)+90,Math.random()<.5);
-    const [pa,pb]=layoutPair(T1,T2);const c1=G.cen(...pa),c2=G.cen(...pb);
-    let sv=G.poly(pa)+G.poly(pb)+G.rmark(pa[0],pa[1],pa[2])+G.rmark(pb[0],pb[1],pb[2]);
-    ['S','T','R'].forEach((L,i)=>sv+=G.vlab(pa[i],c1,L));['V','U','W'].forEach((L,i)=>sv+=G.vlab(pb[i],c2,L));
-    sv+=G.slab(pa[0],pa[1],c1,String(a1))+G.slab(pa[2],pa[0],c1,String(b1))+G.slab(pb[0],pb[1],c2,String(a2))+G.slab(pb[2],pb[0],c2,String(b2));
-    fig=G.svg(440,210,sv);
-    html=`圖中，證明 ${tr('RST')} ~ ${tr('WVU')}。`;
-    rows=[row(`${fr(vv('ST'),vv('VU'))} = ${fr(a1,a2)} = ${red(a1,a2)}，${fr(vv('RS'),vv('WV'))} = ${fr(b1,b2)} = ${red(b1,b2)}`,null),row(`${ag('RST')} = ${ag('WVU')} = 90°`,'已知'),row(`∴ ${tr('RST')} ~ ${tr('WVU')}`,'兩邊成比例且夾角相等')];
-  }else{
-    const f=rtFig(T==='rtsim');fig=f.svg;
-    if(T==='eqside'){
-      html=`圖中，${tr('PQR')} 是直角三角形，${ag('PRQ')} = 90°。${vv('M')} 是 ${vv('PQ')} 上的一點，使 ${vv('MP')} = ${vv('MR')}。證明 ${vv('MQ')} = ${vv('MR')}。`;
-      rows=[row(`${ag('MRP')} = ${ag('MPR')}`,'等腰△底角'),row(`${ag('MQR')} = 180° − 90° − ${ag('MPR')} = 90° − ${ag('MPR')}`,'△內角和'),row(`${ag('MRQ')} = 90° − ${ag('MRP')}`,'已知'),row(`∴ ${ag('MQR')} = ${ag('MRQ')}`,null),row(`∴ ${vv('MQ')} = ${vv('MR')}`,'等角對邊相等')];
-    }else{
-      html=`圖中，${tr('PQR')} 是直角三角形，${ag('PRQ')} = 90°，${vv('M')} 是 ${vv('PQ')} 上的一點，而且已證 ${vv('MQ')} = ${vv('MR')}。${vv('N')} 是 ${vv('MR')} 上的一點，使 ${vv('QN')} ⊥ ${vv('MR')}。證明 ${tr('PQR')} ~ ${tr('QRN')}。`;
-      rows=[row(`${ag('PRQ')} = ${ag('QNR')} = 90°`,'已知'),row(`${ag('PQR')} = ${ag('QRN')}`,'等腰△底角'),row(`${ag('QPR')} = ${ag('RQN')}`,'△內角和'),row(`∴ ${tr('PQR')} ~ ${tr('QRN')}`,'AAA')];
-    }
+    features={verticalAngles:true,cond:'SAS'};nums=[a,k*a,b,k*b];
+  }else if(T==='cross'){ // D 在 AB 上、E 在 AC 上，交叉對應：△ADE ~ △ACB
+    for(;;){const [p,r]=pick([[1,2],[2,3],[1,3],[3,4],[2,5]]);const AC=r*ri(2,4),AB=r*ri(2,5);if(AB===AC)continue;
+      const AD=AC*p/r,AE=AB*p/r;if(AD>=AB||AE>=AC)continue;
+      const th=48*Math.PI/180;
+      const pts={A:[0,0],B:[AB,0],C:[AC*Math.cos(th),AC*Math.sin(th)],D:[AD,0],E:[AE*Math.cos(th),AE*Math.sin(th)]};const f=G.fit(pts,380,220,30);
+      fig=G.svg(380,220,G.ln(f.A,f.B)+G.ln(f.A,f.C)+G.ln(f.B,f.C)+G.ln(f.D,f.E)+G.mark(f.A,f.B,f.C,{r:26})+G.tx(f.A[0]-12,f.A[1]+6,'A')+G.tx(f.B[0]+12,f.B[1]+6,'B')+G.tx(f.C[0]+4,f.C[1]-10,'C')+G.tx(f.D[0],f.D[1]+20,'D')+G.tx(f.E[0]-12,f.E[1]-6,'E'));
+      html=`圖中，${vv('D')} 和 ${vv('E')} 分別是 ${vv('AB')} 和 ${vv('AC')} 上的點，${vv('AD')} = ${AD}，${vv('AE')} = ${AE}，${vv('AB')} = ${AB}，${vv('AC')} = ${AC}。證明 ${tr('ADE')} ~ ${tr('ACB')}。`;
+      rows=[row(`${fr(vv('AD'),vv('AC'))} = ${fr(AD,AC)} = ${red(AD,AC)}，${fr(vv('AE'),vv('AB'))} = ${fr(AE,AB)} = ${red(AE,AB)}`,null),row(`${ag('DAE')} = ${ag('CAB')}`,'公共角'),row(`∴ ${tr('ADE')} ~ ${tr('ACB')}`,'兩邊成比例且夾角相等')];
+      features={commonAngle:true,crossCorrespondence:true,lengthsGivenWhole:true,cond:'SAS'};nums=[AD,AE,AB,AC];break;}
+  }else if(T==='sas2'){ // 兩個分開的三角形，已知一對相等的非直角夾角
+    for(;;){const base=pick(TRIPLES);const [d,n]=pick([[1,2],[2,3],[1,3],[3,4]]);const A0=Math.round(triAngles(...base)[0]);if(A0===90)continue;
+      const s1=base.map(x=>x*d),s2=base.map(x=>x*n);const [L1,L2]=pick([[['K','L','M'],['X','Y','Z']],[['A','B','C'],['P','Q','R']],[['D','E','F'],['U','V','W']]]);
+      const T1=xform(triFromSides(...s1),ri(-20,20),false),T2=xform(triFromSides(...s2),ri(140,220),RNG()<.5);
+      fig=drawTriPair(T1,T2,L1,L2,{sides1:[String(s1[0]),null,String(s1[2])],sides2:[String(s2[0]),null,String(s2[2])],angs1:[A0+'°'],angs2:[A0+'°']}).svg;
+      const t1=L1.join(''),t2=L2.join('');
+      html=`圖中，證明 ${tr(t1)} ~ ${tr(t2)}。`;
+      rows=[row(`${fr(vv(L1[0]+L1[1]),vv(L2[0]+L2[1]))} = ${fr(s1[0],s2[0])} = ${red(s1[0],s2[0])}，${fr(vv(L1[0]+L1[2]),vv(L2[0]+L2[2]))} = ${fr(s1[2],s2[2])} = ${red(s1[2],s2[2])}`,null),row(`${ag(L1[2]+L1[0]+L1[1])} = ${ag(L2[2]+L2[0]+L2[1])} = ${A0}°`,'已知'),row(`∴ ${tr(t1)} ~ ${tr(t2)}`,'兩邊成比例且夾角相等')];
+      features={rightTriangle:false,separateTriangles:true,cond:'SAS'};nums=[s1[0],s1[2],s2[0],s2[2],A0];break;}
+  }else if(T==='pareq'){ // AD // BC，AD 平分外角 ∠EAC，證明 AB = AC
+    const B=[60,200],C=[300,200],A=[180,70],E=[A[0]+(A[0]-B[0])*0.45,A[1]+(A[1]-B[1])*0.45],D=[330,70];
+    fig=G.svg(380,220,G.poly([A,B,C])+G.ln(A,E)+G.ln(A,D)+G.chev(A,D,.6)+G.chev(B,C,.6)+G.mark(A,E,D,{r:18})+G.mark(A,D,C,{r:22})+G.tx(A[0]-14,A[1]+2,'A')+G.tx(B[0]-10,B[1]+18,'B')+G.tx(C[0]+10,C[1]+18,'C')+G.tx(D[0]+12,D[1]+6,'D')+G.tx(E[0]+12,E[1]+4,'E'));
+    html=`圖中，${vv('BAE')} 是直線，${vv('AD')} // ${vv('BC')}，而且 ${vv('AD')} 平分 ${ag('EAC')}（即 ${ag('EAD')} = ${ag('DAC')}）。證明 ${vv('AB')} = ${vv('AC')}。`;
+    rows=[row(`${ag('EAD')} = ${ag('ABC')}`,'同位角，AD // BC'),row(`${ag('DAC')} = ${ag('ACB')}`,'錯角，AD // BC'),row(`${ag('EAD')} = ${ag('DAC')}`,'已知'),row(`∴ ${ag('ABC')} = ${ag('ACB')}`,null),row(`∴ ${vv('AB')} = ${vv('AC')}`,'等角對邊相等')];
+    features={parallel:true,exteriorBisector:true,proveEqualSides:true,rightTriangle:false};
+  }else{ // hour：AB // DC，證明 △ABE ~ △CDE
+    const F=hourFig(pick([1.4,1.7,2]));fig=G.svg(F.W,F.H,F.sv);
+    html=`圖中，${vv('AB')} // ${vv('DC')}，${vv('AC')} 與 ${vv('BD')} 相交於 ${vv('E')}。證明 ${tr('ABE')} ~ ${tr('CDE')}。`;
+    rows=[row(`${ag('BAE')} = ${ag('DCE')}`,'錯角，AB // DC'),row(`${ag('ABE')} = ${ag('CDE')}`,'錯角，AB // DC'),row(`${ag('AEB')} = ${ag('CED')}`,'對頂角'),row(`∴ ${tr('ABE')} ~ ${tr('CDE')}`,'AAA')];
+    features={parallel:true,crossingDiagonals:true,cond:'AAA',rightTriangle:false};
   }
   const need=[...new Set(rows.filter(r=>r.reason).map(r=>r.reason))];
   pool=shuffle([...need,...shuffle(POOL.filter(x=>!need.includes(x))).slice(0,Math.max(3,7-need.length))]);
-  return mkSelect({html:html+'<br><span class="small">為每一行選出正確的理由。</span>',fig,
-    hint:'「公共角」是兩個三角形共用的角；「對頂角」是兩直線相交時相對的角；兩條邊相等 → 等腰△底角；兩個角相等 → 等角對邊相等；最後一行寫結論的條件。',
+  const q=mkSelect({html:html+'<br><span class="small">為每一行選出正確的理由。</span>',fig,
+    hint:'「公共角」是兩個三角形共用的角；「對頂角」是兩直線相交時相對的角；平行線找同位角（F 形）或錯角（Z 形）；兩個角相等 → 等角對邊相等；最後一行寫結論的條件。',
     sol:'<table class="pf">'+rows.map(r=>`<tr><td>${r.st}</td><td>${r.reason?'（'+r.reason+'）':''}</td></tr>`).join('')+'</table>'},
     rows.map(r=>({st:r.st,ans:r.reason?pool.indexOf(r.reason):null})),pool);
+  q.meta={struct:'proof:'+T,geo:{type:'proof',tpl:T,features,nums}};
+  return q;
 }
 
 /* ======================= 課題四：三角形及多邊形的角 ======================= */
@@ -693,25 +862,28 @@ function angQ(html,fig,ans,reason,used,hint,sol){
   q.reason=reasonQ(reason,used);return q;
 }
 function g_line(){
-  const O=[200,140];let s=G.ln([30,140],[370,140]);
-  if(Math.random()<.5){
+  const O=[200,140];let s=G.ln([30,140],[370,140]);const L0=[370,140],L1=[30,140];
+  if(RNG()<.5){
     let t;do{t=ri(35,145);}while(Math.abs(t-90)<8);const E=G.pt(O,130,t);s+=G.ln(O,E);
-    const leftUnknown=Math.random()<.5;const given=leftUnknown?t:180-t,x=180-given;
-    s+=G.mark(O,[370,140],E,{r:26,label:leftUnknown?t+'°':'x',unknown:!leftUnknown})+G.mark(O,E,[30,140],{r:26,label:leftUnknown?'x':(180-t)+'°',unknown:leftUnknown});
-    return angQ(`圖中，直線上有一條射線。求 ${vv('x')}。`,G.svg(400,170,s),x,R.line,[],'直線上的鄰角相加 = 180°。',`${vv('x')} + ${given}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${x}°</b>`);
+    const leftUnknown=RNG()<.5;const given=leftUnknown?t:180-t,x=180-given;
+    s+=G.mark(O,L0,E,{r:26,label:leftUnknown?t+'°':'x',unknown:!leftUnknown})+G.mark(O,E,L1,{r:26,label:leftUnknown?'x':(180-t)+'°',unknown:leftUnknown});
+    const q=angQ(`圖中，直線上有一條射線。求 ${vv('x')}。`,G.svg(400,170,s),x,R.line,[],'直線上的鄰角相加 = 180°。',`${vv('x')} + ${given}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${x}°</b>`);
+    q.meta={struct:'line:1',geo:{type:'line',vals:[given,x]},draw:[DRAW(O,L0,E,t),DRAW(O,E,L1,180-t)]};return q;
   }
   let t1,t2;do{t1=ri(30,75);t2=t1+ri(40,80);}while(t2>150);
   const angs=[t1,t2-t1,180-t2];const u=ri(0,2);const E1=G.pt(O,130,t1),E2=G.pt(O,130,t2);s+=G.ln(O,E1)+G.ln(O,E2);
   const lab=i=>i===u?'x':angs[i]+'°';
-  s+=G.mark(O,[370,140],E1,{r:28,label:lab(0),unknown:u===0})+G.mark(O,E1,E2,{r:28,label:lab(1),unknown:u===1})+G.mark(O,E2,[30,140],{r:28,label:lab(2),unknown:u===2});
+  s+=G.mark(O,L0,E1,{r:28,label:lab(0),unknown:u===0})+G.mark(O,E1,E2,{r:28,label:lab(1),unknown:u===1})+G.mark(O,E2,L1,{r:28,label:lab(2),unknown:u===2});
   const known=angs.filter((_,i)=>i!==u);
-  return angQ(`圖中，兩條射線由直線上的同一點出發。求 ${vv('x')}。`,G.svg(400,170,s),angs[u],R.line,[],'直線上的鄰角相加 = 180°。',`${vv('x')} + ${known[0]}° + ${known[1]}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${angs[u]}°</b>`);
+  const q=angQ(`圖中，兩條射線由直線上的同一點出發。求 ${vv('x')}。`,G.svg(400,170,s),angs[u],R.line,[],'直線上的鄰角相加 = 180°。',`${vv('x')} + ${known[0]}° + ${known[1]}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${angs[u]}°</b>`);
+  q.meta={struct:'line:2',geo:{type:'line',vals:angs},draw:[DRAW(O,L0,E1,angs[0]),DRAW(O,E1,E2,angs[1]),DRAW(O,E2,L1,angs[2])]};return q;
 }
 function g_point(){
   let a,b,x;do{a=ri(95,150);b=ri(80,140);x=360-a-b;}while(x<70||x>170);
   const O=[200,130],d0=ri(0,40);const E0=G.pt(O,110,d0),E1=G.pt(O,110,d0+a),E2=G.pt(O,110,d0+a+b);
   let s=G.ln(O,E0)+G.ln(O,E1)+G.ln(O,E2)+G.mark(O,E0,E1,{r:24,label:a+'°'})+G.mark(O,E1,E2,{r:24,label:b+'°'})+G.mark(O,E2,E0,{r:24,label:'x',unknown:true});
-  return angQ(`圖中，三條直線段由同一點出發。求 ${vv('x')}。`,G.svg(400,260,s),x,R.pt,[],'圍繞一點的角加起來 = 360°。',`${vv('x')} + ${a}° + ${b}° = 360°　（同頂角）<br>${vv('x')} = <b>${x}°</b>`);
+  const q=angQ(`圖中，三條直線段由同一點出發。求 ${vv('x')}。`,G.svg(400,260,s),x,R.pt,[],'圍繞一點的角加起來 = 360°。',`${vv('x')} + ${a}° + ${b}° = 360°　（同頂角）<br>${vv('x')} = <b>${x}°</b>`);
+  q.meta={struct:'point',geo:{type:'point',vals:[a,b,x]},draw:[DRAW(O,E0,E1,a),DRAW(O,E1,E2,b),DRAW(O,E2,E0,x)]};return q;
 }
 function g_vert(){
   let t;do{t=ri(40,140);}while(Math.abs(t-90)<10);const phi=ri(-15,15),O=[200,120];
@@ -719,9 +891,10 @@ function g_vert(){
   const sizes=[t,180-t,t,180-t];const u=pick([1,2,3]);
   s+=G.mark(O,dirs[0],dirs[1],{r:24,label:t+'°'})+G.mark(O,dirs[u],dirs[(u+1)%4],{r:24,label:'x',unknown:true});
   const x=sizes[u];const isVert=u===2;
-  return angQ(`圖中，兩條直線相交。求 ${vv('x')}。`,G.svg(400,240,s),x,isVert?R.vert:R.line,isVert?[R.line]:[R.vert],
+  const q=angQ(`圖中，兩條直線相交。求 ${vv('x')}。`,G.svg(400,240,s),x,isVert?R.vert:R.line,isVert?[R.line]:[R.vert],
     isVert?'兩直線相交，相對的角相等。':'這兩個角在同一條直線上，相加 = 180°。',
     isVert?`${vv('x')} = <b>${t}°</b>　（對頂角）`:`${vv('x')} + ${t}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${x}°</b>`);
+  q.meta={struct:'vert',geo:{type:'vert',vals:[t,x]},draw:[DRAW(O,dirs[0],dirs[1],t),DRAW(O,dirs[u],dirs[(u+1)%4],x)]};return q;
 }
 function g_par(){
   const th=pick([ri(50,75),ri(105,130)]);const yT=70,yB=200;const Pp=[th<90?235:165,yT];
@@ -735,8 +908,9 @@ function g_par(){
   const [a1,a2]=secRay(Pp,ts),[b1,b2]=secRay(Q,bs);
   s+=G.mark(Pp,a1,a2,{r:22,label:given+'°'})+G.mark(Q,b1,b2,{r:22,label:'x',unknown:true});
   const rs={corr:R.corr,alt:R.alt,coint:R.coint}[type];const nm={corr:'同位角（F 形）',alt:'錯角（Z 形）',coint:'同旁內角（C 形）'}[type];
-  return angQ(`圖中，${vv('AB')} // ${vv('CD')}。求 ${vv('x')}。`,G.svg(400,260,s),x,rs,[],'先判斷兩個角是同位角（F 形）、錯角（Z 形）還是同旁內角（C 形）。',
+  const q=angQ(`圖中，${vv('AB')} // ${vv('CD')}。求 ${vv('x')}。`,G.svg(400,260,s),x,rs,[],'先判斷兩個角是同位角（F 形）、錯角（Z 形）還是同旁內角（C 形）。',
     type==='coint'?`${vv('x')} + ${given}° = 180°　（${rs}）<br>${vv('x')} = <b>${x}°</b>`:`${vv('x')} = <b>${x}°</b>　（${rs}）<br><span class="small">這兩個角是${nm}。</span>`);
+  q.meta={struct:'par:'+type,geo:{type:'par',vals:[given,x]},draw:[DRAW(Pp,a1,a2,given),DRAW(Q,b1,b2,x)]};return q;
 }
 function triPts(b,c){ // angles at B and C (deg) → math coords
   const B=[0,0],C=[10,0];const a=b*Math.PI/180;const BA=10*Math.sin(c*Math.PI/180)/Math.sin((b+c)*Math.PI/180);return {A:[BA*Math.cos(a),BA*Math.sin(a)],B,C};
@@ -748,106 +922,138 @@ function g_tri(){
   let s=G.poly([p.A,p.B,p.C])+G.vlab(p.A,cn,'A')+G.vlab(p.B,cn,'B')+G.vlab(p.C,cn,'C');
   s+=G.mark(p.A,p.B,p.C,{r:22,label:lab(0),unknown:u===0})+G.mark(p.B,p.C,p.A,{r:22,label:lab(1),unknown:u===1})+G.mark(p.C,p.A,p.B,{r:22,label:lab(2),unknown:u===2});
   const known=vals.filter((_,i)=>i!==u);
-  return angQ(`求 ${vv('x')}。`,G.svg(400,230,s),vals[u],R.tri,[],'三角形三個內角相加 = 180°。',`${vv('x')} + ${known[0]}° + ${known[1]}° = 180°　（△內角和）<br>${vv('x')} = <b>${vals[u]}°</b>`);
+  const q=angQ(`求 ${vv('x')}。`,G.svg(400,230,s),vals[u],R.tri,[],'三角形三個內角相加 = 180°。',`${vv('x')} + ${known[0]}° + ${known[1]}° = 180°　（△內角和）<br>${vv('x')} = <b>${vals[u]}°</b>`);
+  q.meta={struct:'tri',geo:{type:'tri',vals,tri:vals},draw:[DRAW(p.A,p.B,p.C,a),DRAW(p.B,p.C,p.A,b),DRAW(p.C,p.A,p.B,c)]};return q;
 }
 function g_ext(){
   let a,b,c;do{a=ri(35,80);b=ri(35,80);c=180-a-b;}while(c<30);
-  const pm=triPts(b,c);pm.D=[14.5,0];const p=G.fit(pm,420,220,36);const cn=G.cen(p.A,p.B,p.C);const askB=Math.random()<.35;const ext=a+b;
+  const pm=triPts(b,c);pm.D=[14.5,0];const p=G.fit(pm,420,220,36);const cn=G.cen(p.A,p.B,p.C);const askB=RNG()<.35;const ext=a+b;
   let s=G.poly([p.A,p.B,p.C])+G.ln(p.C,p.D)+G.vlab(p.A,cn,'A')+G.vlab(p.B,cn,'B')+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+12,p.D[1]+6,'D');
   s+=G.mark(p.A,p.B,p.C,{r:22,label:a+'°'})+G.mark(p.B,p.C,p.A,{r:22,label:askB?'x':b+'°',unknown:askB})+G.mark(p.C,p.D,p.A,{r:22,label:askB?ext+'°':'x',unknown:!askB});
-  return angQ(`圖中，${vv('BCD')} 是直線。求 ${vv('x')}。`,G.svg(420,220,s),askB?b:ext,R.ext,[],'三角形的外角 = 兩個內對角之和。',
+  const q=angQ(`圖中，${vv('BCD')} 是直線。求 ${vv('x')}。`,G.svg(420,220,s),askB?b:ext,R.ext,[],'三角形的外角 = 兩個內對角之和。',
     askB?`${ext}° = ${vv('x')} + ${a}°　（△的外角）<br>${vv('x')} = <b>${b}°</b>`:`${vv('x')} = ${a}° + ${b}°　（△的外角）<br>${vv('x')} = <b>${ext}°</b>`);
+  q.meta={struct:'ext:'+(askB?'interior':'exterior'),geo:{type:'ext',vals:[a,b,ext],tri:[a,b,c]},draw:[DRAW(p.A,p.B,p.C,a),DRAW(p.B,p.C,p.A,b),DRAW(p.C,p.D,p.A,ext)]};return q;
 }
+function isosPts(base,extra){const h=Math.tan(base*Math.PI/180);const pm={A:[1,h],B:[0,0],C:[2,0]};if(extra)pm.D=[2.8,0];return pm;}
 function g_isos(){
-  const apex=2*ri(15,50);const base=(180-apex)/2;const v=ri(1,3);
-  const h=Math.tan(base*Math.PI/180);const pm={A:[1,h],B:[0,0],C:[2,0]};if(v===2)pm.D=[2.8,0];
-  const p=G.fit(pm,400,240,v===2?48:40);const cn=G.cen(p.A,p.B,p.C);
-  let s=G.poly([p.A,p.B,p.C])+G.tick(p.A,p.B)+G.tick(p.A,p.C)+G.vlab(p.B,cn,'B');
-  if(v===2){s+=G.ln(p.C,p.D)+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+12,p.D[1]+6,'D')+G.tx(p.A[0]-20,p.A[1]+4,'A');}else s+=G.vlab(p.C,cn,'C')+G.vlab(p.A,cn,'A');
-  if(v===1){s+=G.mark(p.A,p.B,p.C,{r:22,label:apex+'°'})+G.mark(p.B,p.C,p.A,{r:22,label:'x',unknown:true});
-    return angQ(`圖中，${vv('AB')} = ${vv('AC')}。求 ${vv('x')}。`,G.svg(400,240,s),base,R.isos,[R.tri],'兩腰相等 → 兩個底角相等，再用 △內角和。',
-      `${ag('ABC')} = ${ag('ACB')} = ${vv('x')}　（等腰△底角）<br>${vv('x')} + ${vv('x')} + ${apex}° = 180°　（△內角和）<br>${vv('x')} = <b>${base}°</b>`);}
-  if(v===3){s+=G.mark(p.B,p.C,p.A,{r:22,label:base+'°'})+G.mark(p.A,p.B,p.C,{r:22,label:'x',unknown:true});
-    return angQ(`圖中，${vv('AB')} = ${vv('AC')}。求 ${vv('x')}。`,G.svg(400,240,s),apex,R.isos,[R.tri],'兩腰相等 → 兩個底角相等，再用 △內角和。',
-      `${ag('ACB')} = ${ag('ABC')} = ${base}°　（等腰△底角）<br>${vv('x')} + ${base}° + ${base}° = 180°　（△內角和）<br>${vv('x')} = <b>${apex}°</b>`);}
-  s+=G.mark(p.A,p.B,p.C,{r:13,reflex:true,label:(360-apex)+'°',lr:30})+G.mark(p.C,p.D,p.A,{r:20,label:'x',unknown:true});
-  const x=180-base;
-  return angQ(`圖中，${vv('BCD')} 是直線，${vv('AB')} = ${vv('AC')}，${vv('A')} 處的優角是 ${360-apex}°。求 ${vv('x')}。`,G.svg(400,240,s),x,R.pt,[R.isos,R.tri,R.line,R.ext],
-    '先用 360° 減去優角，得出 ∠BAC（同頂角）；再用等腰△底角。',
-    `${ag('BAC')} = 360° − ${360-apex}° = ${apex}°　（同頂角）<br>${ag('ACB')} = (180° − ${apex}°) ÷ 2 = ${base}°　（等腰△底角，△內角和）<br>${vv('x')} = 180° − ${base}° = <b>${x}°</b>　（直線上的鄰角）`);
+  const base=2*ri(15,39)+1;const apex=180-2*base;const v=pick(['apex','base','extreflex','sides']);
+  const pm=isosPts(base,v==='extreflex');const p=G.fit(pm,400,240,v==='extreflex'?48:40);const cn=G.cen(p.A,p.B,p.C);
+  let s=G.poly([p.A,p.B,p.C])+G.vlab(p.B,cn,'B');
+  if(v!=='sides')s+=G.tick(p.A,p.B)+G.tick(p.A,p.C);
+  if(v==='extreflex'){s+=G.ln(p.C,p.D)+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+12,p.D[1]+6,'D')+G.tx(p.A[0]-28,p.A[1]+8,'A');}else s+=G.vlab(p.C,cn,'C')+G.vlab(p.A,cn,'A');
+  if(v==='apex'){s+=G.mark(p.A,p.B,p.C,{r:22,label:apex+'°'})+G.mark(p.B,p.C,p.A,{r:22,label:'x',unknown:true});
+    const q=angQ(`圖中，${vv('AB')} = ${vv('AC')}。求 ${vv('x')}。`,G.svg(400,240,s),base,R.isos,[R.tri],'兩腰相等 → 兩個底角相等，再用 △內角和。',
+      `${ag('ABC')} = ${ag('ACB')} = ${vv('x')}　（等腰△底角）<br>${vv('x')} + ${vv('x')} + ${apex}° = 180°　（△內角和）<br>${vv('x')} = <b>${base}°</b>`);
+    q.meta={struct:'isos:apex-to-base',geo:{type:'isos',vals:[apex,base],tri:[apex,base,base]},draw:[DRAW(p.A,p.B,p.C,apex),DRAW(p.B,p.C,p.A,base)]};return q;}
+  if(v==='base'){s+=G.mark(p.B,p.C,p.A,{r:22,label:base+'°'})+G.mark(p.A,p.B,p.C,{r:22,label:'x',unknown:true});
+    const q=angQ(`圖中，${vv('AB')} = ${vv('AC')}。求 ${vv('x')}。`,G.svg(400,240,s),apex,R.isos,[R.tri],'兩腰相等 → 兩個底角相等，再用 △內角和。',
+      `${ag('ACB')} = ${ag('ABC')} = ${base}°　（等腰△底角）<br>${vv('x')} + ${base}° + ${base}° = 180°　（△內角和）<br>${vv('x')} = <b>${apex}°</b>`);
+    q.meta={struct:'isos:base-to-apex',geo:{type:'isos',vals:[apex,base],tri:[apex,base,base]},draw:[DRAW(p.A,p.B,p.C,apex),DRAW(p.B,p.C,p.A,base)]};return q;}
+  if(v==='sides'){ // 等角對邊相等（數值）
+    const y=ri(2,9),c=ri(1,7),AC=2*y+c;
+    s+=G.mark(p.B,p.C,p.A,{r:22,label:base+'°'})+G.mark(p.C,p.A,p.B,{r:22,label:base+'°'})+G.slab(p.A,p.B,cn,`(2y + ${c}) cm`,16)+G.slab(p.A,p.C,cn,`${AC} cm`,16);
+    const q=mkFields({html:`圖中，${ag('ABC')} = ${ag('ACB')} = ${base}°，${vv('AB')} = (2${vv('y')} + ${c}) cm，${vv('AC')} = ${AC} cm。求 ${vv('y')}。`,fig:G.svg(400,240,s),
+      hint:'兩個底角相等 → 它們的對邊相等。',
+      sol:`${vv('AB')} = ${vv('AC')}　（等角對邊相等）<br>2${vv('y')} + ${c} = ${AC}<br>2${vv('y')} = ${AC-c}　⇒　<b>${vv('y')} = ${y}</b>`},[{label:'y',type:'number',target:y,ans:String(y)}]);
+    q.reason=reasonQ(R.eqside,[R.isos]);
+    q.meta={struct:'isos:equal-angles-to-sides',geo:{type:'isos',vals:[base,AC],tri:[apex,base,base]},draw:[DRAW(p.B,p.C,p.A,base),DRAW(p.C,p.A,p.B,base)]};return q;}
+  // 已知 C 處的外角，求 A 處的優角（推理方向與「由優角求外角」相反）
+  const ext=180-base,reflex=360-apex;
+  s+=G.mark(p.C,p.D,p.A,{r:20,label:ext+'°'})+G.mark(p.A,p.B,p.C,{r:13,reflex:true,label:'y',lr:30,unknown:true});
+  const q=angQ(`圖中，${vv('BCD')} 是直線，${vv('AB')} = ${vv('AC')}，${ag('ACD')} = ${ext}°。求 ${vv('A')} 處的優角 ${vv('y')}。`,G.svg(400,240,s),reflex,R.isos,[R.pt,R.tri,R.line,R.ext],
+    '先用直線上的鄰角求 ∠ACB，再用等腰△底角及 △內角和求 ∠BAC，最後用 360° 減去。',
+    `${ag('ACB')} = 180° − ${ext}° = ${base}°　（直線上的鄰角）<br>${ag('ABC')} = ${ag('ACB')} = ${base}°　（等腰△底角）<br>${ag('BAC')} = 180° − ${base}° − ${base}° = ${apex}°　（△內角和）<br>${vv('y')} = 360° − ${apex}° = <b>${reflex}°</b>　（同頂角）`);
+  q.fields[0].label='y';
+  q.meta={struct:'isos:exterior-to-reflex',geo:{type:'isos',vals:[ext,reflex,apex,base],tri:[apex,base,base],features:{reflexGiven:false,reflexAsked:true}},draw:[DRAW(p.C,p.D,p.A,ext),DRAW(p.A,p.B,p.C,reflex,true)]};return q;
 }
 function g_equil(){
-  const a=ri(25,95);const x=120-a;const B=[0,0];const C=[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];const A=[Math.cos((a+60)*Math.PI/180),Math.sin((a+60)*Math.PI/180)];
+  const a=5*ri(5,19);const x=120-a;const B=[0,0];const C=[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];const A=[Math.cos((a+60)*Math.PI/180),Math.sin((a+60)*Math.PI/180)];
   const p=G.fit({A,B,C,D:[-1.3,0],E:[1.3,0]},420,220,30);
   let s=G.ln(p.D,p.E)+G.poly([p.A,p.B,p.C])+G.tick(p.A,p.B,2)+G.tick(p.B,p.C,2)+G.tick(p.A,p.C,2);
   s+=G.tx(p.A[0]-6,p.A[1]-10,'A')+G.tx(p.C[0]+12,p.C[1]-6,'C')+G.tx(p.B[0],p.B[1]+22,'B')+G.tx(p.D[0]-12,p.D[1]+6,'D')+G.tx(p.E[0]+12,p.E[1]+6,'E');
-  s+=G.mark(p.B,p.E,p.C,{r:30,label:a+'°'})+G.mark(p.B,p.A,p.D,{r:30,label:'x',unknown:true});
-  return angQ(`圖中，${tr('ABC')} 是等邊三角形，${vv('DBE')} 是直線。求 ${vv('x')}。`,G.svg(420,220,s),x,R.equil,[R.line],'等邊三角形每個角 = 60°，再用直線上的鄰角。',
-    `${ag('ABC')} = 60°　（等邊△性質）<br>${vv('x')} + 60° + ${a}° = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${x}°</b>`);
+  s+=G.mark(p.B,p.A,p.D,{r:30,label:x+'°'})+G.mark(p.B,p.E,p.C,{r:30,label:'x',unknown:true});
+  const q=angQ(`圖中，${tr('ABC')} 是等邊三角形，${vv('DBE')} 是直線，${ag('ABD')} = ${x}°。求 ${vv('x')}（即 ${ag('CBE')}）。`,G.svg(420,220,s),a,R.equil,[R.line],'等邊三角形每個角 = 60°，再用直線上的鄰角。',
+    `${ag('ABC')} = 60°　（等邊△性質）<br>${x}° + 60° + ${vv('x')} = 180°　（直線上的鄰角）<br>${vv('x')} = <b>${a}°</b>`);
+  q.meta={struct:'equil:find-CBE',geo:{type:'equil',vals:[x,a]},draw:[DRAW(p.B,p.A,p.D,x),DRAW(p.B,p.E,p.C,a),DRAW(p.B,p.C,p.A,60)]};return q;
 }
 function g_isoprop(){
-  const a=ri(25,55),BD=ri(6,24),BC=2*BD,AB=Math.round(BD/Math.sin(a*Math.PI/180));
+  const a=5*ri(5,11),BD=ri(5,20),BC=2*BD,x=90-a;
   const p=G.fit({A:[0,BD/Math.tan(a*Math.PI/180)],B:[-BD,0],C:[BD,0],D:[0,0]},400,230,40);
-  let s=G.poly([p.A,p.B,p.C])+G.ln(p.A,p.D)+G.tick(p.A,p.B)+G.tick(p.A,p.C)+G.mark(p.A,p.B,p.D,{r:30,label:a+'°',lr:46})+G.mark(p.A,p.D,p.C,{r:30,label:a+'°',lr:46})+G.mark(p.D,p.C,p.A,{r:18,label:'x',unknown:true});
-  s+=G.tx(p.A[0],p.A[1]-10,'A')+G.tx(p.B[0]-12,p.B[1]+6,'B')+G.tx(p.C[0]+12,p.C[1]+6,'C')+G.tx(p.D[0],p.D[1]+22,'D')+G.slab(p.A,p.B,G.cen(p.A,p.B,p.C),AB+' cm')+G.slab(p.A,p.C,G.cen(p.A,p.B,p.C),AB+' cm')+G.tx((p.B[0]+p.D[0])/2,p.D[1]-8,'y cm',{unknown:true,size:15});
-  const q=mkFields({html:`圖中，${vv('AB')} = ${vv('AC')}，${vv('AD')} 平分 ${ag('BAC')}，${vv('BC')} = ${BC} cm。求 ${vv('x')} 和 ${vv('y')}。`,fig:G.svg(400,250,s),
-    hint:'等腰三角形頂角的平分線垂直平分底邊。',
-    sol:`${vv('x')} = <b>90°</b>　（等腰△性質）<br>${vv('y')} = ${BC} ÷ 2 = <b>${BD}</b>　（等腰△性質）`},
-    [{label:'x',type:'number',target:90,ans:'90',unit:'°'},{label:'y',type:'number',target:BD,ans:String(BD),unit:'cm'}]);
-  q.reason=reasonQ(R.isoprop,[]);return q;
+  let s=G.poly([p.A,p.B,p.C])+G.ln(p.A,p.D)+G.tick(p.A,p.B)+G.tick(p.A,p.C)+G.mark(p.A,p.B,p.D,{r:30,label:a+'°',lr:46})+G.mark(p.A,p.D,p.C,{r:30})+G.mark(p.B,p.D,p.A,{r:20,label:'x',unknown:true});
+  s+=G.tx(p.A[0],p.A[1]-10,'A')+G.tx(p.B[0]-12,p.B[1]+6,'B')+G.tx(p.C[0]+12,p.C[1]+6,'C')+G.tx(p.D[0],p.D[1]+22,'D')+G.tx((p.B[0]+p.D[0])/2,p.D[1]+20,BD+' cm',{size:15});
+  const q=mkFields({html:`圖中，${vv('AB')} = ${vv('AC')}，${vv('AD')} 平分 ${ag('BAC')}，${ag('BAD')} = ${a}°，${vv('BD')} = ${BD} cm。求 ${vv('x')}（即 ${ag('ABD')}）和 ${vv('BC')}。`,fig:G.svg(400,250,s),
+    hint:'等腰三角形頂角的平分線垂直平分底邊：先得 ∠ADB = 90°，再用 △內角和；BC 是 BD 的兩倍。',
+    sol:`${ag('ADB')} = 90°　（等腰△性質）<br>${vv('x')} + ${a}° + 90° = 180°　（△內角和）　⇒　<b>${vv('x')} = ${x}°</b><br>${vv('BC')} = 2 × ${BD} = <b>${BC} cm</b>　（等腰△性質）`},
+    [{label:'x',type:'number',target:x,ans:String(x),unit:'°'},{label:'BC',type:'number',target:BC,ans:String(BC),unit:'cm'}]);
+  q.reason=reasonQ(R.isoprop,[R.tri]);
+  q.meta={struct:'isoprop:find-base-angle',geo:{type:'isoprop',vals:[a,x,BD,BC]},draw:[DRAW(p.A,p.B,p.D,a),DRAW(p.B,p.D,p.A,x),DRAW(p.D,p.A,p.B,90)]};return q;
 }
 function g_partri(){
-  const iso=Math.random()<.6;let b,g,a;
-  if(iso){b=ri(55,75);g=180-2*b;a=b;}else{do{b=ri(45,75);g=ri(35,70);a=180-b-g;}while(a<35||a===b);}
-  const BC=ri(5,15);
+  const v=RNG()<.55?'isoang':'gen';let b,g,a;
+  if(v==='isoang'){b=2*ri(25,37)+1;a=b;g=180-2*b;}else{do{b=2*ri(23,37)+1;a=ri(35,70);g=180-a-b;}while(g<30);}
   const BCl=Math.sin(a*Math.PI/180)/Math.sin(g*Math.PI/180);const pm={B:[0,0],A:[Math.cos(b*Math.PI/180),Math.sin(b*Math.PI/180)],C:[BCl,0]};
   pm.D=[BCl+.75*Math.cos(b*Math.PI/180),.75*Math.sin(b*Math.PI/180)];pm.E=[Math.max(BCl+1,pm.D[0]+.3),0];
   const p=G.fit(pm,420,230,34);
   let s=G.ln(p.B,p.E)+G.ln(p.B,p.A)+G.ln(p.A,p.C)+G.ln(p.C,p.D)+G.chev(p.B,p.A,.55)+G.chev(p.C,p.D,.6);
-  s+=G.mark(p.A,p.B,p.C,{r:20,label:'x',unknown:true})+G.mark(p.C,p.A,p.B,{r:18,label:g+'°'})+G.mark(p.C,p.D,p.A,{r:28,label:'m',unknown:true})+G.mark(p.C,p.E,p.D,{r:22,label:b+'°'});
-  s+=G.tx(p.A[0]-4,p.A[1]-10,'A')+G.tx(p.B[0]-10,p.B[1]+18,'B')+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+8,p.D[1]-8,'D')+G.tx(p.E[0]+10,p.E[1]+6,'E')+G.tx((p.B[0]+p.C[0])/2,p.B[1]+20,BC,{size:15});
-  if(iso)s+=G.tx((p.A[0]+p.C[0])/2+12,(p.A[1]+p.C[1])/2,'y',{unknown:true});
-  const m_=180-b-g;
-  const fields=[{label:'m',type:'number',target:m_,ans:String(m_),unit:'°'},{label:'x',type:'number',target:a,ans:String(a),unit:'°'}];
-  if(iso)fields.push({label:'y',type:'number',target:BC,ans:String(BC)});
-  const q=mkFields({html:`圖中，${vv('BCE')} 是直線，${vv('AB')} // ${vv('CD')}${iso?`，${vv('BC')} = ${BC}`:''}。求 ${vv('m')}${iso?`、${vv('x')} 及 ${vv('y')}`:` 及 ${vv('x')}`}。`,fig:G.svg(420,250,s),
-    hint:`${vv('m')}：直線上的鄰角。${vv('x')}：先用同位角求 ${ag('ABC')}，再用 △內角和。${iso?`${vv('y')}：如果兩個角相等，對邊也相等。`:''}`,
-    sol:`${vv('m')} + ${g}° + ${b}° = 180°　（直線上的鄰角）　⇒　<b>${vv('m')} = ${m_}°</b><br>${ag('ABC')} = ${b}°　（同位角，${vv('AB')} // ${vv('CD')}）<br>${vv('x')} + ${b}° + ${g}° = 180°　（△內角和）　⇒　<b>${vv('x')} = ${a}°</b>${iso?`<br>∵ ${ag('BAC')} = ${ag('ABC')} = ${b}°<br>∴ ${vv('y')} = ${vv('AC')} = ${vv('BC')} = <b>${BC}</b>　（等角對邊相等）`:''}`},fields);
-  q.reason=reasonQ(iso?R.eqside:R.corr,iso?[R.corr,R.line,R.tri]:[R.line,R.tri]);return q;
+  s+=G.tx(p.A[0]-4,p.A[1]-10,'A')+G.tx(p.B[0]-10,p.B[1]+18,'B')+G.tx(p.C[0],p.C[1]+22,'C')+G.tx(p.D[0]+8,p.D[1]-8,'D')+G.tx(p.E[0]+10,p.E[1]+6,'E');
+  const draw=[DRAW(p.A,p.B,p.C,a),DRAW(p.C,p.A,p.B,g),DRAW(p.C,p.D,p.A,a),DRAW(p.C,p.E,p.D,b)];
+  if(v==='isoang'){
+    s+=G.tick(p.C,p.A)+G.tick(p.C,p.B);
+    s+=G.mark(p.A,p.B,p.C,{r:20,label:'x',unknown:true})+G.mark(p.C,p.A,p.B,{r:18,label:'y',unknown:true})+G.mark(p.C,p.D,p.A,{r:28,label:'m',unknown:true})+G.mark(p.C,p.E,p.D,{r:22,label:b+'°'});
+    const q=mkFields({html:`圖中，${vv('BCE')} 是直線，${vv('AB')} // ${vv('CD')}，${vv('CA')} = ${vv('CB')}，${ag('DCE')} = ${b}°。求 ${vv('x')}、${vv('y')} 及 ${vv('m')}。`,fig:G.svg(420,250,s),
+      hint:`先用同位角求 ${ag('ABC')}；${vv('CA')} = ${vv('CB')}，所以底角相等；最後用錯角求 ${vv('m')}。`,
+      sol:`${ag('ABC')} = ${b}°　（同位角，${vv('AB')} // ${vv('CD')}）<br>${vv('x')} = ${ag('ABC')} = <b>${a}°</b>　（等腰△底角）<br>${vv('y')} = 180° − ${a}° − ${b}° = <b>${g}°</b>　（△內角和）<br>${vv('m')} = ${vv('x')} = <b>${a}°</b>　（錯角，${vv('AB')} // ${vv('CD')}）`},
+      [{label:'x',type:'number',target:a,ans:String(a),unit:'°'},{label:'y',type:'number',target:g,ans:String(g),unit:'°'},{label:'m',type:'number',target:a,ans:String(a),unit:'°'}]);
+    q.reason=reasonQ(R.isos,[R.corr,R.alt,R.tri]);
+    q.meta={struct:'partri:sides-to-angles',geo:{type:'partri',vals:[b,a,g],tri:[a,b,g],features:{findLength:false}},draw};return q;
+  }
+  s+=G.mark(p.A,p.B,p.C,{r:20,label:a+'°'})+G.mark(p.C,p.A,p.B,{r:18,label:'x',unknown:true})+G.mark(p.C,p.D,p.A,{r:28,label:'m',unknown:true})+G.mark(p.C,p.E,p.D,{r:22,label:b+'°'});
+  const q=mkFields({html:`圖中，${vv('BCE')} 是直線，${vv('AB')} // ${vv('CD')}，${ag('BAC')} = ${a}°，${ag('DCE')} = ${b}°。求 ${vv('m')} 及 ${vv('x')}。`,fig:G.svg(420,250,s),
+    hint:`${vv('m')}：${ag('BAC')} 與 ${ag('ACD')} 是錯角。${vv('x')}：直線上的鄰角。`,
+    sol:`${vv('m')} = ${a}°　（錯角，${vv('AB')} // ${vv('CD')}）<br>${vv('x')} + ${a}° + ${b}° = 180°　（直線上的鄰角）　⇒　<b>${vv('x')} = ${g}°</b>`},
+    [{label:'m',type:'number',target:a,ans:String(a),unit:'°'},{label:'x',type:'number',target:g,ans:String(g),unit:'°'}]);
+  q.reason=reasonQ(R.alt,[R.line,R.corr,R.tri]);
+  q.meta={struct:'partri:alternate',geo:{type:'partri',vals:[a,b,g],tri:[a,b,g],features:{findLength:false}},draw};return q;
 }
 const CN={3:'三',4:'四',5:'五',6:'六',8:'八',9:'九',10:'十',12:'十二',15:'十五',18:'十八',20:'二十',24:'二十四',30:'三十',36:'三十六'};
+const REG_N=[5,6,8,9,12,15,18,24,30,36];
 function g_reg(){
-  const n=pick([5,6,8,9,10,12,15,18,20,24,30,36]);const ext=360/n,int=180-ext,sum=(n-2)*180;const v=ri(1,4);
-  const one=(html,ans,lab,unit,reason,used,hint,sol)=>{const q=mkFields({html,hint,sol},[{label:lab,type:'number',target:ans,ans:String(ans),unit}]);q.reason=reasonQ(reason,used);return q;};
-  if(v===1)return one(`一個正多邊形的每個內角是 ${int}°。求它的邊數。`,n,'邊數','',R.polyex,[R.line],'先計每個外角 = 180° − 內角，再用 360° ÷ 外角。',`每個外角 = 180° − ${int}° = ${ext}°　（直線上的鄰角）<br>邊數 = 360° ÷ ${ext}° = <b>${n}</b>　（多邊形外角和）`);
-  if(v===2)return one(`求一個正${CN[n]}邊形的內角和。`,sum,'內角和','°',R.polyin,[],'內角和 = (n − 2) × 180°。',`內角和 = (${n} − 2) × 180° = <b>${sum}°</b>　（多邊形內角和）`);
-  if(v===3)return one(`求一個正${CN[n]}邊形的每個外角。`,ext,'外角','°',R.polyex,[],'外角和 = 360°，正多邊形每個外角都相等。',`每個外角 = 360° ÷ ${n} = <b>${ext}°</b>　（多邊形外角和）`);
-  return one(`一個正 ${vv('n')} 邊形的內角和是 ${sum}°。求 ${vv('n')}。`,n,'n','',R.polyin,[],'(n − 2) × 180° = 內角和，解方程。',`(${vv('n')} − 2) × 180° = ${sum}°　（多邊形內角和）<br>${vv('n')} − 2 = ${n-2}　⇒　<b>${vv('n')} = ${n}</b>`);
+  const n=pick(REG_N);const ext=360/n,int=180-ext,sum=(n-2)*180;const v=ri(1,4);
+  const one=(html,ans,lab,unit,reason,used,hint,sol,st)=>{const q=mkFields({html,hint,sol},[{label:lab,type:'number',target:ans,ans:String(ans),unit}]);q.reason=reasonQ(reason,used);q.meta={struct:'reg:'+st,geo:{type:'reg',n,given:st}};return q;};
+  if(v===1)return one(`一個正多邊形的每個內角是 ${int}°。求它的邊數。`,n,'邊數','',R.polyex,[R.line],'先計每個外角 = 180° − 內角，再用 360° ÷ 外角。',`每個外角 = 180° − ${int}° = ${ext}°　（直線上的鄰角）<br>邊數 = 360° ÷ ${ext}° = <b>${n}</b>　（多邊形外角和）`,'int-to-n');
+  if(v===2)return one(`求一個正${CN[n]}邊形的內角和。`,sum,'內角和','°',R.polyin,[],'內角和 = (n − 2) × 180°。',`內角和 = (${n} − 2) × 180° = <b>${sum}°</b>　（多邊形內角和）`,'n-to-sum');
+  if(v===3)return one(`求一個正${CN[n]}邊形的每個外角。`,ext,'外角','°',R.polyex,[],'外角和 = 360°，正多邊形每個外角都相等。',`每個外角 = 360° ÷ ${n} = <b>${ext}°</b>　（多邊形外角和）`,'n-to-ext');
+  return one(`一個正 ${vv('n')} 邊形的內角和是 ${sum}°。求 ${vv('n')}。`,n,'n','',R.polyin,[],'(n − 2) × 180° = 內角和，解方程。',`(${vv('n')} − 2) × 180° = ${sum}°　（多邊形內角和）<br>${vv('n')} − 2 = ${n-2}　⇒　<b>${vv('n')} = ${n}</b>`,'sum-to-n');
 }
 function g_regmc(){
-  const n=pick([9,10,12,15,18,20,24]);const ext=360/n,int=180-ext,sum=(n-2)*180;
-  const T=[`${vv('n')} 的值為 ${n}。`,`該多邊形的每一外角均為 ${ext}°。`,`該多邊形的每一內角均為 ${int}°。`,'該多邊形的外角和為 360°。'];
-  const F=[`${vv('n')} 的值為 ${n+2}。`,`${vv('n')} 的值為 ${n-2}。`,`該多邊形的外角和為 ${sum}°。`,`該多邊形的每一內角均為 ${int-10}°。`,`該多邊形的每一外角均為 ${ext+10}°。`,`該多邊形的外角和為 ${int}°。`];
-  const t=pick(T);const opts=shuffle([t,...shuffle(F).slice(0,3)]);
-  return mkChoice({html:`若一個正 ${vv('n')} 邊形的內角和為 ${sum}°，下列哪一項正確？`,
-    hint:'先由 (n − 2) × 180° = 內角和 求 n，再計每個外角 = 360° ÷ n。外角和永遠是 360°。',
-    sol:`(${vv('n')} − 2) × 180° = ${sum}°　⇒　${vv('n')} = ${n}<br>每一外角 = 360° ÷ ${n} = ${ext}°；每一內角 = 180° − ${ext}° = ${int}°；外角和 = 360°<br>∴ 正確的是：<b>${t}</b>`},
-    opts,opts.indexOf(t),'先求 n，再逐項檢查。記住：外角和永遠是 360°。');
+  const n=pick([8,9,12,15,18,24,30,36]);const ext=360/n,int=180-ext,sum=(n-2)*180;const stem=pick(['int','ext']);
+  const ST=[
+    {t:`它有 ${n} 條邊。`,ok:true},{t:`它的內角和是 ${sum}°。`,ok:true},{t:'它的外角和是 360°。',ok:true},
+    {t:`它有 ${n+2} 條邊。`,ok:false},{t:`它的內角和是 ${sum+180}°。`,ok:false},{t:`它的外角和是 ${sum}°。`,ok:false},{t:`它的內角和是 ${n*180}°。`,ok:false},{t:`它的外角和是 ${n*ext+180}°。`,ok:false}
+  ];
+  if(stem==='int')ST.push({t:`它的每一外角是 ${ext}°。`,ok:true},{t:`它的每一外角是 ${int}°。`,ok:false});else ST.push({t:`它的每一內角是 ${int}°。`,ok:true},{t:`它的每一內角是 ${ext}°。`,ok:false});
+  const t=pick(ST.filter(s=>s.ok));const opts=shuffle([t,...shuffle(ST.filter(s=>!s.ok)).slice(0,3)]);
+  const given=stem==='int'?`每一內角是 ${int}°`:`每一外角是 ${ext}°`;
+  const q=mkChoice({html:`一個正多邊形的${given}。關於這個多邊形，下列哪一項正確？`,
+    hint:'先求每一外角（= 180° − 內角），再用 360° ÷ 外角求邊數。外角和永遠是 360°。',
+    sol:`每一外角 = ${ext}°，邊數 = 360° ÷ ${ext}° = ${n}<br>內角和 = (${n} − 2) × 180° = ${sum}°；外角和 = 360°<br>∴ 正確的是：<b>${t.t}</b>`},
+    opts.map(o=>o.t),opts.indexOf(t),'先求邊數，再逐項檢查。記住：外角和永遠是 360°。');
+  q.meta={struct:'regmc:'+stem+'-stem',geo:{type:'regmc',n,stem},opts:opts.map(o=>o.ok)};return q;
 }
 function g_polyx(){
-  if(Math.random()<.5){
+  if(RNG()<.5){
     const n=pick([5,6]);const S=(n-2)*180;let angs,x;
     do{angs=Array.from({length:n-1},()=>ri(9,15)*10+pick([0,0,5]));x=S-angs.reduce((a,b)=>a+b,0);}while(x<80||x>170);
     const names='ABCDEF'.slice(0,n).split('');const ui=ri(0,n-1);let i=0;
     const list=names.map((L,k)=>k===ui?`${ag(L)} = ${vv('x')}`:`${ag(L)} = ${angs[i++]}°`).join('，');
     const q=mkFields({html:`${CN[n]}邊形 ${vv(names.join(''))} 中，${list}。求 ${vv('x')}。`,hint:'n 邊形內角和 = (n − 2) × 180°。',
       sol:`內角和 = (${n} − 2) × 180° = ${S}°　（多邊形內角和）<br>${angs.join('° + ')}° + ${vv('x')} = ${S}°<br>${vv('x')} = <b>${x}°</b>`},[{label:'x',type:'number',target:x,ans:String(x),unit:'°'}]);
-    q.reason=reasonQ(R.polyin,[]);return q;
+    q.reason=reasonQ(R.polyin,[]);q.meta={struct:'polyx:interior',geo:{type:'polyx',n,vals:[...angs,x],sum:S}};return q;
   }
-  const n=pick([4,5]);let angs,y;do{angs=Array.from({length:n-1},()=>ri(50,110));y=360-angs.reduce((a,b)=>a+b,0);}while(y<40||y>120);
+  const n=pick([4,5]);let angs,y;do{angs=Array.from({length:n-1},()=>5*ri(10,22));y=360-angs.reduce((a,b)=>a+b,0);}while(y<40||y>120);
   const q=mkFields({html:`一個${CN[n]}邊形的${CN[n]}個外角分別是 ${angs.join('°、')}° 和 ${vv('y')}。求 ${vv('y')}。`,hint:'任何多邊形的外角和 = 360°。',
     sol:`${angs.join('° + ')}° + ${vv('y')} = 360°　（多邊形外角和）<br>${vv('y')} = <b>${y}°</b>`},[{label:'y',type:'number',target:y,ans:String(y),unit:'°'}]);
-  q.reason=reasonQ(R.polyex,[]);return q;
+  q.reason=reasonQ(R.polyex,[]);q.meta={struct:'polyx:exterior',geo:{type:'polyx',n,vals:[...angs,y],sum:360,ext:true}};return q;
 }
 
 /* ======================= 題型目錄 ======================= */
@@ -859,11 +1065,41 @@ const TOPICS=[
 ];
 const GENS=[
   {t:0,id:'idj',name:'判斷是否恆等式',f:g_idj},{t:0,id:'idc1',name:'比較係數（一）',f:g_idc1},{t:0,id:'idc2',name:'比較係數（二）',f:g_idc2},{t:0,id:'idp',name:'證明恆等式',f:g_idp},
-  {t:1,id:'eof',name:'展開還是因式分解',f:g_eof},{t:1,id:'match',name:'恆等式配對',f:g_match},{t:1,id:'exp',name:'展開',f:g_exp},{t:1,id:'fac',name:'因式分解',f:g_fac},{t:1,id:'two',name:'利用上一部的結果',f:g_two},
-  {t:2,id:'cond',name:'相似的條件',f:g_cond},{t:2,id:'order',name:'頂點次序',f:g_order},{t:2,id:'side',name:'求未知邊',f:g_side},{t:2,id:'proof',name:'證明題理由',f:g_proof},{t:2,id:'rtcalc',name:'直角三角形求邊',f:g_rtcalc},
+  {t:1,id:'eof',name:'展開還是因式分解',f:g_eof},{t:1,id:'match',name:'恆等式辨識',f:g_idform},{t:1,id:'exp',name:'展開',f:g_exp},{t:1,id:'fac',name:'因式分解',f:g_fac},{t:1,id:'two',name:'利用上一部的結果',f:g_two},
+  {t:2,id:'cond',name:'相似的條件',f:g_cond},{t:2,id:'order',name:'頂點次序',f:g_order},{t:2,id:'side',name:'求未知邊',f:g_side},{t:2,id:'proof',name:'證明題理由',f:g_proof},{t:2,id:'rtcalc',name:'平行線與相似（計算）',f:g_hourcalc},
   {t:3,id:'line',name:'直線上的鄰角',f:g_line},{t:3,id:'point',name:'同頂角',f:g_point},{t:3,id:'vert',name:'對頂角',f:g_vert},{t:3,id:'par',name:'平行線',f:g_par},{t:3,id:'tri',name:'△內角和',f:g_tri},{t:3,id:'ext',name:'△的外角',f:g_ext},{t:3,id:'isos',name:'等腰三角形',f:g_isos},{t:3,id:'equil',name:'等邊三角形',f:g_equil},{t:3,id:'isoprop',name:'頂角平分線',f:g_isoprop},{t:3,id:'partri',name:'平行線＋三角形',f:g_partri},{t:3,id:'reg',name:'正多邊形',f:g_reg},{t:3,id:'regmc',name:'多邊形選擇題',f:g_regmc},{t:3,id:'polyx',name:'多邊形求未知數',f:g_polyx}
 ];
-function makeQ(gen){const q=gen.f();q.t=gen.t;q.name=gen.name;q.gid=gen.id;return q;}
+
+/* ---------- 生成後驗證：數學一致性；不通過便重新抽取參數，超過上限用後備題 ---------- */
+function angleAt(c,p,q,reflex){let a1=G.ang(c,p),a2=G.ang(c,q);let d=Math.abs(a1-a2)%360;if(d>180)d=360-d;return reflex?360-d:d;}
+function validQ(q){
+  try{
+    const blob=[q.html,q.fig||'',q.sol,q.hint,JSON.stringify(q.options||[]),JSON.stringify(q.steps||[]),JSON.stringify(q.pool||[]),q.rows?q.rows.map(r=>r.st).join(''):''].join(' ');
+    if(/NaN|undefined|Infinity/.test(blob))return false;
+    if(q.kind==='fields'&&q.fields.some(f=>f.type==='number'&&!isFinite(f.target)))return false;
+    if(!q.check(q.answer).ok)return false;
+    const M=q.meta||{};
+    if(M.draw)for(const [c,p,r,deg,rf] of M.draw){if(Math.abs(angleAt(c,p,r,rf)-deg)>2.5)return false;}
+    if(M.opts){if(M.opts.filter(Boolean).length!==1||!M.opts[q.correct])return false;}
+    if(M.geo&&M.geo.tri){const t=M.geo.tri;if(t.some(v=>!(v>0))||Math.abs(t.reduce((a,b)=>a+b,0)-180)>1e-9)return false;}
+    if(q.kind==='choice'&&new Set(q.options).size!==q.options.length)return false;
+    return true;
+  }catch(e){return false;}
+}
+function fallbackQ(t){ // 固定的安全後備題（只在多次重抽仍失敗時使用）
+  if(t===0){const q=mkFields({html:`若 ${m('(x+4)(x-9)≡Ax^2+Bx+C')}，求常數 ${vv('A')}、${vv('B')} 及 ${vv('C')}。`,hint:'先把左方展開，再逐項比較係數。',sol:`左方 = ${m('x^2-5x-36')}<br><b>${vv('A')} = 1</b>，<b>${vv('B')} = −5</b>，<b>${vv('C')} = −36</b>`},[{label:'A',type:'number',target:1,ans:'1'},{label:'B',type:'number',target:-5,ans:'-5'},{label:'C',type:'number',target:-36,ans:'-36'}]);q.meta={struct:'fallback'};return q;}
+  if(t===1){const s='(x+11)^2';const tg=P.from(s);const q=mkFields({html:`展開 ${m(s)}。`,hint:'用 (a + b)² = a² + 2ab + b²。',sol:`${m(s)} = <b>${m(P.str(tg))}</b>`},[{label:'答案',type:'expr',mode:'expand',target:tg,ans:P.str(tg)}]);q.meta={struct:'fallback'};return q;}
+  if(t===2)return g_order();
+  const q=angQ(`三角形的兩個內角是 55° 和 65°。求第三個內角 ${vv('x')}。`,'',60,R.tri,[],'三角形三個內角相加 = 180°。',`${vv('x')} + 55° + 65° = 180°　（△內角和）<br>${vv('x')} = <b>60°</b>`);q.meta={struct:'fallback'};return q;
+}
+const MAX_TRIES=40;
+function makeQ(gen){
+  let q=null;
+  for(let i=0;i<MAX_TRIES;i++){let c;try{c=gen.f();}catch(e){continue;}if(validQ(c)){q=c;break;}}
+  if(!q){q=fallbackQ(gen.t);q.fallback=true;}
+  q.t=gen.t;q.name=gen.name;q.gid=gen.id;return q;
+}
+
 
 /* ======================= 重點溫習及公式 ======================= */
 const REVIEW=[
@@ -919,8 +1155,8 @@ function confetti(el){
   try{const r=(el||document.body).getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+Math.min(r.height/2,200);
     const cols=['#3d7aa8','#7a5ca8','#2f8a7a','#c0723a','#e2b23a','#d35b4b'];
     for(let i=0;i<22;i++){const d=document.createElement('span');d.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;width:8px;height:12px;background:${pick(cols)};border-radius:2px;z-index:60;pointer-events:none`;document.body.appendChild(d);
-      const ang=Math.random()*Math.PI*2,dist=80+Math.random()*120;
-      const a=d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+60}px) rotate(${ri(180,540)}deg)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.2,.7,.4,1)'});
+      const ang=RNG()*Math.PI*2,dist=80+RNG()*120;
+      const a=d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+60}px) rotate(${ri(180,540)}deg)`,opacity:0}],{duration:900+RNG()*300,easing:'cubic-bezier(.2,.7,.4,1)'});
       a.onfinish=()=>d.remove();}
   }catch(e){}
 }
@@ -1167,6 +1403,7 @@ window.__selfTest=function(N=40){
   const errs=[];
   for(const g of GENS)for(let k=0;k<N;k++){
     let q;try{q=makeQ(g);}catch(e){errs.push(`${g.id}: 生成出錯 ${e.message}`);continue;}
+    if(q.fallback)errs.push(`${g.id}: 使用了後備題`);
     const blob=[q.html,q.fig||'',q.sol,q.hint,JSON.stringify(q.options||[]),JSON.stringify(q.steps||[]),JSON.stringify(q.pool||[]),q.rows?q.rows.map(r=>r.st).join(''):''].join(' ');
     if(/NaN|undefined|Infinity/.test(blob))errs.push(`${g.id}: 內容有 NaN/undefined`);
     if(/−\d+°|-\d+°/.test(blob.replace(/360° − \d+°|180° − \d+°|\d+° − \d+°/g,'')))errs.push(`${g.id}: 出現負角度`);
@@ -1181,6 +1418,7 @@ window.__selfTest=function(N=40){
   return errs;
 };
 window.__checkExpr=(s,t,mode)=>exprCheck(s,P.from(t),mode);
+window.__seed=seedRNG;
 
 showHome();
 </script>
