@@ -168,7 +168,9 @@ const CONFIG = {
   title: "數學及ICT課件庫",
   SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTnHug9_QB5u15YeOhrdxA7CgTNq3iEo0CgaCfOdls8xyt9s6VnvFidR1xNBrrDURKx2M30Kfjr9Idh/pub?gid=1953720394&single=true&output=csv",
   BASE_URL: "https://johnathan-lh.github.io/Teacher/",   // 「連結」欄可只填檔案路徑，例如 Math/F1/坐標.html
-  subjects: ["數學", "ICT"],              // 科目顯示次序（試算表出現的新科目會自動加在後面）
+  subjects: ["數學", "ICT", "考試測驗"],  // 科目顯示次序（試算表出現的新科目會自動加在後面）
+  EXAM_TAB: "考試測驗",                    // 考試／測驗類課件另放這個分頁（科目欄照填數學或 ICT）
+  EXAM_RULE: /考試|測驗|小測|統測|測考/,   // 「課題」符合，或「標籤」有 考試／測驗／對答案，就放入考試測驗分頁
   grades: ["中一", "中二", "中三", "中四", "中五", "中六"]
 };
 /* 試算表第一行（欄名）：科目 | 年級 | 課題 | 課件名稱 | 連結 | 簡介 | 標籤 */
@@ -190,9 +192,10 @@ const TOPIC_COLORS = ["#fff1b8", "#d9f3ff", "#dcfbea", "#ffe3ec", "#ebe8ff", "#f
 const ICONS = {
   math: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="#ffd23f"/><path d="M9 11h6M12 8v6M18 11h6M9.5 19.5l5 5M14.5 19.5l-5 5M18 20h6M18 24h6" stroke="#27335a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
   ict: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="5" fill="#4cc9f0"/><rect x="6" y="8" width="20" height="11" rx="3" fill="#fff"/><path d="M12 11l-3 2.5 3 2.5M20 11l3 2.5-3 2.5M17 10.5l-2 6" stroke="#27335a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="23" width="10" height="3" rx="1.5" fill="#27335a"/></svg>`,
+  exam: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="5" fill="#ff9f43"/><rect x="9" y="7" width="14" height="18" rx="2" fill="#fff"/><path d="M11.5 12.5l2 2 4-4M11.5 20h9" stroke="#27335a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   other: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="6" fill="#3ddc97"/><path d="M10 11h12M10 16h12M10 21h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`
 };
-const iconFor = s => /數|math/i.test(s) ? ICONS.math : /ict|電腦|資訊|編程|程式/i.test(s) ? ICONS.ict : ICONS.other;
+const iconFor = s => s === CONFIG.EXAM_TAB ? ICONS.exam : /數|math/i.test(s) ? ICONS.math : /ict|電腦|資訊|編程|程式/i.test(s) ? ICONS.ict : ICONS.other;
 
 function parseCSV(text){
   const rows = []; let row = [], f = "", q = false;
@@ -231,6 +234,10 @@ function toCourses(rows){
     tags: get(r, "tags").split(/[,，、]/).map(s => s.trim()).filter(Boolean)
   })).filter(c => c.subject && c.grade && (c.title || c.topic !== "其他"));
 }
+
+/* 考試／測驗類課件：放入「考試測驗」分頁，課題前加原本科目（例如「ICT・考試溫習」） */
+const isExam = c => CONFIG.EXAM_RULE.test(c.topic) || c.tags.some(t => /^(考試|測驗|對答案)$/.test(t));
+const toExamTab = c => isExam(c) ? { ...c, subject: CONFIG.EXAM_TAB, topic: c.subject + "・" + c.topic } : c;
 
 function showMessage(html){
   $("#subjects").innerHTML = ""; $("#grades").innerHTML = ""; $("#stats").innerHTML = "";
@@ -314,7 +321,7 @@ async function load(){
     return;
   }
   const use = csv => {
-    COURSES = toCourses(parseCSV(csv));
+    COURSES = toCourses(parseCSV(csv)).map(toExamTab);
     SUBJECTS = [...new Set([...CONFIG.subjects.filter(s => COURSES.some(c => c.subject === s)), ...COURSES.map(c => c.subject)])];
     render();
   };
