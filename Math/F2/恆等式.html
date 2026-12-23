@@ -463,7 +463,59 @@ body.padopen #buddy{bottom:300px}
 .mgmsg{margin-left:10px;font-weight:800;font-size:.92rem}
 #pad .pg .gk{visibility:hidden;font-family:"Times New Roman",serif;font-style:italic}
 #pad.gridmode .pg .gk{visibility:visible}
+
+/* ===== 工作紙（A4，794×1123 px = 210×297 mm） ===== */
+#wsView{overflow-x:auto;padding:2px}
+body.ws-on #buddy{display:none}
+.wsp{zoom:var(--wz,1);width:794px;height:1122px;margin:0 auto 22px;padding:24px 48px 20px;background:#fff;color:#000;border:1px solid #9AA8C4;display:flex;flex-direction:column;overflow:hidden;
+  font:16px/1.5 "Times New Roman","PMingLiU","新細明體","Songti TC","Noto Serif TC","Noto Serif HK","Noto Serif CJK TC",serif}
+.wsp .mx{font-family:inherit;font-size:1em}
+.wsp .eqv{font-size:1em;font-weight:inherit;padding:0}
+.wsp sup{line-height:0;font-size:.68em}
+.whd{text-align:right;font-size:12px}.wft{text-align:center;font-size:12px}
+.wbd{flex:1;min-height:0;display:flex;flex-direction:column}
+.wbd>*{flex:none}
+.wh1{text-align:center;font-size:15px}.wh2{text-align:center;font-size:24px;font-weight:700;line-height:1.35}
+.wname{display:flex;margin:4px 0 8px}.wname u{flex:1;border-bottom:1px solid #000;text-decoration:none}
+.wsec{background:#D9D9D9;border-bottom:3px solid #000;font-size:18.5px;font-weight:700;margin:10px 0 6px;line-height:1.45}
+.wbd>.wsec:first-child{margin-top:4px}
+.wq{display:flex;gap:6px;margin:9px 0 4px}.wq>b{flex:none;min-width:22px}
+.ws{font-size:13px;font-weight:400}.wsm{font-size:13.5px;margin:2px 0;line-height:1.4}
+.wl{padding-left:56px;margin:3px 0;min-height:24px}.wl.c{padding-left:86px}.wl0{margin:4px 0}
+.w11 .wl{padding-left:28px}
+.wn{margin-left:1.6em;white-space:nowrap}.wside .wn{margin-left:.5em}.wside .wl.c{padding-left:76px}.wsp .mx{white-space:nowrap}
+.wb i{display:inline-block;width:50px}
+.wu{display:inline-block;width:180px;border-bottom:1px solid #000;height:1em;vertical-align:baseline}
+.wbox{border:1.3px solid #000;padding:5px 9px;margin:3px 0 5px}
+.wbox.dash{border-style:dashed;margin-left:28px;margin-right:4px}.wbox.fill{background:#F2F2F2}.wbox.thick{border-width:2.5px}
+.goalb{position:relative;padding-right:130px;margin-bottom:8px}.goalb img{position:absolute;right:8px;top:50%;margin-top:-50px;width:100px;height:100px}
+.bu{padding-left:24px;position:relative}.bu::before{content:"●";position:absolute;left:0}
+.eq3{display:flex;gap:60px;padding-left:32px;font-size:20px;font-weight:700}
+.wside{display:flex;gap:8px}.wside>div:first-child{flex:1;min-width:0}.wside>.wr{flex:none;width:180px}.wside.grow{flex:1 1 0}
+.wgl{font-size:12px;line-height:1.3}
+.wg{border-collapse:collapse;margin:2px 0 7px}.wg th,.wg td{border:1.3px solid #000;height:27px;width:72px;padding:0;text-align:center;font-weight:400}
+.wg th{background:#E7E7E7}.wg th:first-child{width:35px}
+.wt{border-collapse:collapse;margin:3px 0 6px}.wt td,.wt th{border:1.3px solid #000;height:28px;padding:0 6px;text-align:center;font-weight:400}
+.wt.in{width:calc(100% - 28px);margin-left:28px}.wt.sub{width:100%;table-layout:fixed}.wt.sub th{background:#E7E7E7;font-weight:700}
+.wt.sub th:first-child{width:166px}.wt.sub .l{text-align:left;white-space:nowrap}.wt.sub .l span{display:inline-block;width:76px}
+.wt.j6{margin-left:28px}.wt.j6 td:nth-child(2){width:280px}.wt.j6 td:nth-child(1){width:46px}.wt.j6 td:nth-child(3){width:74px}
+.ex{display:flex;border:1.3px solid #000}.ex>div{flex:1;padding:5px 10px}.ex>div+div{border-left:1.3px solid #000}.ex .c{padding-left:36px}
+.ex .wu{width:120px}
+.ming>div{display:flex}.ming>div>span:first-child{width:36px}.ming .c{padding-left:32px}.ming{margin-left:28px}
+.wsp .gap{height:84px}
+.hws{flex:1 1 0 !important;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;border:1.5px solid #000;border-width:1.5px 0 0 1.5px;margin-bottom:6px}
+.hw{border:1.5px solid #000;border-width:0 1.5px 1.5px 0;padding:5px 9px}.hw>div{font-size:13px;border-bottom:1.3px dotted #000}
+@media print{
+  body.ws-on{background:#fff}
+  body.ws-on #pad,body.ws-on .ov,body.ws-on .ph,body.ws-on .wsbar{display:none !important}
+  body.ws-on main{max-width:none;margin:0;padding:0}
+  body.ws-on #wsView{overflow:visible;padding:0}
+  body.ws-on .page{animation:none !important}
+  body.ws-on .wsp{zoom:1;border:0;margin:0;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.ws-on .wsp:last-child{break-after:auto}
+}
 </style>
+<style id="wsPage" media="not all">@page{size:A4;margin:0}</style>
 </head>
 <body>
 
@@ -539,6 +591,7 @@ var PH = [
 var TABS = PH.map(function(p,i){ return {id:p.tab, num:String(i+1), name:p.name, col:p.col}; });
 TABS.push({id:'tc', num:'★', name:'挑戰區', col:'--sun2'});
 TABS.push({id:'tp', num:'✎', name:'自主練習', col:'--s7'});
+TABS.push({id:'tw', num:'📄', name:'工作紙', col:'--s4'});
 var REQ = {t1:['q1a','q1b'], t2:['q2','q3','q4'], t3:['q6'], t4:['q7','q8'], t5:['q9','q10','q12'], t6:['key','q15','q16']};
 /* 做得快才做／老師示範的題目（卡上顯示標籤）；只在網站作答、課後才抄的題目 */
 var OPT = {q5:'做得快', q11:'做得快', q13:'老師示範', q14:'做得快', q17:'做得快', q18:'做得快'};
@@ -1884,12 +1937,108 @@ document.addEventListener('click', function(e){
 });
 
 /* =========================================================
+   工作紙（學生版，A4 共 8 頁；內容與派發的工作紙相同，不含答案）
+   寫法：`數式`；( ) 空格寫 @；底線空格寫 #
+   ========================================================= */
+var WS_QR='data:image/png;base64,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';
+function wt(s){ return fm(s).replace(/@/g,'<span class="wb">(<i></i>)</span>').replace(/#/g,'<span class="wu"></span>'); }
+/* 步驟行：'= …' 自動縮進；'… |註' 為 ◀ 註解 */
+function wl(a){ return a.map(function(t){ var k=t.split('|'), c=/^`?=/.test(t); return '<div class="wl'+(c?' c':'')+'">'+wt(k[0])+(k[1]?'<span class="wn">◀ '+k[1]+'</span>':'')+'</div>'; }).join(''); }
+function wq(no,t,star,opt){ return '<div class="wq"><b>'+no+'.'+'</b><div><b>'+wt(t)+'</b>　<span class="ws">'+'★'.repeat(star)+(opt?'　〔'+opt+'〕':'')+'</span></div></div>'; }
+function wsec(t){ return '<div class="wsec">'+t+'</div>'; }
+function wtip(a,cls){ return '<div class="wbox '+(cls||'dash')+'">'+a.map(function(t){ return '<div>'+wt(t)+'</div>'; }).join('')+'</div>'; }
+function wg(lab,rows){ var r='<tr><th></th><td></td><td></td></tr>'; return (lab?'<div class="wgl">'+lab+'</div>':'')+'<table class="wg"><tr><th>×</th><th></th><th></th></tr>'+r+(rows===2?r:'')+'</table>'; }
+function wside(l,r,grow){ return '<div class="wside'+(grow?' grow':'')+'"><div>'+l+'</div><div class="wr">'+r+'</div></div>'; }
+var W2=wg('左方')+wg('右方');
+function wsPages(){
+  var cell='<td></td>', c4=cell+cell+cell+cell, hw='<div class="hw"><div>題號：________　難度：□★　□★★　□★★★</div></div>';
+  return [
+  /* 1 */
+  '<div class="wh1">中二數學　第 3 章　恆等式</div><div class="wh2">課堂工作紙</div>'+
+  '<div class="wname">姓名：<u style="flex:3"></u>　班別：<u></u>　學號：<u></u>　日期：<u style="flex:2"></u></div>'+
+  '<div class="wbox fill goalb"><div><b>今日學習目標</b><br>1.　分辨方程和恆等式。<br>2.　化簡左右兩方，證明一條等式是恆等式。<br>3.　證明時正確使用「≡」寫結論。</div><img src="'+WS_QR+'" alt="本網站的 QR code"></div>'+
+  wsec('第 1 部分　引入')+
+  wq('1','(a)　下列各等式成立嗎？計算左方和右方的值，然後圈出「成立」或「不成立」。',1)+
+  '<table class="wt in">'+[['(i)','3 + 5 = 8','(ii)','4 × 3 = 12'],['(iii)','10 - 4 = 5','(iv)','2 × 6 = 6 × 2']].map(function(r){ return '<tr>'+[0,2].map(function(i){ return '<td>'+r[i]+'</td><td>'+math(r[i+1])+'</td><td>成立 ／ 不成立</td>'; }).join('')+'</tr>'; }).join('')+'</table>'+
+  wtip(['等式是「左方 `=` 右方」。左右兩方的值相同，等式才成立。'])+
+  '<div class="wl" style="padding-left:28px"><b>'+wt('(b)　有未知數 `x` 的等式又怎樣？把 `x = 1`、2、3、10 代入，完成下表，再圈出答案。')+'</b></div>'+
+  '<table class="wt sub"><tr><th></th>'+[1,2,3,10].map(function(x){ return '<th>'+math('x = '+x)+'</th>'; }).join('')+'</tr>'+
+  ['x + x = 2x','x + 3 = 5'].map(function(e){ return ['左方','右方','成立嗎？'].map(function(n,i){ return '<tr><td class="l"><span>'+(i?'':math(e))+'</span>'+n+'</td>'+c4+'</tr>'; }).join(''); }).join('')+'</table>'+
+  wl(['(i)　`x + x = 2x`：　對所有 `x` 值都成立　／　只有 `x = 2` 時成立','(ii)　`x + 3 = 5`：　對所有 `x` 值都成立　／　只有 `x = 2` 時成立'])+
+  wsec('第 2 部分　熱身')+'<div class="wsm">做題次序：第 2 題 ★ → 第 3 題 ★ → 第 4 題 ★ →（做得快）第 5 題 ★</div>'+
+  wq('2','化簡 `(3x + 5) + (2x - 3)`。',1)+wtip(['記住：括號前是「+」號：撤去括號後，括號內各項的符號不變。','例如：`+(3x - 2) = + 3x - 2`'])+
+  wl(['`(3x + 5) + (2x - 3)`','`= 3x + 5` @ `2x` @ `3`|撤去括號。','`=` #|把同類項放在一起。','`=` #|合併同類項。']),
+  /* 2 */
+  wq('3','化簡 `(6x + y) - (4x - 2y)`。',1)+wtip(['記住：括號前是「−」號：撤去括號後，括號內每一項都要變號。','例如：`-(2y - 1) = - 2y + 1`'])+
+  wl(['`(6x + y) - (4x - 2y)`','`= 6x + y` @ `4x` @ `2y`|撤去括號。','`=` #|把同類項放在一起。','`=` #|合併同類項。'])+
+  wq('4','展開 `4(5x - 3)`。',1)+wside(wl(['`4(5x - 3)`','`=` @ `× 5x -` @ `×` @','`=` #']),wg())+
+  wq('5','若 `x = 0`，求 `4(5x - 3)` 的值。',1,'做得快')+wl(['`4(5x - 3)`','`= 4 × [5 ×` @ `- 3]`','`= 4 ×` @','`=` @'])+
+  wsec('第 3 部分　新知')+
+  '<div class="wbox thick"><b>恆等式的基本概念</b><div class="bu">對於一個代數等式，若左右兩方的項經化簡後完全相同，則該等式便是恆等式。</div><div class="bu">變量取任何值都可滿足一個恆等式。</div>'+
+  '<div class="eq3"><span>=　等於（兩條線）</span><span>≡　恆等於（三條線）</span></div><div>'+wt('證明了一條等式是恆等式後，結論要用「≡」（三條線），例如 `x + x ≡ 2x`。')+'</div><div>'+wt('比較：`x + 3 = 5` 是方程，只有 `x = 2` 時成立。')+'</div></div>'+
+  wq('6','判斷下列各等式是否恆等式。若是，填「✓」，不是則填「✗」。',1)+
+  '<table class="wt j6">'+['x + 5 = 5 + x','2x - 7 = 7 - 2x','6x + 3x = 9x','7x - 2x = 5','4x + 2 + x = 5x + 2'].map(function(e,i){ return '<tr><td>('+'abcde'[i]+')</td><td>'+math(e)+'</td><td></td></tr>'; }).join('')+'</table>',
+  /* 3 */
+  wsec('第 4 部分　證明是恆等式')+'<div class="wl0"><b>'+wt('例題　證明 `3(8x + 2) = 2(12x) + 6` 是恆等式。')+'</b></div>'+
+  '<div class="ex"><div><b>解</b>'+['左方 `= 3(8x + 2)`','`= 3 × 8x + 3 × 2`','`= 24x + 6`','右方 `= 2(12x) + 6`','`= 24x + 6`','∵ 左方 = 右方','∴ `3(8x + 2) ≡ 2(12x) + 6`'].map(function(t){ return '<div'+(t.charAt(1)==='='?' class="c"':'')+'>'+wt(t)+'</div>'; }).join('')+'</div>'+
+  '<div><b>'+wt('用表格計算 `3(8x + 2)`：')+'</b><div>括號外的 3 要乘括號內的每一項。</div><table class="wg"><tr><th>×</th><th>'+math('8x')+'</th><th>'+math('+ 2')+'</th></tr><tr><th>3</th><td></td><td></td></tr></table><div>'+wt('合起來：`3(8x + 2) =` #')+'</div></div></div>'+
+  '<div class="wsm">做題次序：第 7 題 ★ → 第 8 題 ★★</div>'+
+  wq('7','證明 `8x - 5x = x + 2x` 是恆等式。',1)+wl(['左方 `= 8x - 5x`','`=` @`x`','右方 `= x + 2x`','`=` @`x`','∵ 左方 @ 右方　　（填「=」或「≠」）','∴ `8x - 5x` @ `x + 2x`　　（填「=」或「≡」）'])+
+  wq('8','證明 `6x + 15 = 3(2x + 5)` 是恆等式。',2)+wside(wl(['左方 `= 6x + 15`','右方 `= 3(2x + 5)`','`=` #|撤去括號。','`=` #','∵ 左方 @ 右方','∴ `6x + 15` @ `3(2x + 5)`']),wg())+
+  wsec('第 5 部分　鞏固練習')+'<div class="wsm">必做：第 9 題 ★ → 第 10 題 ★★ → 第 12 題 ★★（先在網站完成，課後才抄）　老師示範：第 13 題　做得快：第 11、13、14 題</div>'+
+  wq('9','證明 `5(2x + 3) = 10x + 15` 是恆等式。在每一步選出正確的算式。',1)+wside(wl(['左方 `= 5(2x + 3)`','`= 5 × 2x + 5 × 3` ／ `5 × 2x + 3` ／ `5 + 2x + 5 + 3`|撤去括號。','`= 10x + 15` ／ `10x + 3` ／ `7x + 8`','右方 `= 10x + 15`','∵ 左方 @ 右方　　（填「=」或「≠」）','∴ `5(2x + 3)` @ `10x + 15`　　（填「=」或「≡」）']),wg()),
+  /* 4 */
+  wq('10','證明 `2(6x + 3) = 3(4x + 2)` 是恆等式。',2)+wside(wl(['左方 `= 2(6x + 3)`','`=` #|撤去括號。','`=` #','右方 `= 3(4x + 2)`','`=` #|撤去括號。','`=` #','∵ 左方 @ 右方','∴ `2(6x + 3)` @ `3(4x + 2)`']),W2)+
+  wq('11','小明想證明 `4(6x + 1) = 3(8x - 1) + 7`，以下是他的證明。',2,'做得快')+
+  wside('<div class="wbox ming">'+['左方 `= 4(6x + 1)`','`= 4 × 6x + 4 × 1`','`= 24x + 4`','右方 `= 3(8x - 1) + 7`','`= 3 × 8x - 1 + 7`','`= 24x + 6`','∵ 左方 ≠ 右方','∴ `4(6x + 1) = 3(8x - 1) + 7` 不是恆等式。'].map(function(t,i){ return '<div><span>('+(i+1)+')</span><span'+(t.charAt(1)==='='?' class="c"':'')+'>'+wt(t)+'</span></div>'; }).join('')+'</div>'+
+  '<div class="w11">'+wl(['(a)　小明在哪一行開始出錯？　第 @ 行','(b)　改正後，右方 `=` @`x +` @','(c)　正確的結論是：（在正確答案前的方格內加 ✓）','　　□　∴ `4(6x + 1) ≡ 3(8x - 1) + 7`','　　□　∴ `4(6x + 1) = 3(8x - 1) + 7` 不是恆等式。'])+'</div>',W2)+
+  wq('12','證明 `(7x + 4) - (3x - 2) = 2(2x + 3)` 是恆等式。',2)+
+  wside(wtip(['記住：括號前是「−」號：撤去括號後，括號內每一項都要變號。','例如：`-(3x - 2) = - 3x + 2`'])+wl(['左方 `= (7x + 4) - (3x - 2)`','`= 7x + 4` @ `3x` @ `2`|撤去括號。','`=` @`x +` @|合併同類項。','右方 `= 2(2x + 3)`','`= 2 × 2x + 2 × 3`','`=` @`x +` @','∵ 左方 @ 右方','∴ `(7x + 4) - (3x - 2)` @ `2(2x + 3)`']),wg('右方')),
+  /* 5 */
+  wq('13','證明 `(x + 2)(x + 3) = x^2 + 5x + 6` 是恆等式。',2,'老師示範')+
+  wside(wtip(['記住：兩個括號相乘，把第一個括號的每一項，乘第二個括號的每一項（共 4 次），可以用旁邊的乘法表格。'])+wl(['左方 `= (x + 2)(x + 3)`','`= x × x + x × 3 + 2 × x + 2 × 3`|撤去括號。','`= x^2 +` @`x +` @`x +` @','`= x^2 +` @`x +` @|合併同類項。','右方 `= x^2 + 5x + 6`','∵ 左方 @ 右方','∴ `(x + 2)(x + 3)` @ `x^2 + 5x + 6`']),wg('',2))+
+  wq('14','在 □ 內填上一個數，令 `2(5x - 3) + 4 = 5(2x + 1) - □` 成為恆等式。',3,'做得快')+
+  wside(wl(['左方 `= 2(5x - 3) + 4`','`= 2 × 5x - 2 × 3 + 4`|撤去括號。','`=` @`x -` @ `+ 4`','`=` @`x -` @|合併同類項。','右方 `= 5(2x + 1) - □`','`= 5 × 2x + 5 × 1 - □`','`= 10x + 5 - □`','恆等式左右兩方的項要完全相同，所以常數項相同：','　　`5 - □ =` @','　　`□ =` @']),W2)+
+  wsec('第 6 部分　總結')+wtip(['<b>怎樣證明一條等式是恆等式？</b>','①　化簡左方　→　②　化簡右方　→　③　兩方完全相同：∵ 左方 = 右方，∴ … ≡ …'],'fill')+
+  '<div class="wl0"><b>重點：完成下面的重點。（圈出答案）</b></div><div class="wl">化簡後左右兩方的項　完全相同／不相同　→　等式是恆等式，結論寫「≡」</div>',
+  /* 6 */
+  '<div class="wl0"><b>離場小測</b></div><div class="wsm">完成第 15–16 題；做得快的同學再做第 17 題 ★★、第 18 題 ★★★。</div>'+
+  wq('15','證明 `5(3x - 2) = 15x - 10` 是恆等式。',1)+wside('',wg(),1)+
+  wq('16','證明 `2(3x + 5) - 4 = 3(2x + 2)` 是恆等式。',2)+wside('',W2,1)+
+  wq('17','證明 `8x - 2(x - 4) = 2(3x + 4)` 是恆等式。',2,'做得快')+wside('',W2,1)+
+  wq('18','證明 `(x - 2)(x + 5) = x^2 + 3x - 10` 是恆等式。',3,'做得快')+wside('',wg('',2),1),
+  /* 7 */
+  wsec('挑戰區（給做得快的同學）')+wq('挑戰 1','證明 `3(4x - 1) - 2(3x - 5) = 2(2x + 1) + 2(x + 2) + 1` 是恆等式。',3)+
+  wside(wtip(['記住：括號前是「−」號時，括號外的數連同「−」號一起乘括號內每一項。','例如：`-2(3x - 5) = -2 × 3x + 2 × 5 = -6x + 10`'])+wl(['左方 `= 3(4x - 1) - 2(3x - 5)`'])+'<div class="gap"></div>'+wl(['右方 `= 2(2x + 1) + 2(x + 2) + 1`'])+'<div class="gap"></div>'+wl(['∵ 左方 @ 右方','∴ `3(4x - 1) - 2(3x - 5)` @ `2(2x + 1) + 2(x + 2) + 1`']),wg()+wg()+wg()+wg())+
+  wtip(['<b>求恆等式中的未知常數</b>','恆等式左右兩方的項經化簡後完全相同，所以可以比較左右兩方 `x` 的係數和常數項，求出未知常數。'],'fill')+
+  wq('挑戰 2','若 `4(3x - 2) ≡ Ax + B`，其中 `A` 和 `B` 都是常數，求 `A` 和 `B` 的值。',3)+wside('',wg(),1)+
+  wq('挑戰 3','若 `2(5x + 1) + 3 ≡ Ax + B`，其中 `A` 和 `B` 都是常數，求 `A` 和 `B` 的值。',3)+wside('',wg(),1),
+  /* 8 */
+  wsec('自主練習（課後作業）')+'<div class="wl0">在網站「自主練習」選擇難度，把題目抄在下面的格內，完成證明。</div><div class="hws">'+hw+hw+hw+hw+hw+hw+'</div>'
+  ];
+}
+function wsHTML(){
+  return '<div class="card plain wsbar"><div class="tip">派發的工作紙（學生版），共 8 頁，A4 黑白。列印時選「實際大小」；選雙面或小冊子可印成 booklet。</div>'+
+    '<div class="qbtns"><button type="button" class="btn pri" id="wsPrint">🖨️ 列印／儲存 PDF</button><button type="button" class="btn" id="wsZoom" aria-pressed="false">🔍 放大</button></div>'+
+    '<div class="chips" aria-label="跳到頁">'+[1,2,3,4,5,6,7,8].map(function(n){ return '<button type="button" class="chip" data-wsp="'+n+'" aria-label="跳到第 '+n+' 頁">'+n+'</button>'; }).join('')+'</div></div>'+
+    '<div id="wsView">'+wsPages().map(function(h,i){ return '<div class="wsp" id="wsp'+(i+1)+'"><div class="whd">第 3 章　恆等式　課堂工作紙</div><div class="wbd">'+h+'</div><div class="wft">第 '+(i+1)+' 頁</div></div>'; }).join('')+'</div>';
+}
+var wsBig=false;
+function wsFit(){ var v=document.getElementById('wsView'); if(!v||!v.clientWidth) return; v.style.setProperty('--wz', wsBig?1.25:Math.min(1.15,(v.clientWidth-4)/794)); }
+window.addEventListener('resize', wsFit);
+document.addEventListener('click', function(e){
+  if(e.target.closest('#wsPrint')){ window.print(); return; }
+  var z=e.target.closest('#wsZoom'); if(z){ wsBig=!wsBig; z.setAttribute('aria-pressed',wsBig); z.textContent=wsBig?'🔍 縮回全頁':'🔍 放大'; wsFit(); return; }
+  var g=e.target.closest('[data-wsp]'); if(g){ var r=document.getElementById('wsp'+g.dataset.wsp).getBoundingClientRect(); window.scrollBy({top:r.top-document.getElementById('top').offsetHeight-10, behavior:'smooth'}); }
+});
+
+/* =========================================================
    各分頁內容
    ========================================================= */
 function head(tab, say){
   var i=TABS.map(function(x){return x.id;}).indexOf(tab), t=TABS[i], p=PH[i];
   return '<div class="ph"><span class="big" style="background:var('+t.col+')">'+t.num+'</span><div><h2>'+t.name+'</h2>'+
-    (p?'<span class="time">'+p.s+'–'+p.e+'</span>':'<span class="time">'+(tab==='tp'?'課後作業（不計時）':'給做得快的同學（不計時）')+'</span>')+'<span class="sub">'+fm(say)+'</span></div></div>'+
+    (p?'<span class="time">'+p.s+'–'+p.e+'</span>':'<span class="time">'+(tab==='tp'?'課後作業（不計時）':tab==='tw'?'可以在這裏看，也可以列印':'給做得快的同學（不計時）')+'</span>')+'<span class="sub">'+fm(say)+'</span></div></div>'+
     '';
 }
 function qc(id){ return '<div class="card" id="card-'+id+'"></div>'; }
@@ -1941,7 +2090,9 @@ tc: head('tc','完成了全部題目？挑戰一下自己！') +
   '<div class="sticky"><h3>求恆等式中的未知常數</h3><div>恆等式左右兩方的項經化簡後完全相同，所以可以比較左右兩方 '+math('x')+' 的係數和常數項，求出未知常數。</div></div>'+
   qc('c2')+qc('c3'),
 
-tp: head('tp','選一個適合自己的難度，把 6 題抄在工作紙第 8 頁。') + tpHTML()
+tp: head('tp','選一個適合自己的難度，把 6 題抄在工作紙第 8 頁。') + tpHTML(),
+
+tw: head('tw','課堂工作紙（學生版）') + wsHTML()
 };
 
 /* =========================================================
@@ -1968,6 +2119,9 @@ function showTab(id){
   document.querySelectorAll('.page').forEach(function(p){ p.classList.toggle('on', p.id==='pg-'+id); });
   document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab===id); });
   var on=document.querySelector('.tab.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'nearest', block:'nearest'});
+  document.body.classList.toggle('ws-on', id==='tw');
+  document.getElementById('wsPage').media = id==='tw' ? 'print' : 'not all';
+  if(id==='tw') wsFit();
   if(padT) closePad();
   sel=null;
   S._tab=id; save();
