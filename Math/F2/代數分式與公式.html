@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 5 章 代數分式與公式 · 互動課堂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f0;--ink:#15201c;--card:#fff;--line:#cfd9d4;--mute:#52615b;--board:#1c2b26;--chalk:#f3f6ef;--y:#ffd84d;--s:#86ccff;--o:#ffa27c;--g:#1f7a4d;--gb:#dff3e6;--r:#b3261e;--rb:#fde7e4;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #0a66c2;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+.m{font-family:"STIX Two Text","Times New Roman",serif;font-size:1.12em;white-space:nowrap;line-height:1.3}
+.m i{font-style:italic;padding-right:.03em}.m .cj{font:400 .86em "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;white-space:normal}
+.m .op{margin:0 .22em}.m sup{font-size:.68em;line-height:0;vertical-align:.5em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em}
+.fr>span{padding:.04em .22em}.fr>span:first-child{border-bottom:1.6px solid currentColor}
+.bp{margin:0 .08em;display:inline-flex;align-items:center;vertical-align:middle}.bp>span:first-child,.bp>span:last-child{font-size:0;width:.5rem;align-self:stretch;border:1.8px solid currentColor}
+.bp>span:first-child{border-right:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:.5rem 0 0 .5rem/50% 0 0 50%}.bp>span:last-child{border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:0 .5rem .5rem 0/0 50% 50% 0}
+/* 首頁 */
+.hero{background:var(--board);color:var(--chalk);border-radius:20px;padding:24px 28px;box-shadow:inset 0 0 0 8px #5b3f28;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.2;font-weight:900}.hero p{margin:6px 0 0;opacity:.85}
+.hero .m{font-size:30px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 24px}.sect{margin:20px 0 0}.sect h2{font-size:18px;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:76px;width:100%}
+.card:hover{border-color:var(--ink)}
+.no{width:46px;height:46px;border-radius:12px;background:var(--y);display:grid;place-items:center;font-weight:900;font-size:20px}
+.card b{display:block;line-height:1.35}.card small,.mute{color:var(--mute);font-size:15px}
+.card.done .no{background:var(--g);color:#fff}
+/* 課 */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar h1{font-size:24px;flex:1;min-width:240px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.main{background:var(--ink);color:#fff}.btn.y{background:var(--y)}.btn:disabled{opacity:.4;cursor:default}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.tab{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;line-height:1.25;padding:6px}
+.tab small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.tab[aria-selected=true] small{color:#d5ddd9}
+/* 公式黑板 */
+.board{background:var(--board);color:var(--chalk);border-radius:20px;box-shadow:inset 0 0 0 8px #5b3f28;padding:26px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px 34px}
+.note h3{margin:0 0 6px;font-size:21px;color:var(--y)}.note p{margin:0 0 10px}
+.big{font-size:27px;background:rgba(255,255,255,.09);border-radius:12px;padding:12px 16px;text-align:center;margin:0 0 12px;overflow-x:auto}
+.exl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;font-size:19px}.exl span.why{font-size:15.5px;color:#c9d6d0}
+.goal{margin:0 0 12px;padding-left:1.3em}
+.wid{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 22px;margin-top:16px}.wid h3{margin:0 0 4px;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctr{justify-content:center}
+.tile{min-width:52px;height:54px;padding:0 12px;border-radius:11px;border:2px solid transparent;background:var(--s);font:500 25px "STIX Two Text","Times New Roman",serif;font-style:italic;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tile.num{background:var(--y);font-style:normal}.tile.sel{border-color:var(--ink);transform:translateY(-5px)}.tile.gone{opacity:.4;text-decoration:line-through;box-shadow:none;cursor:default}
+.hline{height:4px;background:var(--ink);border-radius:2px;margin:12px auto;max-width:520px}
+.say{min-height:52px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg)}
+.say.good{background:var(--gb)}.say.bad{background:var(--rb)}
+.mul{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin-top:12px}.mul div{display:flex;flex-wrap:wrap;gap:6px}
+.mul span.c{min-width:46px;text-align:center;border-radius:8px;border:1.5px solid var(--line);padding:3px 6px}.mul span.hit{background:var(--y);border-color:var(--ink);font-weight:700}.mul span.first{background:var(--ink);color:#fff}
+.stepper{display:inline-flex;align-items:center;gap:8px;font-weight:700}.stepper button{width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-size:22px;line-height:1}
+.eqb{font-size:30px;text-align:center;padding:10px 0;min-height:84px;display:grid;place-items:center}
+input[type=range]{width:100%;height:40px;accent-color:var(--ink)}
+/* 題目 */
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.q{min-width:50px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;padding:0 10px}
+.q[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}.q.ok{background:var(--g);border-color:var(--g);color:#fff}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:start}
+.play.solo{grid-template-columns:minmax(0,1fr)}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 22px}
+.src{color:var(--mute);font-size:14.5px}
+.stem{font-size:19px;margin:4px 0 14px}
+.qrow{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.qrow .stem{flex:1 1 300px}
+.fig{width:210px;font:16px "STIX Two Text","Times New Roman",serif;fill:currentColor}.fig path,.fig ellipse{fill:none}
+.st{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.st .why{color:var(--mute);font-size:16px}.st .ln{font-size:24px;overflow-x:auto;padding:4px 2px}
+.st.ok .ln{color:var(--ink)}
+.bl{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:0 8px;margin:2px;border:2px dashed #7b8a84;border-radius:9px;background:#f6f8f7;font:inherit;vertical-align:middle}
+.bl.on{border:2.5px solid #0a66c2;background:#e8f2fd}.bl.no{border:2.5px solid var(--r);background:var(--rb)}
+sup .bl{min-width:36px;min-height:36px;font-size:1.25em}
+.got{border-bottom:2.5px solid var(--g);color:var(--g);font-weight:700}.got.shown{border-color:var(--r);color:var(--r)}
+.sir{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.sir svg{flex:none;width:58px;height:66px}
+.bub{flex:1;border:2px solid var(--ink);border-radius:16px;padding:10px 14px;background:var(--card);min-height:58px}
+.bub.good{background:var(--gb);border-color:var(--g)}.bub.bad{background:var(--rb);border-color:var(--r)}
+.pad{position:sticky;top:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.key{height:52px;border-radius:11px;border:1.5px solid var(--line);background:#f6f8f7;font:500 22px "STIX Two Text","Times New Roman",serif;padding:0}
+.key:active{background:var(--y)}.key.v{background:var(--s);font-style:italic;border-color:transparent}.key.o{background:#ffe9df;border-color:transparent}
+.key.w2{font:700 17px "Noto Sans TC",sans-serif}.key.w4{grid-column:span 4;font:700 18px "Noto Sans TC",sans-serif;background:var(--ink);color:#fff}
+.copy{background:#fff8d9;border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin-top:12px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}.opt{min-height:66px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:20px;padding:6px 14px;text-align:left}
+.opt.sel{border-color:#0a66c2;background:#e8f2fd}.opt.ok{border-color:var(--g);background:var(--gb)}.opt.no{border-color:var(--r);background:var(--rb)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.wk{border:2px solid var(--line);border-radius:14px;padding:12px 14px}.wk.ok{border-color:var(--g)}.wk.no{border-color:var(--r);background:var(--rb)}
+.wk .ln{font-size:21px;margin:6px 0}
+.two{display:flex;gap:8px;margin-top:10px}.two button,.trow button{min-width:56px;height:46px;border-radius:11px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:18px;padding:0 14px}.two button[aria-pressed=true],.trow button[aria-pressed=true]{border-color:#0a66c2;background:#d9eafc}
+.trow{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:20px}.trow>div{display:flex;gap:8px;flex-wrap:wrap}.trow.no{background:var(--rb)}.trow.ok button[aria-pressed=true]{background:var(--gb);border-color:var(--g)}
+.foot{color:var(--mute);font-size:14.5px;margin-top:30px}
+@media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.pad{position:sticky;top:auto;bottom:0;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px}.key{height:46px}.key.w4{grid-column:span 6}.tabs{grid-template-columns:repeat(2,1fr)}.board{padding:22px 20px;grid-template-columns:1fr}.wrap{padding:12px 12px 40px}.opts{grid-template-columns:1fr}}
+</style></head><body><main class="wrap" id="app"></main><script>
+// 唯一題目來源：網站、PDF 工作紙、Word 工作紙都由此產生
+// {分子|分母}  [答案]  ^指數  ⟨大括號⟩   文字內用 $...$ 包算式
+const S=(n,m)=>({n,m}), H=h=>({h});
+const T=(y,s,q)=>`TSA ${y} Set ${s} 第 ${q} 題`, P=(s,q)=>`TSA 工作紙 ${s} 第 ${q} 題`, C=(s,q)=>`課堂工作紙 ${s} 第 ${q} 題`;
+const L=[
+{id:'1',sec:'5.0',title:'熱身：L.C.M. 與因式分解',goal:['求兩個數或兩個代數式的最小公倍數 (L.C.M.)','重溫提取公因式和恆等式'],
+ notes:[
+  {h:'數字的 L.C.M.',p:'寫成質因數連乘式，每個質因數取指數最大的一個，再相乘。',ex:[S('','9=3^2'),S('','12=2^2×3'),S('2 取 $2^2$，3 取 $3^2$','L.C.M.=2^2×3^2=36')]},
+  {h:'代數式的 L.C.M.',p:'數字部分求 L.C.M.；每個字母取指數最大的一個。',ex:[S('4 和 6 的 L.C.M. 是 12；字母取 $x$','4x 和 6x 的 L.C.M.=12x')]},
+  {h:'因式分解',p:'先找公因式，抽出來放在括號外。',ex:[S('$2x$ 是公因式','10x+2x^2=2x(5+x)'),S('平方差','a^2−b^2=(a+b)(a−b)')]}],
+ w:{t:'multiples'},
+ ex:[
+  {src:C('5.0','2(a)'),q:'利用短除法求 $12$ 和 $15$ 的 L.C.M.。',steps:[S('$12$ 和 $15$ 的公因數','公因數是 [3]'),S('各自除以公因數','12÷3=[4]，15÷3=[5]'),S('公因數和剩下的數相乘','L.C.M.=3×4×5=[60]')]},
+  {src:P('5.2','7'),q:'求 $2a$ 和 $3a$ 的 L.C.M.。',steps:[S('數字部分：2 和 3 的 L.C.M.','2 和 3 的 L.C.M.=[6]'),S('字母部分取 $a$','2a 和 3a 的 L.C.M.=[6a]')]}],
+ qs:[
+  {src:P('5.2','3'),q:'求 $x$ 和 $4x$ 的 L.C.M.。',steps:[S('','L.C.M.=[4x]')],hint:'$x$ 即是 $1x$。先求 1 和 4 的 L.C.M.。'},
+  {src:P('5.2','4'),q:'求 $x$ 和 $3x$ 的 L.C.M.。',steps:[S('','L.C.M.=[3x]')],hint:'先求 1 和 3 的 L.C.M.，再加上字母。'},
+  {src:P('5.2','5'),q:'求 $2y$ 和 $4y$ 的 L.C.M.。',steps:[S('','L.C.M.=[4y]')],hint:'4 是 2 的倍數，所以 2 和 4 的 L.C.M. 是 4，不是 8。'},
+  {src:P('5.2','6'),q:'求 $3y$ 和 $9y$ 的 L.C.M.。',steps:[S('','L.C.M.=[9y]')],hint:'9 是 3 的倍數。字母 $y$ 只取一次。'},
+  {src:P('5.2','8'),q:'求 $3a$ 和 $4a$ 的 L.C.M.。',steps:[S('','L.C.M.=[12a]')],hint:'3 和 4 沒有公因數，L.C.M. 是 $3×4$。字母 $a$ 只取一次。'},
+  {src:C('5.0','1(b)'),q:'已知 $18=2×3^2$ 及 $24=2^3×3$。求 $18$ 和 $24$ 的 L.C.M.。',steps:[S('每個質因數取指數最大的一個','L.C.M.=2^[3]×3^[2]'),S('','=[72]')],hint:'比較兩個連乘式中 2 的指數和 3 的指數，各取較大的一個。'},
+  {src:C('5.0','5(b)'),q:'因式分解 $a+4a^2$。',steps:[S('公因式是 $a$','a+4a^2=a([1+4a])')],hint:'$a÷a=1$，$4a^2÷a=4a$。記得寫 1。'},
+  {src:C('5.0','6(a)'),q:'因式分解 $10m+5m^2$。',steps:[S('','公因式是 [5m]'),S('','10m+5m^2=5m([2+m])')],hint:'10 和 5 的公因數是 5，兩項都有 $m$。'},
+  {src:C('5.0','8(a)'),q:'因式分解 $a^2−25$。',steps:[S('寫成平方差','a^2−25=a^2−[5]^2'),S('','=(a+5)([a−5])')],hint:'用 $a^2−b^2=(a+b)(a−b)$。'}],
+ ch:[{src:C('5.0','10(a)'),q:'因式分解 $4y^2−4y+1$。',steps:[S('寫成 $a^2−2ab+b^2$ 的形式','4y^2−4y+1=([2y])^2−2(2y)(1)+1^2'),S('','=([2y−1])^2')],hint:'$4y^2$ 是 $2y$ 的平方。用 $a^2−2ab+b^2=(a−b)^2$。'}]},
+
+{id:'2',sec:'5.1',title:'代數分式的化簡',goal:['認識代數分式','消去公因式，把代數分式化為最簡'],
+ notes:[
+  {h:'甚麼是代數分式？',p:'分母有變量（字母）的分數，就是代數分式。分母的值不可以是 0。',ex:[S('分母有字母，是代數分式','{5|x}，{3x|x+2y}'),S('分母沒有字母，不是代數分式','{x^2y|2}，{5a+3|7}')]},
+  {h:'化簡三步',p:'① 拆開分子和分母　② 消去相同的因式　③ 把剩下的相乘',ex:[S('拆開','{6a^2b|2ab^3}={2×3×a×a×b|2×a×b×b×b}'),S('消去 $2$、$a$ 和 $b$ 之後','={3a|b^2}')]}],
+ w:{t:'cancel',sets:[{t:'{6a^2b|2ab^3}',n:['2','3','a','a','b'],d:['2','a','b','b','b'],r:'{3a|b^2}'},{t:'{10x^2|15xy}',n:['2','5','x','x'],d:['3','5','x','y'],r:'{2x|3y}'},{t:'{4m|12mn}',n:['4','m'],d:['3','4','m','n'],r:'{1|3n}'}]},
+ ex:[
+  {src:P('5.2','1'),q:'化簡 ${xy|x^2}$。',orig:'{xy|x^2}',steps:[S('拆開 $x^2$','={x×y|x×[x]}'),S('消去公因式 $x$','={[y]|[x]}')]},
+  {src:C('5.1','4(a)'),q:'化簡 ${3a|12a^3}$。',orig:'{3a|12a^3}',steps:[S('拆開分母','={3×a|3×[4]×a×[a^2]}'),S('消去 $3$ 和 $a$。分子全部消去後剩下 1','={[1]|[4a^2]}')]}],
+ qs:[
+  {type:'tick',src:C('5.1','1'),q:'判斷下列各數式是否代數分式。',opts:['是','不是'],rows:[['{a|b}',0],['{6|x−1}',0],['{m^2|−3}',1],['{2+a|a−2}',0]],hint:'只看分母：分母有字母才是代數分式。'},
+  {src:P('5.2','2'),q:'化簡 ${y^2|2xy}$。',orig:'{y^2|2xy}',steps:[S('拆開分子','={y×[y]|2×x×y}'),S('消去 $y$','={[y]|[2x]}')],hint:'$y^2=y×y$，消去一個 $y$ 後，分子還剩一個。'},
+  {src:C('5.1','3(a)'),q:'化簡 ${4a|8b}$。',orig:'{4a|8b}',steps:[S('消去 $4$','={[a]|[2b]}')],hint:'4 和 8 的公因數是 4。$a$ 和 $b$ 不同，不可以消去。'},
+  {src:C('5.1','3(b)'),q:'化簡 ${7pr|pq}$。',orig:'{7pr|pq}',steps:[S('消去 $p$','={[7r]|[q]}')],hint:'分子和分母都有的字母是 $p$。'},
+  {src:C('5.1','4(b)'),q:'化簡 ${15h^5|25h^2}$。',orig:'{15h^5|25h^2}',steps:[S('$h^5=h^2×h^3$','={3×5×h^2×[h^3]|5×5×h^2}'),S('消去 $5$ 和 $h^2$','={[3h^3]|[5]}')],hint:'15 和 25 的公因數是 5。分子有 5 個 $h$，分母有 2 個，消去後分子剩 3 個。'},
+  {src:C('5.1','5(a)'),q:'化簡 ${16pq|4p^2q}$。',orig:'{16pq|4p^2q}',steps:[S('消去 $4$、$p$ 和 $q$','={[4]|[p]}')],hint:'$16÷4=4$。分母的 $p^2$ 消去一個 $p$，還剩一個。'},
+  {src:C('5.1','5(b)'),q:'化簡 ${6x^3y^6|21x^4y}$。',orig:'{6x^3y^6|21x^4y}',steps:[S('消去 $3$、$x^3$ 和 $y$','={[2y^5]|[7x]}')],hint:'6 和 21 的公因數是 3。$x$ 剩在分母，$y$ 剩在分子。'}],
+ ch:[{src:C('5.1','7(a)'),q:'化簡 ${4x+2y|2x}$。',orig:'{4x+2y|2x}',steps:[S('先因式分解分子','={[2](2x+y)|2x}'),S('消去 $2$','={[2x+y]|[x]}')],hint:'分子是加數，不可以直接消去。先抽公因式 2。'},
+  {src:C('5.1','8(a)'),q:'化簡 ${6m−2mn|9−3n}$。',orig:'{6m−2mn|9−3n}',steps:[S('因式分解分子和分母','={[2m](3−n)|[3](3−n)}'),S('消去 $(3−n)$','={[2m]|[3]}')],hint:'分子的公因式是 $2m$，分母的公因式是 3。'}]},
+
+{id:'3',sec:'5.2A',title:'代數分式的乘法',goal:['進行代數分式的乘法，並化為最簡'],
+ notes:[{h:'乘法：分子乘分子，分母乘分母',f:'{a|b}×{c|d}={a×c|b×d}',p:'相乘前先消去公因式，計算會簡單得多。',ex:[S('','{x|2y^3}×{6y|x^2}={x×6y|2y^3×x^2}'),S('消去 $2$、$x$ 和 $y$','={3|xy^2}')]},
+  {h:'注意寫法',p:'兩個括號相連，中間即是乘號。',ex:[S('','⟨{4|5x}⟩⟨{5|4x}⟩={4|5x}×{5|4x}')]}],
+ w:{t:'cancel',sets:[{t:'{x|2y}×{6y|x^2}',n:['x','2','3','y'],d:['2','y','x','x'],r:'{3|x}'},{t:'{a|3b}×{9b|a}',n:['a','3','3','b'],d:['3','b','a'],r:'3'}]},
+ ex:[
+  {src:P('5.2','37'),q:'化簡 ${1|x}×{2x|5y}$。',orig:'{1|x}×{2x|5y}',steps:[S('分子乘分子，分母乘分母','={1×[2x]|x×[5y]}'),S('消去 $x$','={[2]|[5y]}')]},
+  {src:P('5.2','41'),q:'化簡 $⟨{4|5x}⟩⟨{5|4x}⟩$。',orig:'{4|5x}×{5|4x}',steps:[S('兩個括號相連即相乘','={4×5|5x×[4x]}'),S('消去 $4$ 和 $5$','={[1]|[x^2]}')]}],
+ qs:[
+  {src:T(2018,2,28),q:'化簡 ${1|2b}×{b|3a}$。',orig:'{1|2b}×{b|3a}',steps:[S('分子乘分子，分母乘分母','={[b]|2b×3a}'),S('消去 $b$','={[1]|[6a]}')],hint:'消去 $b$ 後，分子剩下 1，分母剩下 $2×3a$。'},
+  {src:T(2021,4,29),q:'化簡 ${y|5}×{1|4y^2}$。',orig:'{y|5}×{1|4y^2}',steps:[S('','={[y]|5×4y^2}'),S('消去 $y$','={[1]|[20y]}')],hint:'分母有 $y^2$，消去一個 $y$ 後還剩一個。'},
+  {src:T(2016,3,28),q:'化簡 $⟨{3|2x}⟩⟨{2|3x}⟩$。',orig:'{3|2x}×{2|3x}',steps:[S('','={3×2|2x×[3x]}'),S('消去 $2$ 和 $3$','={[1]|[x^2]}')],hint:'數字全部消去後，分子是 1；$x×x=x^2$。'},
+  {src:T(2017,3,28),q:'化簡 $⟨{4y|x}⟩⟨{x^2|y}⟩$。',orig:'{4y|x}×{x^2|y}',steps:[S('','={4y×[x^2]|x×y}'),S('消去 $x$ 和 $y$','=[4x]')],hint:'分母全部消去後是 1，答案不用寫成分數。'},
+  {src:P('5.2','39'),q:'化簡 ${6m|n}×{1|2m}$。',orig:'{6m|n}×{1|2m}',steps:[S('消去 $2$ 和 $m$','={[3]|[n]}')],hint:'$6÷2=3$，$m$ 上下各一個，可以消去。'},
+  {src:P('5.2','45'),q:'化簡 $⟨{4a|b^2}⟩⟨{b|a}⟩$。',orig:'{4a|b^2}×{b|a}',steps:[S('拆開 $b^2$','={4a×b|b×[b]×a}'),S('消去 $a$ 和 $b$','={[4]|[b]}')],hint:'$b^2=b×b$，消去一個後還剩一個。'},
+  {src:P('5.2','43'),q:'化簡 $⟨{2|9y}⟩⟨−{9|2y}⟩$。',orig:'−{2|9y}×{9|2y}',steps:[S('正乘負得負','=−{2×9|9y×[2y]}'),S('消去 $2$ 和 $9$','=−{[1]|[y^2]}')],hint:'先定符號：正 × 負 = 負。負號已經寫在前面。'}],
+ ch:[{src:P('5.2','48'),q:'化簡 $⟨{9b|a^2}⟩⟨{a^3|3b^2}⟩$。',orig:'{9b|a^2}×{a^3|3b^2}',steps:[S('$a^3=a^2×a$，$b^2=b×b$','={9b×a^2×[a]|a^2×3×b×[b]}'),S('消去公因式','={[3a]|[b]}')],hint:'$9÷3=3$。$a$ 剩在分子，$b$ 剩在分母。'},
+  {src:C('5.2A','3(b)'),q:'化簡 $⟨{q|9p^2}⟩⟨{6|5pq^3}⟩$。',orig:'{q|9p^2}×{6|5pq^3}',steps:[S('消去 $3$ 和 $q$','={[2]|3p^2×5p×[q^2]}'),S('','={2|[15p^3q^2]}')],hint:'6 和 9 的公因數是 3。最後 $p^2×p=p^3$。'}]},
+
+{id:'4',sec:'5.2A',title:'代數分式的除法',goal:['進行代數分式的除法','分辨乘法和除法'],
+ notes:[{h:'除法：除變乘，後面倒轉',f:'{a|b}÷{c|d}={a|b}×{d|c}',p:'只倒轉除號後面的一個分式，前面的不變。變成乘法後，再消去公因式。',ex:[S('$÷$ 改為 $×$，除式上下倒轉','{3x|y}÷{12|y^4}={3x|y}×{y^4|12}'),S('消去 $3$ 和 $y$','={xy^3|4}')]}],
+ w:{t:'cancel',flip:true,sets:[{pre:['{3x|y}','{12|y^2}','{y^2|12}'],n:['3','x','y','y'],d:['y','3','4'],r:'{xy|4}'},{pre:['{2|a}','{8|a^2}','{a^2|8}'],n:['2','a','a'],d:['a','2','4'],r:'{a|4}'}]},
+ ex:[
+  {src:C('5.2A','4(a)'),q:'化簡 ${5|2a}÷{2|b}$。',orig:'{5|2a}÷{2|b}',steps:[S('除變乘，後面倒轉','={5|2a}×{[b]|[2]}'),S('分子乘分子，分母乘分母','={[5b]|[4a]}')]},
+  {src:C('5.2A','5(a)'),q:'化簡 ${10|3a}÷{5|a}$。',orig:'{10|3a}÷{5|a}',steps:[S('除變乘，後面倒轉','={10|3a}×{[a]|[5]}'),S('消去 $5$ 和 $a$','={[2]|[3]}')]}],
+ qs:[
+  {src:C('5.2A','4(b)'),q:'化簡 ${3h|k}÷{5|2h}$。',orig:'{3h|k}÷{5|2h}',steps:[S('除變乘，後面倒轉','={3h|k}×{[2h]|[5]}'),S('沒有公因式，直接相乘','={[6h^2]|[5k]}')],hint:'$3h×2h=6h^2$。'},
+  {src:C('5.2A','5(b)'),q:'化簡 ${4n|m}÷{16|m^3}$。',orig:'{4n|m}÷{16|m^3}',steps:[S('除變乘，後面倒轉','={4n|m}×{[m^3]|[16]}'),S('消去 $4$ 和 $m$','={[m^2n]|[4]}')],hint:'$16÷4=4$ 剩在分母；$m^3$ 消去一個 $m$，剩 $m^2$。'},
+  {src:C('5.2A','6(a)'),q:'化簡 ${2a|b^3}÷{6a^4|7b^2}$。',orig:'{2a|b^3}÷{6a^4|7b^2}',steps:[S('除變乘，後面倒轉','={2a|b^3}×{[7b^2]|[6a^4]}'),S('消去 $2$、$a$ 和 $b^2$','={[7]|[3a^3b]}')],hint:'$a$ 剩 $a^3$ 在分母，$b$ 剩一個在分母。'},
+  {src:C('5.2A','6(b)'),q:'化簡 ${9|20xy^2}÷{3x|8y^2}$。',orig:'{9|20xy^2}÷{3x|8y^2}',steps:[S('除變乘，後面倒轉','={9|20xy^2}×{[8y^2]|[3x]}'),S('消去 $3$、$4$ 和 $y^2$','={[6]|[5x^2]}')],hint:'9 和 3 消去 3；20 和 8 消去 4。剩下 $3×2$ 在分子，$5x×x$ 在分母。'},
+  {src:P('5.2','38'),q:'化簡 ${b|3a}×{5|2b}$。（留意：是乘還是除？）',orig:'{b|3a}×{5|2b}',steps:[S('消去 $b$','={[5]|[6a]}')],hint:'這題是乘法，不用倒轉。'},
+  {src:P('5.2','42'),q:'化簡 $⟨{10|3x}⟩⟨{3|10x}⟩$。（留意：是乘還是除？）',orig:'{10|3x}×{3|10x}',steps:[S('消去 $3$ 和 $10$','={[1]|[x^2]}')],hint:'兩個括號相連是乘法，不用倒轉。'}],
+ ch:[{src:C('5.2A','3(a)'),q:'化簡 ${14a^2|b}×{2b|7a^4}$。',orig:'{14a^2|b}×{2b|7a^4}',steps:[S('消去 $7$、$b$ 和 $a^2$','={2×[2]|[a^2]}'),S('','={[4]|a^2}')],hint:'$14÷7=2$。$a^4$ 消去 $a^2$，還剩 $a^2$ 在分母。'}]},
+
+{id:'5',sec:'5.2B',title:'代數分式的加減（一）',goal:['進行相同分母的加減','一個分母是另一個分母的倍數時，先通分再加減'],
+ notes:[{h:'分母相同：分子相加減，分母不變',f:'{a|c}+{b|c}={a+b|c}',ex:[S('','{3b|5a}+{2b|5a}={5b|5a}'),S('化為最簡','={b|a}')]},
+  {h:'分母不同：先通分',p:'用 L.C.M. 作公分母。分母乘甚麼，分子也要乘甚麼。',ex:[S('$x$ 和 $3x$ 的 L.C.M. 是 $3x$','{2|x}+{1|3x}={2×3|x×3}+{1|3x}'),S('','={6+1|3x}={7|3x}')]}],
+ w:{t:'denom',sets:[{a:['2','x',1],b:['1','3x',3],v:'x',o:'+'},{a:['5','2x',2],b:['3','8x',8],v:'x',o:'−'}]},
+ ex:[
+  {src:C('5.2B','2(a)'),q:'化簡 ${7|8a}−{3|8a}$。',orig:'{7|8a}−{3|8a}',steps:[S('分母相同，分子相減','={[4]|8a}'),S('化為最簡','={[1]|[2a]}')]},
+  {src:P('5.2','11'),q:'化簡 ${5|2x}+{5|4x}$。',orig:'{5|2x}+{5|4x}',steps:[S('$2x$ 和 $4x$ 的 L.C.M. 是 $4x$','={5×[2]|2x×[2]}+{5|4x}'),S('分子相加','={[10]+5|4x}'),S('','={[15]|4x}')]}],
+ qs:[
+  {type:'judge',src:P('5.2','9'),q:'以下為四名學生化簡 ${1|x}+{1|2x}$ 的步驟。判斷哪個是正確的解。',who:['鏡泓','潔綾','曼遙','德培'],work:[['{1|x}+{1|2x}','={1+1|2x}','={2|2x}','={1|x}'],['{1|x}+{1|2x}','={1+1|x+2x}','={2|3x}'],['{1|x}+{1|2x}','={2|2x}+{1|2x}','={2+1|2x}','={3|2x}'],['{1|x}+{1|2x}','={2|2x}+{1|2x}','={2+1|2x+2x}','={3|4x}']],a:[0,0,1,0],hint:'通分時分子也要乘 2；分子相加時，分母不可以相加。'},
+  {src:T(2020,2,34),q:'化簡 ${x|3}+{x|6}$。',orig:'{x|3}+{x|6}',steps:[S('3 和 6 的 L.C.M. 是 6','={[2x]|6}+{x|6}'),S('分子相加','={[3x]|6}'),S('化為最簡','={[x]|[2]}')],hint:'${x|3}$ 的分子和分母都乘 2。'},
+  {src:T(2015,'1&2',29),q:'化簡 ${x|y}−{x|3y}$。',orig:'{x|y}−{x|3y}',steps:[S('$y$ 和 $3y$ 的 L.C.M. 是 $3y$','={[3x]|3y}−{x|3y}'),S('','={[2x]|3y}')],hint:'${x|y}$ 的分子和分母都乘 3。'},
+  {src:T(2013,2,30),q:'化簡 ${1|y}−{1|4y}$。',orig:'{1|y}−{1|4y}',steps:[S('$y$ 和 $4y$ 的 L.C.M. 是 $4y$','={[4]|4y}−{1|4y}'),S('','={[3]|4y}')],hint:'${1|y}$ 的分子和分母都乘 4。'},
+  {src:T(2011,'1&2',30),q:'化簡 ${3|2a}−{3|4a}$。',orig:'{3|2a}−{3|4a}',steps:[S('$2a$ 和 $4a$ 的 L.C.M. 是 $4a$','={[6]|4a}−{3|4a}'),S('','={[3]|4a}')],hint:'${3|2a}$ 的分子和分母都乘 2。'},
+  {src:T(2012,3,30),q:'化簡 ${3y|x}+{y|3x}$。',orig:'{3y|x}+{y|3x}',steps:[S('$x$ 和 $3x$ 的 L.C.M. 是 $3x$','={[9y]|3x}+{y|3x}'),S('','={[10y]|3x}')],hint:'$3y×3=9y$。'},
+  {src:T(2006,1,31),q:'化簡 ${3y|4x}−{y|2x}$。',orig:'{3y|4x}−{y|2x}',steps:[S('$4x$ 和 $2x$ 的 L.C.M. 是 $4x$','={3y|4x}−{[2y]|4x}'),S('','={[y]|4x}')],hint:'這次要擴大的是後面的分式：${y|2x}$ 的分子和分母都乘 2。'}],
+ ch:[{src:P('5.2','23'),q:'化簡 $x+{1|9x}$。',orig:'x+{1|9x}',steps:[S('把 $x$ 寫成分母是 $9x$ 的分式','={x×[9x]|9x}+{1|9x}'),S('','={[9x^2+1]|9x}')],hint:'$x={x|1}$，分子和分母都乘 $9x$。'}]},
+
+{id:'6',sec:'5.2B',title:'代數分式的加減（二）',goal:['進行相異分母的代數分式的加減'],
+ notes:[{h:'通分四步',p:'① 求分母的 L.C.M.　② 兩個分式都擴大　③ 分子相加減　④ 化為最簡',ex:[S('$4a$ 和 $6a$ 的 L.C.M. 是 $12a$','{b|4a}−{b|6a}={b×3|4a×3}−{b×2|6a×2}'),S('','={3b−2b|12a}={b|12a}')]},
+  {h:'分母沒有公因式',p:'公分母就是兩個分母的積。',ex:[S('','{2|a}+{1|b}={2b|ab}+{a|ab}={2b+a|ab}')]}],
+ w:{t:'denom',sets:[{a:['1','4a',4],b:['1','6a',6],v:'a',o:'−'},{a:['2','3x',3],b:['1','5x',5],v:'x',o:'+'}]},
+ ex:[
+  {src:P('5.2','15'),q:'化簡 ${2|3x}+{1|4x}$。',orig:'{2|3x}+{1|4x}',steps:[S('$3x$ 和 $4x$ 的 L.C.M. 是 $12x$','={2×[4]|3x×[4]}+{1×[3]|4x×[3]}'),S('','={[8]+[3]|12x}'),S('','={[11]|12x}')]},
+  {src:P('5.2','19'),q:'化簡 ${5|x}+{x|5}$。',orig:'{5|x}+{x|5}',steps:[S('$x$ 和 $5$ 的 L.C.M. 是 $5x$','={5×[5]|5x}+{x×[x]|5x}'),S('$25$ 和 $x^2$ 不是同類項，不可以合併','={[25+x^2]|5x}')]}],
+ qs:[
+  {src:T(2019,2,28),q:'化簡 ${1|4f}−{1|6f}$。',orig:'{1|4f}−{1|6f}',steps:[S('$4f$ 和 $6f$ 的 L.C.M.','L.C.M.=[12f]'),S('','={[3]|12f}−{[2]|12f}'),S('','={[1]|12f}')],hint:'4 和 6 的 L.C.M. 是 12。$12÷4=3$，$12÷6=2$。'},
+  {src:T(2008,1,35),q:'化簡 ${5x|2y}+{5x|3y}$。',orig:'{5x|2y}+{5x|3y}',steps:[S('$2y$ 和 $3y$ 的 L.C.M.','L.C.M.=[6y]'),S('','={[15x]|6y}+{[10x]|6y}'),S('','={[25x]|6y}')],hint:'$5x×3=15x$，$5x×2=10x$。'},
+  {src:T(2014,1,29),q:'化簡 ${5y|4x}+{5y|2x}$。',orig:'{5y|4x}+{5y|2x}',steps:[S('$4x$ 和 $2x$ 的 L.C.M.','L.C.M.=[4x]'),S('','={5y|4x}+{[10y]|4x}'),S('','={[15y]|4x}')],hint:'$4x$ 是 $2x$ 的倍數，只須擴大後面的分式。'},
+  {type:'mc',src:T(2009,4,8),q:'${x|3}+{3|x}=$',opts:['1','{x+3|3x}','{x^2+9|3x}','{x^2+9|x+3}'],a:2,orig:'{x|3}+{3|x}',hint:'公分母是 $3x$。${x|3}={x×x|3x}$，${3|x}={3×3|3x}$。'},
+  {src:T(2010,1,29),q:'化簡 ${3xy|x^2}−{3y|2x}$。',orig:'{3xy|x^2}−{3y|2x}',steps:[S('先把第一個分式化簡','={[3y]|x}−{3y|2x}'),S('$x$ 和 $2x$ 的 L.C.M. 是 $2x$','={[6y]|2x}−{3y|2x}'),S('','={[3y]|2x}')],hint:'先消去公因式 $x$，之後的計算會簡單得多。'},
+  {src:T(2007,1,31),q:'化簡 ${12x|y}+{3xy|y^2}$。',orig:'{12x|y}+{3xy|y^2}',steps:[S('先把第二個分式化簡','={12x|y}+{[3x]|y}'),S('分母相同，分子相加','={[15x]|y}')],hint:'${3xy|y^2}$ 的分子和分母可以消去 $y$。'}],
+ ch:[{src:P('5.2','36'),q:'化簡 ${2y^2|3xy}−{4y|15x}$。',orig:'{2y^2|3xy}−{4y|15x}',steps:[S('先把第一個分式化簡','={[2y]|3x}−{4y|15x}'),S('$3x$ 和 $15x$ 的 L.C.M. 是 $15x$','={[10y]|15x}−{4y|15x}'),S('','={[6y]|15x}'),S('化為最簡','={[2y]|[5x]}')],hint:'最後 6 和 15 還有公因數 3。'}]},
+
+{id:'7',sec:'5.3A',title:'代入法（一）：直接代入',goal:['把數值代入公式，求主項的值'],
+ notes:[{h:'代入三步',p:'① 寫出公式　② 把字母換成數值，加上括號　③ 計算',ex:[S('若 $m=12$ 及 $a=6$','F=ma'),S('代入時加括號','=(12)(6)'),S('','=72')]},
+  {h:'小心負數和次方',p:'負數一定要加括號。先計次方，再計乘除，最後計加減。',ex:[S('負數的平方是正數','(−3)^2=9'),S('負負得正','−4(3)(−1)=12')]}],
+ w:{t:'subst'},
+ ex:[
+  {src:P('5.3','3'),q:'已知公式 $R={2(P+4)|PV}$。若 $P=2$ 和 $V=3$，求 $R$ 的值。',dep:{P:'2',V:'3',R:'2'},steps:[S('代入 $P=2$ 和 $V=3$','R={2([2]+4)|([2])([3])}'),S('','={2([6])|[6]}'),S('','=[2]')]},
+  {src:T(2021,3,28),q:'已知公式 $D=b^2−4ac$。若 $a=3$、$b=2$ 和 $c=−1$，求 $D$ 的值。',dep:{a:'3',b:'2',c:'−1',D:'16'},steps:[S('負數要加括號','D=([2])^2−4([3])([−1])'),S('','=4+[12]'),S('','=[16]')]}],
+ qs:[
+  {src:T(2014,2,31),q:'已知公式 $T=a+(n−1)d$。若 $a=6$，$n=13$ 和 $d=2$，求 $T$ 的值。',dep:{a:'6',n:'13',d:'2',T:'30'},steps:[S('代入','T=[6]+([13]−1)([2])'),S('','=6+[24]'),S('','=[30]')],hint:'先計括號 $13−1$，再乘 2，最後才加 6。'},
+  {src:T(2017,2,29),q:'已知公式 $P={3a+2b|c^2}$。若 $a=18$，$b=9$ 和 $c=6$，求 $P$ 的值。',dep:{a:'18',b:'9',c:'6',P:'2'},steps:[S('代入','P={3([18])+2([9])|([6])^2}'),S('','={[72]|[36]}'),S('','=[2]')],hint:'$3×18=54$，$2×9=18$，$6^2=36$。'},
+  {src:T(2016,'1&2',29),q:'已知公式 $K={2a^2|b}$。若 $a=3$ 及 $b=−2$，求 $K$ 的值。',dep:{a:'3',b:'−2',K:'−9'},steps:[S('代入','K={2([3])^2|[−2]}'),S('','={[18]|−2}'),S('','=[−9]')],hint:'先計 $3^2=9$，再乘 2。正數除以負數得負數。'},
+  {src:T(2019,'3&4',29),q:'已知公式 $s={t^2|2+w}$。若 $t=5$ 和 $w=−3$，求 $s$ 的值。',dep:{t:'5',w:'−3',s:'−25'},steps:[S('代入','s={([5])^2|2+([−3])}'),S('','={[25]|[−1]}'),S('','=[−25]')],hint:'$2+(−3)=−1$。'},
+  {src:T(2018,'1&2',24),q:'已知某科學公式如下：$s=ut+{1|2}at^2$。若 $u=−3$，$t=4$ 和 $a=10$，求 $s$ 的值。',dep:{u:'−3',t:'4',a:'10',s:'68'},steps:[S('代入','s=([−3])([4])+{1|2}([10])([4])^2'),S('','=[−12]+[80]'),S('','=[68]')],hint:'${1|2}×10×16=80$。'},
+  {src:T(2014,1,24),q:'一個凸多邊形的對角線數目 ($S$) 可由以下公式求得：$S={n(n−3)|2}$，其中 $n$ 是多邊形的邊數。若 $n=13$，求 $S$ 的值。',dep:{n:'13',S:'65'},steps:[S('代入','S={[13]([13]−3)|2}'),S('','={[130]|2}'),S('','=[65]')],hint:'先計括號：$13−3=10$。'},
+  {src:T(2010,1,24),fig:'box',q:'圖中，角柱的總表面面積 $A$ 可用以下公式計算出來：$A=2(ab+bc+ac)$，其中 $a$、$b$ 及 $c$ 分別代表角柱的長、闊和高。若 $a=6$，$b=4$ 和 $c=5$，求 $A$ 的值。',dep:{a:'6',b:'4',c:'5',A:'148'},steps:[S('代入 $ab$、$bc$ 和 $ac$','A=2([24]+[20]+[30])'),S('','=[148]')],hint:'$ab=6×4$，$bc=4×5$，$ac=6×5$。'}],
+ ch:[{src:P('5.3','5'),q:'已知公式 $S={n|2}(10+(n−1)d)$。若 $n=4$ 和 $d=2$，求 $S$ 的值。',dep:{n:'4',d:'2',S:'32'},steps:[S('代入','S={[4]|2}(10+([4]−1)([2]))'),S('','=2([16])'),S('','=[32]')],hint:'由最內層的括號開始計。'}]},
+
+{id:'8',sec:'5.3A',title:'代入法（二）：代入後解方程',goal:['代入數值後解方程，求公式中其他未知數的值'],
+ notes:[{h:'未知數不是主項時',p:'① 代入已知的數值　② 得到一條方程　③ 解方程',ex:[S('$T=4h+3k$，$T=5$，$k=3$','5=4h+3(3)'),S('兩邊減 9','−4=4h'),S('兩邊除以 4','h=−1')]},
+  {h:'未知數在分母',p:'先把兩邊乘以分母，去掉分數。',ex:[S('','4={36|b}'),S('兩邊乘以 $b$','4b=36'),S('兩邊除以 4','b=9')]}],
+ w:{t:'balance',sets:[{goal:'求 $h$',s:[{e:'17=4h+5',o:[['兩邊 −5',1],['兩邊 ÷4',0,'可以除，但 5 也要除以 4，會出現分數。先處理 +5。'],['兩邊 +5',0,'+5 的相反是 −5。']]},{e:'12=4h',o:[['兩邊 −4',0,'$4h$ 是 $4×h$，乘的相反是除。'],['兩邊 ÷4',1],['兩邊 ×4',0,'再乘 4 會變成 $16h$。']]},{e:'3=h'}]},{goal:'求 $r$',s:[{e:'4={36|r}',o:[['兩邊 ×r',1],['兩邊 ÷4',0,'$r$ 在分母，先把它移走。'],['兩邊 −36',0,'36 是被除，不是被加。']]},{e:'4r=36',o:[['兩邊 −4',0,'$4r$ 是 $4×r$，乘的相反是除。'],['兩邊 ÷4',1]]},{e:'r=9'}]}]},
+ ex:[
+  {src:T(2012,'1&4',30),q:'已知公式 $v=u+at$。若 $v=36$，$u=12$ 和 $a=6$，求 $t$ 的值。',dep:{v:'36',u:'12',a:'6',t:'4'},steps:[S('代入','[36]=[12]+[6]t'),S('兩邊減 12','[24]=6t'),S('兩邊除以 6','t=[4]')]},
+  {src:T(2021,'1&4',23),q:'已知科學公式如下：$I={V|r+R}$。若 $I=4$、$V=20$ 和 $R=3$，求 $r$ 的值。',dep:{I:'4',V:'20',R:'3',r:'2'},steps:[S('代入','[4]={[20]|r+[3]}'),S('兩邊乘以 $(r+3)$','4(r+3)=[20]'),S('兩邊除以 4','r+3=[5]'),S('','r=[2]')]}],
+ qs:[
+  {src:T(2012,2,25),q:'某公司售賣玩具火車的盈利 ($\\$P$) 可用以下公式計算出來：$P=80n−1200$，其中 $n$ 是玩具火車售出的數量。若 $P=6000$，求 $n$ 的值。',dep:{P:'6000',n:'90'},steps:[S('代入','[6000]=80n−1200'),S('兩邊加 1200','[7200]=80n'),S('','n=[90]')],hint:'−1200 的相反是 +1200。'},
+  {src:T(2011,'3&4',25),q:'$S°$ 是 $n$ 邊形的內角和。$S$ 可用以下公式計算出來：$S=(n−2)×180$。若 $S=2880$，求 $n$ 的值。',dep:{S:'2880',n:'18'},steps:[S('代入','[2880]=(n−2)×180'),S('兩邊除以 180','[16]=n−2'),S('','n=[18]')],hint:'$2880÷180=16$。'},
+  {src:T(2016,4,24),fig:'kite',q:'圖中，鷂形的周界是 $P$ cm，而 $P=2a+2b$。若 $P=20$ 和 $b=8$，求 $a$ 的值。',dep:{P:'20',b:'8',a:'2'},steps:[S('代入','[20]=2a+2([8])'),S('兩邊減 16','[4]=2a'),S('','a=[2]')],hint:'先計 $2×8=16$，再把 16 移到另一方。'},
+  {src:T(2019,'1&2',24),q:'已知某科學公式如下：$E={mv^2|2}$。若 $E=10$ 和 $v=2$，求 $m$ 的值。',dep:{E:'10',v:'2',m:'5'},steps:[S('代入','[10]={m([2])^2|2}'),S('化簡右方','10=[2]m'),S('','m=[5]')],hint:'$2^2=4$，$4÷2=2$。'},
+  {src:T(2018,'3&4',29),q:'已知公式 $a={v^2|r}$。若 $a=4$ 和 $v=6$，求 $r$ 的值。',dep:{a:'4',v:'6',r:'9'},steps:[S('代入','[4]={([6])^2|r}'),S('兩邊乘以 $r$','4r=[36]'),S('','r=[9]')],hint:'$r$ 在分母，兩邊先乘以 $r$。'},
+  {src:T(2020,1,34),q:'已知某科學公式如下：$E={p^2|2m}$。若 $p=30$ 和 $E=50$，求 $m$ 的值。',dep:{p:'30',E:'50',m:'9'},steps:[S('代入','[50]={([30])^2|2m}'),S('兩邊乘以 $2m$','[100]m=900'),S('','m=[9]')],hint:'$30^2=900$，$50×2m=100m$。'},
+  {src:T(2015,4,29),q:'已知公式 ${x|2}+{y|3}+{z|4}=7$。若 $x=4$，$y=9$，求 $z$ 的值。',dep:{x:'4',y:'9',z:'8'},steps:[S('代入','{[4]|2}+{[9]|3}+{z|4}=7'),S('','[5]+{z|4}=7'),S('','{z|4}=[2]'),S('','z=[8]')],hint:'${4|2}+{9|3}=2+3$。'}],
+ ch:[{src:T(2007,2,30),fig:'cup',q:'容器的容量 ($C$ cm³) 可用下列公式計算：$C=πr^2(h−1)$，內半徑是 $r$ cm。若 $C=504π$ 和 $h=15$，求 $r$ 的值。',dep:{h:'15',C:'504π',r:'6'},steps:[S('代入','504π=πr^2([15]−1)'),S('兩邊除以 $π$','504=[14]r^2'),S('兩邊除以 14','r^2=[36]'),S('$r$ 是長度，取正數','r=[6]')],hint:'兩邊都有 $π$，可以先消去。'}]},
+
+{id:'9',sec:'5.3B',title:'公式的主項變換（一）',goal:['認識公式的主項','用兩步變換公式的主項'],
+ notes:[{h:'甚麼是主項？',p:'一個字母單獨在公式的一方，而另一方沒有這個字母，它就是主項。',ex:[S('$A$ 是主項','A=x^2+5x'),S('$A$ 有係數 3，不是主項','3A={x−y|2}')]},
+  {h:'變換主項：做相反的運算',p:'$+$ 和 $−$ 相反，$×$ 和 $÷$ 相反。兩邊要做相同的運算。',ex:[S('把 $x$ 變為主項','y=4x−28'),S('兩邊加 28','y+28=4x'),S('兩邊除以 4（整個左方都要除）','x={y+28|4}')]}],
+ w:{t:'balance',sets:[{goal:'把 $x$ 變為主項',s:[{e:'y=3x+7',o:[['兩邊 ÷3',0,'可以，但 7 也要除以 3。先處理 +7 較容易。'],['兩邊 −7',1],['兩邊 +7',0,'+7 的相反是 −7。']]},{e:'y−7=3x',o:[['兩邊 ÷3',1],['兩邊 −3',0,'$3x$ 是 $3×x$，乘的相反是除。']]},{e:'x={y−7|3}'}]},{goal:'把 $m$ 變為主項',s:[{e:'k={m−2|6}',o:[['兩邊 +2',0,'現在整個 $(m−2)$ 都除以 6，要先乘 6。'],['兩邊 ×6',1],['兩邊 ÷6',0,'÷6 的相反是 ×6。']]},{e:'6k=m−2',o:[['兩邊 +2',1],['兩邊 −2',0,'−2 的相反是 +2。']]},{e:'m=6k+2'}]}]},
+ ex:[
+  {src:P('5.3','36'),q:'把公式 $y=5x+3$ 的主項變換為 $x$。',dep:{y:'5x+3'},steps:[S('兩邊減 3','y−[3]=5x'),S('兩邊除以 5','x={[y−3]|[5]}')]},
+  {src:P('5.3','40'),q:'把公式 $a={b+7|3}$ 的主項變換為 $b$。',dep:{a:'{b+7|3}'},steps:[S('兩邊乘 3','[3a]=b+7'),S('兩邊減 7','b=[3a−7]')]}],
+ qs:[
+  {type:'tick',src:P('5.3','33'),q:'判斷以下各公式的主項。',per:1,rows:[['P=4l',0,['P','l']],['v=u+at',2,['a','u','v','t']],['l={40|w}',0,['l','w']],['wl=A',0,['A','l','w']]],hint:'主項要單獨在一方。看看哪個字母旁邊甚麼也沒有。'},
+  {src:T(2014,4,30),q:'把公式 $C=2D+9$ 的主項變換為 $D$。',dep:{C:'2D+9'},steps:[S('兩邊減 9','[C−9]=2D'),S('兩邊除以 2','D={[C−9]|[2]}')],hint:'先處理 +9，再處理 ×2。'},
+  {src:T(2018,4,27),q:'把公式 $A=12−5B$ 的主項變換為 $B$。',dep:{A:'12−5B'},steps:[S('把 $5B$ 移到左方，$A$ 移到右方','5B=[12−A]'),S('兩邊除以 5','B={[12−A]|[5]}')],hint:'兩邊加 $5B$，再減 $A$，便得 $5B=12−A$。'},
+  {src:T(2021,1,29),q:'把公式 $a={m−1|5}$ 的主項變換為 $m$。',dep:{a:'{m−1|5}'},steps:[S('兩邊乘 5','[5a]=m−1'),S('兩邊加 1','m=[5a+1]')],hint:'整個 $(m−1)$ 都除以 5，所以先乘 5。'},
+  {src:T(2020,1,55),q:'把公式 $a={4+b|3}$ 的主項變換為 $b$。',dep:{a:'{4+b|3}'},steps:[S('兩邊乘 3','[3a]=4+b'),S('兩邊減 4','b=[3a−4]')],hint:'先乘 3，再減 4。'},
+  {src:T(2016,'3&4',29),q:'把公式 $G={H+3|2}$ 的主項變換為 $H$。',dep:{G:'{H+3|2}'},steps:[S('兩邊乘 2','[2G]=H+3'),S('','H=[2G−3]')],hint:'先乘 2，再減 3。'},
+  {src:T(2013,1,30),q:'把公式 $y={x+1|3}$ 的主項變換為 $x$。',dep:{y:'{x+1|3}'},steps:[S('','[3y]=x+1'),S('','x=[3y−1]')],hint:'先乘 3，再減 1。'}],
+ ch:[{type:'judge',src:P('5.3','34'),q:'以下為四名學生把公式 $x=2(y−1)$ 的主項變換為 $y$ 的步驟。判斷哪個（些）是正確的解。',who:['鏡泓','潔綾','曼遙','德培'],work:[['x=2(y−1)','x=2y−1','x+1=2y','y={x+1|2}'],['x=2(y−1)','x=2y−2','x+2=2y','y={x+2|2}'],['x=2(y−1)','{x|2}=y−1','y={x|2}−1'],['x=2(y−1)','{x|2}=y−1','{x|2}+1=y','y={x|2}+1']],a:[0,1,0,1],hint:'撤括號時，2 要乘括號內每一項。正確答案可以有不同寫法。'}]},
+
+{id:'10',sec:'5.3B',title:'公式的主項變換（二）：分數與應用',goal:['變換含有分數的公式的主項','先變換主項，再代入求值'],
+ notes:[{h:'含有分數的公式',p:'先把其他項移走，只留下分數；再乘以分母。',ex:[S('把 $k$ 變為主項','h=4+{k|9}'),S('兩邊減 4','h−4={k|9}'),S('兩邊乘 9，左方要加括號','k=9(h−4)')]},
+  {h:'新主項在分母',p:'只留下分數後，兩邊乘以新主項，再除。',ex:[S('把 $x$ 變為主項','y={5|x}'),S('兩邊乘 $x$','xy=5'),S('兩邊除以 $y$','x={5|y}')]}],
+ w:{t:'balance',sets:[{goal:'把 $k$ 變為主項',s:[{e:'h={k|8}−2',o:[['兩邊 ×8',0,'可以，但 2 也要乘 8。先移走 −2 較容易。'],['兩邊 +2',1],['兩邊 −2',0,'−2 的相反是 +2。']]},{e:'h+2={k|8}',o:[['兩邊 ×8',1],['兩邊 ÷8',0,'÷8 的相反是 ×8。']]},{e:'k=8(h+2)'}]},{goal:'把 $x$ 變為主項',s:[{e:'y={6|x}+1',o:[['兩邊 ×x',0,'先移走 +1，只留下分數。'],['兩邊 −1',1]]},{e:'y−1={6|x}',o:[['兩邊 ×x',1],['兩邊 ÷6',0,'$x$ 在分母，先乘 $x$。']]},{e:'x(y−1)=6',o:[['兩邊 −(y−1)',0,'$x$ 和 $(y−1)$ 相乘，要用除。'],['兩邊 ÷(y−1)',1]]},{e:'x={6|y−1}'}]}]},
+ ex:[
+  {src:P('5.3','44'),q:'把公式 $y={x|3}+1$ 的主項變換為 $x$。',dep:{y:'{x|3}+1'},steps:[S('兩邊減 1','[y−1]={x|3}'),S('兩邊乘 3，要加括號','x=[3]([y−1])')]},
+  {src:T(2009,2,30),q:'把公式 $w={10|x}+2$ 的主項變換為 $x$。',dep:{w:'{10|x}+2'},steps:[S('兩邊減 2','[w−2]={10|x}'),S('兩邊乘 $x$','x(w−2)=[10]'),S('兩邊除以 $(w−2)$','x={[10]|[w−2]}')]}],
+ qs:[
+  {src:T(2017,'3&4',29),q:'把公式 $W=5+{T|2}$ 的主項變換為 $T$。',dep:{W:'5+{T|2}'},steps:[S('兩邊減 5','[W−5]={T|2}'),S('兩邊乘 2','T=2([W−5])')],hint:'先移走 5，再乘 2。'},
+  {src:T(2019,4,27),q:'把公式 $G={W|3}−4$ 的主項變換為 $W$。',dep:{G:'{W|3}−4'},steps:[S('兩邊加 4','[G+4]={W|3}'),S('兩邊乘 3','W=3([G+4])')],hint:'−4 的相反是 +4。'},
+  {src:T(2015,'2&3&4',28),q:'把公式 $N={P|4}+1$ 的主項變換為 $P$。',dep:{N:'{P|4}+1'},steps:[S('','[N−1]={P|4}'),S('','P=[4]([N−1])')],hint:'先移走 1，再乘 4。'},
+  {src:T(2012,'2&4',46),q:'華氏度 ($°F$) 和攝氏度 ($°C$) 是兩種量度溫度的單位。$F$ 華氏度和 $C$ 攝氏度的關係可用以下公式表示：$F={9C|5}+32$。(a) 把公式的主項變換為 $C$。(b) 若 $F=104$，求 $C$ 的值。',dep:{F:'{9C|5}+32'},steps:[S('(a) 兩邊減 32','[F−32]={9C|5}'),S('兩邊乘 5，再除以 9','C={[5](F−32)|[9]}'),{n:'(b) 代入 $F=104$',m:'C={5([104]−32)|9}',num:{F:'104',C:'40'}},{n:'',m:'=[40]',num:{F:'104',C:'40'}}],hint:'(b) $104−32=72$，$72×5÷9=40$。'},
+  {src:T(2008,4,48),fig:'rect',q:'圖中顯示一個長 $l$ cm，闊 $w$ cm 的長方形。長方形的周界是 $P$ cm，它可以由公式 $P=2(l+w)$ 求得。(a) 把公式的主項變換為 $l$。(b) 當 $P=18$ 和 $w=3$ 時，求 $l$ 的值。',dep:{P:'2(l+w)'},steps:[S('(a) 兩邊除以 2','{P|[2]}=l+w'),S('兩邊減 $w$','l={P|2}−[w]'),{n:'(b) 代入 $P=18$ 和 $w=3$',m:'l={[18]|2}−[3]',num:{P:'18',w:'3',l:'6'}},{n:'',m:'=[6]',num:{P:'18',w:'3',l:'6'}}],hint:'先除以 2，就不用撤括號。'},
+  {src:T(2006,'3&4',47),q:'某公開考試的考試費 ($\\$E$) 可用下列公式計算：$E=250+120n$，$n$ 是每名學生報考的試卷數目 ($n≥1$)。(a) 把公式的主項變換為 $n$。(b) 德華於這個公開考試中報考 $n$ 份試卷，共付考試費 \\$1090。求 $n$。',dep:{E:'250+120n'},steps:[S('(a) 兩邊減 250','[E−250]=120n'),S('兩邊除以 120','n={[E−250]|[120]}'),{n:'(b) 代入 $E=1090$',m:'n={[1090]−250|120}',num:{E:'1090',n:'7'}},{n:'',m:'=[7]',num:{E:'1090',n:'7'}}],hint:'(b) $1090−250=840$。'}],
+ ch:[{src:T(2010,1,30),q:'把公式 $y={x|1+x}$ 的主項變換為 $x$。',dep:{y:'{x|1+x}'},steps:[S('兩邊乘 $(1+x)$','y(1+x)=[x]'),S('撤括號','y+[xy]=x'),S('把有 $x$ 的項放在同一方','y=x−[xy]'),S('抽出公因式 $x$','y=x([1−y])'),S('','x={[y]|[1−y]}')],hint:'$x$ 出現了兩次，要放在同一方，再抽公因式。'},
+  {src:T(2007,3,45),q:'已知公式 $S={a|1−r}$。(a) 把公式的主項變換為 $r$。(b) 若 $S=6$ 和 $a=9$，求 $r$ 的值。',dep:{S:'{a|1−r}'},steps:[S('(a) 兩邊乘 $(1−r)$','S(1−r)=[a]'),S('兩邊除以 $S$','1−r={[a]|[S]}'),S('','r=1−{[a]|[S]}'),{n:'(b) 代入 $S=6$ 和 $a=9$',m:'r=1−{[9]|[6]}',num:{S:'6',a:'9',r:'−{1|2}'}},{n:'',m:'=−{[1]|[2]}',num:{S:'6',a:'9',r:'−{1|2}'}}],hint:'(b) ${9|6}={3|2}$，$1−{3|2}=−{1|2}$。'}]}
+];
+
+
+// DSL -> 數值（供批改及核對）
+function toVal(s,env){let i=0;s=s.replace(/\s/g,'').replace(/[\[\]]/g,'').replace(/⟨/g,'(').replace(/⟩/g,')').replace(/-/g,'−').replace(/\*/g,'×');
+ const pk=()=>s[i];
+ function E(){let v=0,sg=1;if(pk()==='−'){sg=-1;i++}else if(pk()==='+')i++;v=sg*Tm();while(pk()==='+'||pk()==='−'){const o=s[i++];const t=Tm();v=o==='+'?v+t:v-t}return v}
+ function Tm(){let v=F();for(;;){const c=pk();if(c==='×'){i++;v*=F()}else if(c==='÷'){i++;v/=F()}else if(c&&/[\d.a-zA-Zπ({]/.test(c))v*=F();else return v}}
+ function F(){if(pk()==='−'){i++;return -F()}let b=A();while(pk()==='^'){i++;b=Math.pow(b,A())}return b}
+ function A(){const c=pk();if(c===undefined)throw Error('空');if(/[\d.]/.test(c)){let m=/^[\d.]+/.exec(s.slice(i))[0];i+=m.length;return parseFloat(m)}
+  if(c==='('){i++;const v=E();if(pk()!==')')throw Error('括號');i++;return v}
+  if(c==='{'){i++;const a=E();if(s[i++]!=='|')throw Error('|');const b=E();if(s[i++]!=='}')throw Error('}');return a/b}
+  if(/[a-zA-Zπ]/.test(c)){i++;if(!(c in env))env[c]=c==='π'?Math.PI:1.3+(c.charCodeAt(0)*7919%97)/31+(env.__s||0);return env[c]}throw Error('符號'+c)}
+ const v=E();if(i<s.length)throw Error('多餘'+s.slice(i));return v}
+const near=(a,b)=>Math.abs(a-b)<1e-7*Math.max(1,Math.abs(a),Math.abs(b));
+function sameVal(a,b){try{return [0,.37,1.91].every(k=>near(toVal(a,{__s:k}),toVal(b,{__s:k})))}catch(e){return false}}
+// ok | form(值對但未化簡) | bad | syntax
+function judgeBlank(inp,ans){const c=x=>x.replace(/\s/g,'').replace(/-/g,'−').replace(/\*/g,'×');inp=c(inp);ans=c(ans);if(inp===ans)return 'ok';
+ try{toVal(inp,{})}catch(e){return 'syntax'}
+ if(!sameVal(inp,ans))return 'bad';
+ const ops=t=>(t.replace(/^−/,'').match(/[+−×(]/g)||[]).length;
+ const rep=t=>{const l=t.match(/[a-zA-Z]/g)||[];return l.length-new Set(l).size};
+ const nums=t=>(t.replace(/\^\d+/g,'').match(/\d+/g)||[]).length;
+ return ops(inp)>ops(ans)||rep(inp)>rep(ans)||nums(inp)>nums(ans)||/^\+|(^|[^\d.])0\d|(^|[+−(])1[a-zA-Z]|\^1(?!\d)/.test(inp)?'form':'ok'}
+
+
+// DSL -> AST -> HTML
+function mParse(s){let i=0;
+ function seq(end){const out=[];const last=()=>out[out.length-1];
+  while(i<s.length&&!end.includes(s[i])){const c=s[i];
+   if(c==='{'){i++;const a=seq('|');i++;const b=seq('}');i++;out.push({k:'f',a,b})}
+   else if(c==='['){i++;let j=i;const a=seq(']');const ans=s.slice(j,i);i++;out.push({k:'b',a,ans})}
+   else if(c==='⟨'){i++;const a=seq('⟩');i++;out.push({k:'p',a})}
+   else if(c==='^'){i++;let e;if(s[i]==='['){i++;let j=i;const a=seq(']');e=[{k:'b',a,ans:s.slice(j,i)}];i++}else{const m=/^(\d+|.)/.exec(s.slice(i))[0];i+=m.length;e=[{k:/\d/.test(m)?'n':'v',t:m}]}out.push({k:'s',e})}
+   else if(s.startsWith('L.C.M.',i)){out.push({k:'n',t:'L.C.M.'});i+=6}
+   else if(/[+−×÷=≥]/.test(c)){const p=last();const un=(c==='−'||c==='+')&&(!p||(p.k==='o')||(p.k==='n'&&/[(]$/.test(p.t)));out.push({k:un?'n':'o',t:c});i++}
+   else if(/[a-zA-Z]/.test(c)){out.push({k:'v',t:c});i++}
+   else if(/[\u3000-\u9fff\uff00-\uffef ]/.test(c)){const m=/^[\u3000-\u9fff\uff00-\uffef ]+/.exec(s.slice(i))[0];out.push({k:'c',t:m});i+=m.length}
+   else{const m=/^\d+/.exec(s.slice(i));const t=m?m[0]:c;out.push({k:'n',t});i+=t.length}}
+  return out}
+ return seq('')}
+function mHtml(ast,blank){return ast.map(x=>{const r=a=>mHtml(a,blank);switch(x.k){
+ case'f':return`<span class="fr"><span>${r(x.a)}</span><span>${r(x.b)}</span></span>`;
+ case's':return`<sup>${r(x.e)}</sup>`;case'p':return`<span class="bp"><span>(</span>${r(x.a)}<span>)</span></span>`;
+ case'b':return blank?blank(x,r(x.a)):r(x.a);case'o':return`<span class="op">${x.t}</span>`;case'v':return`<i>${x.t}</i>`;case'c':return`<span class="cj">${x.t}</span>`;default:return x.t}}).join('')}
+const M=(s,b)=>`<span class="m">${mHtml(mParse(s),b)}</span>`;
+function tParse(t){const out=[];let i=0,buf='',ma=false;for(;i<t.length;i++){if(t[i]==='\\'){buf+=t[++i];continue}if(t[i]==='$'){if(buf)out.push(ma?{m:buf}:{t:buf});buf='';ma=!ma;continue}buf+=t[i]}if(buf)out.push({t:buf});return out}
+const Tx=t=>tParse(t).map(p=>p.m?M(p.m):p.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('');
+
+
+const _t=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`,_i=s=>`<tspan font-style="italic">${s}</tspan>`;
+const FIG={
+box:`<svg viewBox="0 0 220 150" class="fig"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 55H140V125H20ZM20 55L60 20H180V90L140 125M140 55L180 20"/><path d="M60 20V90H180M60 90L20 125" stroke-dasharray="4 3"/></g>${_t(80,144,_i('a'))}${_t(170,118,_i('b'),'start')}${_t(188,60,_i('c'),'start')}</svg>`,
+kite:`<svg viewBox="0 0 220 180" class="fig"><path d="M110 12L160 62L110 168L60 62Z" fill="none" stroke="currentColor" stroke-width="1.6"/>${_t(74,34,_i('a')+' cm','end')}${_t(146,34,_i('a')+' cm','start')}${_t(74,124,_i('b')+' cm','end')}${_t(146,124,_i('b')+' cm','start')}</svg>`,
+cup:`<svg viewBox="0 0 220 185" class="fig"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="90" cy="34" rx="62" ry="22"/><ellipse cx="90" cy="34" rx="50" ry="16"/><path d="M28 34V146A62 22 0 0 0 152 146V34"/><path d="M90 34H40" stroke-dasharray="4 3"/><path d="M170 34V168M164 34H176M164 168H176M167 40L170 34L173 40M167 162L170 168L173 162"/></g>${_t(68,30,_i('r')+' cm')}${_t(178,106,_i('h')+' cm','start')}</svg>`,
+rect:`<svg viewBox="0 0 230 120" class="fig"><path d="M20 12H165V85H20Z" fill="none" stroke="currentColor" stroke-width="1.6"/>${_t(92,106,_i('l')+' cm')}${_t(173,54,_i('w')+' cm','start')}</svg>`};
+
+
+const $=s=>document.querySelector(s),app=$('#app'),KEY='ch5-tsa-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const TAB=[['notes','公式','約 5 分鐘'],['ex','例題','約 8 分鐘'],['qs','練習','約 17 分鐘'],['ch','挑戰題','約 5 分鐘']];
+const isV=c=>/[a-zA-Z]/.test(c);
+const qid=(l,g,i)=>`${l.id}-${g}-${i}`,label=(g,i)=>g==='ex'?`例 ${i+1}`:g==='ch'?`挑戰 ${i+1}`:`${i+1}`;
+const allQ=l=>['ex','qs','ch'].flatMap(g=>l[g].map((_,i)=>qid(l,g,i)));
+function route(){const h=location.hash.slice(2).split('/');const l=L.find(x=>x.id===h[0]);if(!l)return home();const g=['notes','ex','qs','ch'].includes(h[1])?h[1]:'notes';lesson(l,g,Math.min(Math.max(parseInt(h[2]||'1')-1||0,0),(l[g].length||1)-1))}
+const go=(l,g,i=0)=>{location.hash=`/${l.id}/${g}/${i+1}`};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+function home(){let last='';const secs={'5.0':'熱身練習','5.1':'代數分式的化簡','5.2A':'代數分式的乘法和除法','5.2B':'代數分式的加法和減法','5.3A':'公式：代入法','5.3B':'公式：主項變換'};
+ app.innerHTML=`<header class="hero"><div><h1>第 5 章　代數分式與公式</h1><p>中二數學　共 10 課，每課 35 分鐘　先在平板試答，再抄到工作紙</p></div><div>${M('{a|b}×{c|d}={ac|bd}')}</div></header><div class="home">`+
+ Object.keys(secs).map(s=>`<section class="sect"><h2>${s}　${secs[s]}</h2><div class="cards">${L.filter(l=>l.sec===s).map(l=>{const a=allQ(l),d=a.filter(x=>st[x]).length;return`<button class="card ${d===a.length?'done':''}" data-l="${l.id}"><span class="no">${l.id}</span><span><b>${l.title}</b><small>第 ${l.id} 課</small></span><small>${d} / ${a.length}</small></button>`}).join('')}</div></section>`).join('')+'</div>'+
+ `<p class="foot">題目來源：歷屆全港性系統評估 (TSA)；《中學數學新思維（第二版）》2A 冊 TSA 工作紙及課堂工作紙。每題都有標明出處。進度只存在這部裝置。</p>`;
+ app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go(L.find(l=>l.id===b.dataset.l),'notes'));document.title='第 5 章 代數分式與公式 · 互動課堂'}
+function lesson(l,g,i){const n=x=>x==='notes'?'':l[x].length+' 題　';
+ app.innerHTML=`<div class="bar"><button class="btn" id="hm">← 目錄</button><h1>${l.sec}　${l.title}</h1><a class="btn" href="${encodeURI('第5章工作紙/第'+l.id.padStart(2,'0')+'課.pdf')}" target="_blank" rel="noopener">工作紙 PDF</a></div>
+ <div class="tabs" role="tablist">${TAB.map(t=>`<button class="tab" role="tab" aria-selected="${t[0]===g}" data-g="${t[0]}">${t[1]}<small>${n(t[0])}${t[2]}</small></button>`).join('')}</div><div id="body"></div>`;
+ $('#hm').onclick=()=>{location.hash='/'};app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(l,b.dataset.g));
+ document.title=`第 ${l.id} 課 ${l.title}`;g==='notes'?notes(l):quiz(l,g,i)}
+function notes(l){$('#body').innerHTML=`<ul class="goal">${l.goal.map(x=>`<li>${x}</li>`).join('')}</ul><div class="board">${l.notes.map(n=>`<section class="note"><h3>${n.h}</h3>${n.f?`<div class="big">${M(n.f)}</div>`:''}${n.p?`<p>${Tx(n.p)}</p>`:''}<div class="exl">${n.ex.map(e=>`<span>${M(e.m)}</span><span class="why">${Tx(e.n)}</span>`).join('')}</div></section>`).join('')}</div><section class="wid"><div id="w"></div></section><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn main" id="nx">開始例題 →</button></div>`;
+ $('#nx').onclick=()=>go(l,'ex');W[l.w.t]($('#w'),l.w)}
+const SIR=`<svg viewBox="0 0 76 86" aria-hidden="true"><path d="M12 86c0-16 12-24 26-24s26 8 26 24z" fill="#2f5d8a"/><path d="M32 62l6 10 6-10z" fill="#fff"/><circle cx="38" cy="36" r="22" fill="#f4c9a0"/><path d="M16 32c0-14 10-20 22-20s22 6 22 18c-6-6-14-8-22-7-8 0-16 3-22 9z" fill="#2a2a2a"/><circle cx="30" cy="38" r="6.5" fill="none" stroke="#222" stroke-width="2.4"/><circle cx="46" cy="38" r="6.5" fill="none" stroke="#222" stroke-width="2.4"/><path d="M36.5 38h3" stroke="#222" stroke-width="2.4"/><circle cx="30" cy="38.5" r="2" fill="#222"/><circle cx="46" cy="38.5" r="2" fill="#222"/><path d="M31 49q7 6 14 0" fill="none" stroke="#8a4b2d" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+let onKey=null;addEventListener('keydown',e=>{if(onKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey)onKey(e)});
+function quiz(l,g,i){const q=l[g][i],id=qid(l,g,i),B=$('#body'),done=st[id];onKey=null;
+ const end=i===l[g].length-1,ng=g==='ex'?'qs':g==='qs'?'ch':null;
+ const nxt=()=>end?(ng?go(l,ng):(location.hash='/')):go(l,g,i+1),nt=end?(ng==='qs'?'開始練習 →':ng==='ch'?'做挑戰題 →':'完成，返回目錄'):'下一題 →';
+ B.innerHTML=`<nav class="nav" aria-label="題號">${l[g].map((_,k)=>`<button class="q ${st[qid(l,g,k)]?'ok':''}" aria-current="${k===i}" data-k="${k}">${label(g,k)}</button>`).join('')}</nav><div class="play ${q.type?'solo':''}"><div class="sheet"><div class="src">${q.src}</div><div class="qrow"><div class="stem"><b>${label(g,i)}${g==='qs'?'.':''}</b>　${Tx(q.q).replace(/(?=\([ab]\) )/g,'<br>')}</div>${q.fig?FIG[q.fig]:''}</div><div id="work"></div><div class="sir">${SIR}<div class="bub" id="say" aria-live="polite"></div></div><div id="fin"></div></div><div id="pad"></div></div>`;
+ B.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(l,g,+b.dataset.k));
+ const say=(t,c='')=>{const s=$('#say');s.className='bub '+c;s.innerHTML=Tx(t)};
+ const finish=(fresh)=>{st[id]=1;save();B.querySelector(`[data-k="${i}"]`).classList.add('ok');$('#pad').innerHTML='';B.querySelector('.play').classList.add('solo');onKey=null;
+  $('#fin').innerHTML=`<div class="copy"><span>✍ 把以上${q.type?'答案':'步驟'}抄到工作紙：${label(g,i)}${g==='qs'?' 題':''}</span><span class="row"><button class="btn" id="re">重做</button><button class="btn main" id="nx">${nt}</button></span></div>`;$('#re').onclick=()=>{delete st[id];save();quiz(l,g,i)};$('#nx').onclick=nxt;if(fresh)$('#fin').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ (q.type?Q[q.type]:steps)(q,{say,finish,done,g})}
+function steps(q,{say,finish,done}){const wk=$('#work'),pad=$('#pad');let cur=done?q.steps.length:0,act=0,vals=[],bad=[],miss=0;const shown=q.steps.map(()=>false);
+ if(q.orig)wk.insertAdjacentHTML('beforebegin','');
+ const line=(s,k)=>{let b=0;return M(s.m,(x,h)=>{const n=b++;if(k<cur)return`<span class="got ${shown[k]?'shown':''}">${h}</span>`;const v=vals[n]||'';let d='';try{d=v?mHtml(mParse(v)):''}catch(e){d=v}return`<button type="button" class="bl ${n===act?'on':''} ${bad[n]?'no':''}" data-b="${n}" aria-label="空格 ${n+1}${v?'，已填 '+v:''}">${d||'&nbsp;'}</button>`})};
+ const blanks=()=>[...(q.steps[cur]?.m||'').matchAll(/\[(.+?)\]/g)].map(x=>x[1]);
+ const draw=()=>{wk.innerHTML=(q.orig?`<div class="st ok"><div class="ln">${M(q.q.match(/\$(.*?)\$/)[1])}</div></div>`:'')+q.steps.slice(0,cur+1).map((s,k)=>`<div class="st ${k<cur?'ok':''}">${s.n?`<div class="why">${Tx(s.n)}</div>`:''}<div class="ln">${line(s,k)}</div></div>`).join('');wk.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{act=+b.dataset.b;draw()})};
+ const letters=[...new Set((q.steps.map(s=>s.m).join('')+(q.orig||'')).replace(/L\.C\.M\./g,'').match(/[a-zA-Z]/g)||[])].filter(()=>q.steps.some(s=>[...s.m.matchAll(/\[(.+?)\]/g)].some(b=>/[a-zA-Z]/.test(b[1])))).slice(0,8);
+ const press=k=>{let v=vals[act]||'';if(k==='del')v=v.slice(0,-1);else if(k==='clr')v='';else if(v.length<14)v+=k;vals[act]=v;bad[act]=false;draw()};
+ const next=()=>{const n=blanks().length;for(let j=1;j<=n;j++){const t=(act+j)%n;if(!vals[t]){act=t;break}else if(j===n)act=(act+1)%n}draw()};
+ const adv=()=>{cur++;act=0;vals=[];bad=[];miss=0;draw();if(cur>=q.steps.length){say('做得好！記得把步驟抄到工作紙。','good');finish(true)}else{say(q.steps[cur].n?'答對了！下一步：'+q.steps[cur].n+'。':'答對了！繼續下一步。','good');pads()}};
+ const check=()=>{const a=blanks();if(a.some((_,j)=>!vals[j])){act=a.findIndex((_,j)=>!vals[j]);draw();return say('還有空格未填。')}
+  const r=a.map((x,j)=>judgeBlank(vals[j],x));if(r.every(x=>x==='ok'))return adv();
+  bad=r.map(x=>x!=='ok');act=bad.indexOf(true);miss++;draw();
+  say(r.includes('bad')?'未對。'+(q.hint?'提示：'+q.hint:'再看看上一步和公式。'):r.includes('syntax')?'這個寫法不完整，請檢查括號和運算符號。':'數值對，但還可以計算或化簡。','bad');if(miss>=2)$('#ans')&&($('#ans').hidden=false)};
+ const show=()=>{shown[cur]=true;const n=cur;adv();if(n<q.steps.length-1)say('已顯示上一步的答案（紅色）。看明白後，自己完成這一步。')};
+ const pads=()=>{const k=(t,c='',d=t,a='')=>`<button type="button" class="key ${c}" data-key="${t}" ${a}>${d}</button>`;
+  pad.className='pad';pad.innerHTML=k('7')+k('8')+k('9')+k('del','o','⌫','aria-label="刪除"')+k('4')+k('5')+k('6')+k('+','o')+k('1')+k('2')+k('3')+k('−','o')+k('0')+k('(')+k(')')+k('×','o')+letters.map(c=>k(c,'v')).join('')+(letters.length?k('^2','o','<i>x</i><sup>2</sup>','aria-label="平方"')+k('^','o','<i>x</i><sup>n</sup>','aria-label="指數"'):'')+'<span style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px">'+k('clr','w2','清除')+k('nxt','w2','下一格')+'</span>'+k('ok','w4','核對這一步')+`<button type="button" class="key w4" id="ans" hidden style="background:#fff;color:var(--ink);border:2px solid var(--ink)">看這一步的答案</button>`;
+  pad.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{const t=b.dataset.key;t==='ok'?check():t==='nxt'?next():press(t)});$('#ans').onclick=show};
+ draw();if(done){say('這題已完成。');return finish(false)}
+ pads();say('在藍色空格填上答案，再按「核對這一步」。答錯兩次可以看答案。');
+ onKey=e=>{const k=e.key;if(k==='Enter'){if(e.target.closest&&e.target.closest('button')&&!e.target.closest('.key,.bl'))return;e.preventDefault();check()}else if(k==='Backspace'){e.preventDefault();press('del')}else if(k==='Tab'&&blanks().length>1){e.preventDefault();next()}else if(k==='-')press('−');else if(k==='*')press('×');else if(/^[0-9+()^]$/.test(k)||isV(k)&&k.length===1&&(letters.includes(k)))press(k)}}
+const Q={
+ mc(q,{say,finish,done}){const w=$('#work');w.innerHTML=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-o="${i}"><b>${'ABCD'[i]}.</b>　${M(o)}</button>`).join('')}</div>`;const ok=()=>w.querySelector(`[data-o="${q.a}"]`).classList.add('ok');
+  if(done){ok();say('這題已完成。');return finish(false)}say('先通分，再選答案。');
+  w.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(+b.dataset.o===q.a){ok();w.querySelectorAll('button').forEach(x=>x.disabled=true);say('正確！'+q.hint,'good');finish(true)}else{b.classList.add('no');say('未對。提示：'+q.hint,'bad')}})},
+ judge(q,{say,finish,done}){const w=$('#work'),a=done?[...q.a]:[];w.innerHTML=`<div class="who">${q.who.map((n,i)=>`<div class="wk" data-w="${i}"><b>${n}</b>${q.work[i].map(x=>`<div class="ln">${M(x)}</div>`).join('')}<div class="two"><button data-v="1" aria-label="正確">✓</button><button data-v="0" aria-label="不正確">✗</button></div></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn main" id="ck">核對</button></div>`;
+  const dr=()=>w.querySelectorAll('.wk').forEach((c,i)=>c.querySelectorAll('.two button').forEach(b=>b.setAttribute('aria-pressed',a[i]===+b.dataset.v)));dr();
+  const mark=()=>w.querySelectorAll('.wk').forEach((c,i)=>{c.classList.toggle('ok',a[i]===q.a[i]);c.classList.toggle('no',a[i]!==q.a[i])});
+  if(done){mark();$('#ck').remove();say('這題已完成。');return finish(false)}say('逐步檢查每位同學的做法，選 ✓ 或 ✗。');
+  w.querySelectorAll('.two button').forEach(b=>b.onclick=()=>{const c=b.closest('.wk');a[+c.dataset.w]=+b.dataset.v;c.classList.remove('no','ok');dr()});
+  $('#ck').onclick=()=>{if(q.a.some((_,i)=>a[i]===undefined))return say('還有同學未判斷。');mark();if(q.a.every((x,i)=>x===a[i])){w.querySelectorAll('button').forEach(x=>x.disabled=true);$('#ck').remove();say('全部判斷正確！'+q.hint,'good');finish(true)}else say('紅框的判斷未對。提示：'+q.hint,'bad')}},
+ tick(q,{say,finish,done}){const w=$('#work'),ops=r=>r[2]||q.opts,a=done?q.rows.map(r=>r[1]):[];w.innerHTML=q.rows.map((r,i)=>`<div class="trow" data-r="${i}"><span>(${'abcd'[i]})　${M(r[0])}</span><div>${ops(r).map((o,j)=>`<button data-j="${j}">${r[2]?M(o):o}</button>`).join('')}</div></div>`).join('')+`<div class="row" style="margin-top:12px"><button class="btn main" id="ck">核對</button></div>`;
+  const rs=[...w.querySelectorAll('.trow')],dr=()=>rs.forEach((c,i)=>c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',a[i]===+b.dataset.j)));dr();
+  const mark=()=>rs.forEach((c,i)=>{c.classList.toggle('ok',a[i]===q.rows[i][1]);c.classList.toggle('no',a[i]!==q.rows[i][1])});
+  if(done){mark();$('#ck').remove();say('這題已完成。');return finish(false)}say(q.hint);
+  rs.forEach((c,i)=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{a[i]=+b.dataset.j;c.classList.remove('no','ok');dr()}));
+  $('#ck').onclick=()=>{if(q.rows.some((_,i)=>a[i]===undefined))return say('還有未選的一行。');mark();if(q.rows.every((r,i)=>r[1]===a[i])){w.querySelectorAll('button').forEach(x=>x.disabled=true);$('#ck').remove();say('全部正確！','good');finish(true)}else say('紅色的一行未對。提示：'+q.hint,'bad')}}};
+/* 動手試 */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const pick=(n,k,f)=>`<div class="row" style="margin:8px 0">${Array.from({length:n},(_,i)=>`<button class="btn ${i===k?'main':''}" data-p="${i}">例子 ${i+1}</button>`).join('')}</div>`;
+const W={
+ multiples(el){let a=4,b=6;const d=()=>{const l=a*b/gcd(a,b),n=x=>Array.from({length:Math.max(12,l/x)},(_,i)=>(i+1)*x);const r=x=>n(x).map(v=>`<span class="c ${v===l?'first':v%l===0?'hit':''}">${v}</span>`).join('');
+  el.innerHTML=`<h3>動手試：找最小公倍數</h3><p class="mute" style="margin:0">改變兩個數，看看倍數在哪裏第一次相同。</p><div class="row" style="gap:26px;margin-top:10px">${[['a',a],['b',b]].map(([k,v])=>`<span class="stepper"><button data-s="${k}-" aria-label="減 1">−</button><span style="min-width:34px;text-align:center;font-size:24px">${v}</span><button data-s="${k}+" aria-label="加 1">+</button></span>`).join('')}</div><div class="mul"><b>${a}</b><div>${r(a)}</div><b>${b}</b><div>${r(b)}</div></div><p class="say good">黑色的 ${l} 是第一個相同的倍數，所以 ${M(`${a}x`)} 和 ${M(`${b}x`)} 的 L.C.M. 是 ${M(`${l}x`)}。</p>`;
+  el.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const[k,s]=x.dataset.s,D=s==='+'?1:-1;if(k==='a')a=Math.min(10,Math.max(2,a+D));else b=Math.min(10,Math.max(2,b+D));d()})};d()},
+ cancel(el,w){let k=0;const load=()=>{const s=w.sets[k];let gn=[],gd=[],sel=null,flip=!w.flip,msg='點選分子的一塊，再點選分母相同的一塊，把它們消去。',c='';const left=()=>s.n.some((x,i)=>!gn.includes(i)&&s.d.some((y,j)=>!gd.includes(j)&&x===y));
+  const d=()=>{const t=(a,g,p)=>a.map((x,i)=>`<button class="tile ${/\d/.test(x)?'num':''} ${g.includes(i)?'gone':''} ${sel&&sel[0]===p&&sel[1]===i?'sel':''}" data-t="${p}${i}" ${g.includes(i)?'disabled':''}>${x}</button>`).join('');
+   el.innerHTML=`<h3>動手試：${w.flip?'倒轉，再消去':'一對一對消去公因式'}</h3>${pick(w.sets.length,k)}<div class="eqb">${w.flip?M(flip?`${s.pre[0]}×${s.pre[2]}`:`${s.pre[0]}÷${s.pre[1]}`):M(s.t)}</div>${flip?`<div class="row ctr">${t(s.n,gn,'n')}</div><div class="hline"></div><div class="row ctr">${t(s.d,gd,'d')}</div>`:`<div class="row ctr"><button class="btn y" id="fl">除變乘，倒轉後面的分式</button></div>`}<p class="say ${c}">${flip?msg:'先把除法變成乘法。'}</p>`;
+   el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{k=+b.dataset.p;load()});if($('#fl'))$('#fl').onclick=()=>{flip=true;d()};
+   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p=b.dataset.t[0],i=+b.dataset.t.slice(1);if(!sel||sel[0]===p){sel=[p,i];c='';msg=`已選 ${M(p==='n'?s.n[i]:s.d[i])}。在${p==='n'?'分母':'分子'}找相同的一塊。`}else{const ni=p==='n'?i:sel[1],di=p==='d'?i:sel[1];if(s.n[ni]===s.d[di]){gn.push(ni);gd.push(di);if(left()){c='good';msg=`消去了一對 ${M(s.n[ni])}。還有相同的嗎？`}else{c='good';msg=`沒有公因式了。答案是 ${M(s.r)}。`}}else{c='bad';msg=`${M(s.n[ni])} 和 ${M(s.d[di])} 不相同，不可以消去。`}sel=null}d()})};d()};load()},
+ denom(el,w){let k=0,x=1,y=1;const d=()=>{const s=w.sets[k],A=s.a,B=s.b,p=A[2]*x,q=B[2]*y,l=A[2]*B[2]/gcd(A[2],B[2]),T=n=>(n===1?'':n)+s.v,same=p===q,best=same&&p===l,mu=(n,m)=>/\d/.test(n)?String(+n*m):(m===1?n:m+n),nn=+A[0]*x+(s.o==='+'?1:-1)*B[0]*y;
+  el.innerHTML=`<h3>動手試：令兩個分母相同</h3>${pick(w.sets.length,k)}<div class="eqb">${M(`{${A[0]}|${T(A[2])}}${s.o}{${B[0]}|${T(B[2])}}={${mu(A[0],x)}|${T(p)}}${s.o}{${mu(B[0],y)}|${T(q)}}`)}</div><div class="row ctr" style="gap:30px">${[['x',x,'前面'],['y',y,'後面']].map(([n,v,t])=>`<span class="stepper">${t}分子分母 ×<button data-s="${n}-" aria-label="減 1">−</button><span style="min-width:24px;text-align:center;font-size:22px">${v}</span><button data-s="${n}+" aria-label="加 1">+</button></span>`).join('')}</div><p class="say ${best?'good':''}">${best?`分母都是 ${M(T(p))}，而且是最小的公分母。答案：${M(`{${nn}|${T(p)}}`)}`:same?`分母相同了，但 ${M(T(p))} 不是最小的。最小的公分母是甚麼？`:'分母未相同，不可以加減。調整倍數，令兩個分母一樣。'}</p>`;
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{k=+b.dataset.p;x=y=1;d()});el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const D=b.dataset.s[1]==='+'?1:-1;if(b.dataset.s[0]==='x')x=Math.min(9,Math.max(1,x+D));else y=Math.min(9,Math.max(1,y+D));d()})};d()},
+ subst(el){let a=2,b=-3,c=1;const f=n=>n<0?`(−${-n})`:`(${n})`,g=n=>n<0?'−'+-n:''+n;el.innerHTML=`<h3>動手試：代入機</h3><p class="mute" style="margin:0">拖動滑桿，看看數值怎樣放進公式 ${M('K=a^2+bc')}。</p><div class="mul" style="grid-template-columns:90px 1fr">${['a','b','c'].map(v=>`<span>${M(v)} = <b id="v${v}"></b></span><input type="range" min="-6" max="6" value="${{a,b,c}[v]}" data-v="${v}" aria-label="${v} 的值">`).join('')}</div><div class="eqb" id="so"></div>`;
+  const d=()=>{const V={a,b,c};for(const k in V)$('#v'+k).textContent=g(V[k]);const s=b*c;$('#so').innerHTML=`<span>${M(`K=${f(a)}^2+${f(b)}${f(c)}`)}</span><span>${M(`=${a*a}${s<0?'−'+-s:'+'+s}`)}</span><span>${M(`=${g(a*a+s)}`)}</span>`};
+  el.querySelectorAll('input').forEach(x=>x.oninput=()=>{const n=+x.value;if(x.dataset.v==='a')a=n;else if(x.dataset.v==='b')b=n;else c=n;d()});d()},
+ balance(el,w){let k=0,i=0,msg='',c='';const d=()=>{const s=w.sets[k],e=s.s[i];el.innerHTML=`<h3>動手試：兩邊做相同的運算（${Tx(s.goal)}）</h3>${pick(w.sets.length,k)}<div class="eqb">${s.s.slice(0,i+1).map((z,j)=>`<span style="${j<i?'opacity:.55;font-size:.8em':''}">${M(z.e)}</span>`).join('')}</div><div class="row ctr">${e.o?e.o.map((o,j)=>`<button class="btn" data-o="${j}">${o[0].slice(0,2)}&nbsp;${M(o[0].slice(3).replace(/^([+−])/,'$1'))}</button>`).join(''):'<button class="btn y" id="ag">再做一次</button>'}</div><p class="say ${c}">${msg||'下一步應該做甚麼？選一個運算。'}</p>`;
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{k=+b.dataset.p;i=0;msg=c='';d()});if($('#ag'))$('#ag').onclick=()=>{i=0;msg=c='';d()};
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=e.o[+b.dataset.o];if(o[1]){i++;c='good';msg=s.s[i].o?'對！再做下一步。':'完成！'}else{c='bad';msg=Tx(o[2])}d()})};d()}};
+route();
+
+</script></body></html>
