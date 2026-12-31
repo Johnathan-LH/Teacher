@@ -2,11 +2,12 @@
 <html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 5 章 代數分式與公式 · 互動課堂</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700;900&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f0;--ink:#15201c;--card:#fff;--line:#cfd9d4;--mute:#52615b;--board:#1c2b26;--chalk:#f3f6ef;--y:#ffd84d;--s:#86ccff;--o:#ffa27c;--g:#1f7a4d;--gb:#dff3e6;--r:#b3261e;--rb:#fde7e4;color-scheme:light}
+:root{--c:#ffd23f;--d:#8a5a00;--bg:#eaf6fb;--ink:#15201c;--card:#fff;--line:#cfd9d4;--mute:#52615b;--board:#17483c;--chalk:#f3f6ef;--y:#ffd84d;--s:#86ccff;--o:#ffa27c;--g:#1f7a4d;--gb:#dff3e6;--r:#b3261e;--rb:#fde7e4;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+h1,h2,h3,.btn,.tab,.q,.bub,.sign,.slot,.kick{font-family:Huninn,"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid #0a66c2;outline-offset:2px}
@@ -19,27 +20,35 @@ button:focus-visible,a:focus-visible{outline:3px solid #0a66c2;outline-offset:2p
 .bp{margin:0 .08em;display:inline-flex;align-items:center;vertical-align:middle}.bp>span:first-child,.bp>span:last-child{font-size:0;width:.5rem;align-self:stretch;border:1.8px solid currentColor}
 .bp>span:first-child{border-right:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:.5rem 0 0 .5rem/50% 0 0 50%}.bp>span:last-child{border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:0 .5rem .5rem 0/0 50% 50% 0}
 /* 首頁 */
-.hero{background:var(--board);color:var(--chalk);border-radius:20px;padding:24px 28px;box-shadow:inset 0 0 0 8px #5b3f28;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.2;font-weight:900}.hero p{margin:6px 0 0;opacity:.85}
-.hero .m{font-size:30px}
-.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 24px}.sect{margin:20px 0 0}.sect h2{font-size:18px;margin:0 0 8px}
-.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:76px;width:100%}
-.card:hover{border-color:var(--ink)}
-.no{width:46px;height:46px;border-radius:12px;background:var(--y);display:grid;place-items:center;font-weight:900;font-size:20px}
-.card b{display:block;line-height:1.35}.card small,.mute{color:var(--mute);font-size:15px}
-.card.done .no{background:var(--g);color:#fff}
+h1{margin:0;font-size:clamp(30px,4.6vw,46px);line-height:1.2;font-weight:400}
+.hero{display:flex;gap:16px 28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:6px 6px 16px}.hero p{margin:6px 0 0;max-width:40em}.hero .kick{margin:0;color:#12678f;font-size:18px}.ttl{flex:1 1 420px}
+.tools{display:flex;gap:10px;align-items:center}.tot{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}.snd{font-size:15.5px;white-space:nowrap}.snd[aria-pressed=true]{background:#ffd84d}
+.map{position:relative;border-radius:30px;background:#8fd8ef;overflow:hidden;border:3px solid var(--ink)}
+.way{position:absolute;inset:0}.way path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:2 17}
+.isle{position:absolute;grid-template-columns:100%;transform:translateX(-50%);background:none;border:0;padding:0;display:grid;justify-items:center;line-height:1.3}
+.isle .pet{position:relative;width:112px;height:110px;z-index:1}.isle .mon{width:112px;display:block}.isle:not(.on) .mon{filter:saturate(.45) brightness(1.06)}
+.land{width:172px;max-width:100%;height:54px;margin-top:-32px;border-radius:50%;background:#79cf6b;border:3px solid var(--ink);box-shadow:inset 0 -11px 0 #f4dfa0}
+.sign{margin-top:-13px;z-index:1;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 13px 4px 5px;display:flex;align-items:center;gap:7px;font-size:16.5px;text-align:left;line-height:1.2}.sign b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:400}
+.isle small{font-size:14.5px;margin-top:3px;background:#8fd8ef;border-radius:8px;padding:0 6px}.isle.next .sign{background:#ffd84d}.isle:hover .mon,.isle:focus-visible .mon{animation:hop .5s}
+.zz{position:absolute;right:-2px;top:2px;font:400 22px Huninn,sans-serif;animation:zz 2.6s infinite}.zz b{font-size:30px;font-weight:400}.gold{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;background:#ffd84d;border:2px solid var(--ink);border-radius:999px;font-size:13px;padding:0 9px}
+.code{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:18px}.code h2{margin:0;font-size:22px;font-weight:400}.slots{display:flex;flex-wrap:wrap;gap:7px}.slot{position:relative;width:58px;height:62px;border:2.5px dashed #6d8792;border-radius:14px;display:grid;place-items:center;font-size:32px;background:#fff;padding-top:8px}.slot small{position:absolute;left:6px;top:0;font-size:13px}.slot.on{background:var(--c);border:2.5px solid var(--ink)}
+.hop{animation:hop .55s}@keyframes hop{30%{transform:translateY(-13px) scale(.97,1.05)}60%{transform:translateY(0) scale(1.07,.92)}}@keyframes zz{50%{transform:translateY(-6px);opacity:.45}}
+.party{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.party span{position:absolute;font:700 26px "STIX Two Text",serif;animation:fly 1.2s cubic-bezier(.15,.7,.4,1) forwards}@keyframes fly{70%{opacity:1}to{transform:translate(var(--x),calc(var(--y) + 90px)) rotate(var(--r));opacity:0}}
+#pop{position:fixed;inset:0;z-index:50;background:rgba(18,44,56,.6);display:grid;place-items:center;padding:16px;overflow:auto}.win{background:#fff;border:3px solid var(--ink);border-radius:28px;padding:22px 30px 26px;text-align:center;max-width:460px;width:100%}.win .pet{width:150px;margin:0 auto}.win h2{margin:4px 0;font-size:32px;font-weight:400}.win p{margin:0 0 12px}.word{width:104px;height:104px;margin:0 auto 18px;border-radius:22px;border:3px solid var(--ink);background:var(--c);display:grid;place-items:center;font:400 66px/1 Huninn,sans-serif;animation:hop .6s .3s}.win .full{font:400 25px Huninn,sans-serif}
+.stars{color:#d98900;letter-spacing:.05em;font-size:22px}.stars i{color:#cbd5d9;font-style:normal}
 /* 課 */
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.bar h1{font-size:24px;flex:1;min-width:240px}
+.bar h1{font-size:26px;flex:1;min-width:240px}.bar h1 span{background:var(--c);border:2px solid var(--ink);border-radius:999px;padding:1px 13px;font-size:18px;margin-right:10px;vertical-align:.12em}
+.hook{display:flex;gap:16px;align-items:center;margin:4px 0 10px}.poke{border:0;background:none;padding:0;flex:none}.poke .mon{width:112px;display:block}.hook .bub{font-size:20px;border-width:2.5px}.hook .bub b{font-weight:400;background:var(--c);border-radius:8px;padding:1px 9px;margin-right:10px}
+.wid{position:relative}.wm{position:absolute;right:16px;top:12px;width:78px}.wid h3{padding-right:90px}
 .btn{min-height:46px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.main{background:var(--ink);color:#fff}.btn.y{background:var(--y)}.btn:disabled{opacity:.4;cursor:default}
+.btn.main{background:var(--ink);color:#fff}.btn:active,.key:active{transform:translateY(2px)}.btn.y{background:var(--y)}.btn:disabled{opacity:.4;cursor:default}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .tab{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;line-height:1.25;padding:6px}
 .tab small{display:block;font-weight:400;color:var(--mute);font-size:14px}
-.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.tab[aria-selected=true] small{color:#d5ddd9}
+.tab[aria-selected=true]{background:var(--c);border-color:var(--ink)}.tab[aria-selected=true] small{color:var(--ink)}
 /* 公式黑板 */
-.board{background:var(--board);color:var(--chalk);border-radius:20px;box-shadow:inset 0 0 0 8px #5b3f28;padding:26px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px 34px}
+.board{background:var(--board);color:var(--chalk);border-radius:20px;box-shadow:inset 0 0 0 8px #a86f3d;padding:26px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px 34px}
 .note h3{margin:0 0 6px;font-size:21px;color:var(--y)}.note p{margin:0 0 10px}
 .big{font-size:27px;background:rgba(255,255,255,.09);border-radius:12px;padding:12px 16px;text-align:center;margin:0 0 12px;overflow-x:auto}
 .exl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;font-size:19px}.exl span.why{font-size:15.5px;color:#c9d6d0}
@@ -47,7 +56,7 @@ h1{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.2;font-weight:900}.hero
 .wid{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 22px;margin-top:16px}.wid h3{margin:0 0 4px;font-size:20px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctr{justify-content:center}
 .tile{min-width:52px;height:54px;padding:0 12px;border-radius:11px;border:2px solid transparent;background:var(--s);font:500 25px "STIX Two Text","Times New Roman",serif;font-style:italic;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.tile.num{background:var(--y);font-style:normal}.tile.sel{border-color:var(--ink);transform:translateY(-5px)}.tile.gone{opacity:.4;text-decoration:line-through;box-shadow:none;cursor:default}
+.tile.num{background:var(--y);font-style:normal}.tile.sel{border-color:var(--ink);transform:translateY(-5px)}.tile.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.35) rotate(-9deg);opacity:1}}.tile.gone{opacity:.4;text-decoration:line-through;box-shadow:none;cursor:default}
 .hline{height:4px;background:var(--ink);border-radius:2px;margin:12px auto;max-width:520px}
 .say{min-height:52px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg)}
 .say.good{background:var(--gb)}.say.bad{background:var(--rb)}
@@ -55,6 +64,7 @@ h1{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.2;font-weight:900}.hero
 .mul span.c{min-width:46px;text-align:center;border-radius:8px;border:1.5px solid var(--line);padding:3px 6px}.mul span.hit{background:var(--y);border-color:var(--ink);font-weight:700}.mul span.first{background:var(--ink);color:#fff}
 .stepper{display:inline-flex;align-items:center;gap:8px;font-weight:700}.stepper button{width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-size:22px;line-height:1}
 .eqb{font-size:30px;text-align:center;padding:10px 0;min-height:84px;display:grid;place-items:center}
+.hist{min-height:0;padding:0;font-size:22px;color:var(--mute)}.scale{position:relative;max-width:560px;margin:8px auto 0;padding-bottom:66px;font-size:29px}.beam{display:grid;grid-template-columns:1fr 1fr;gap:64px;border-top:7px solid var(--ink);border-radius:5px;padding:20px 14px 0;transform-origin:50% 0;transition:transform .4s}.pan{position:relative;display:grid;place-items:center;min-height:74px;padding:8px;background:var(--c);border:2.5px solid var(--ink);border-radius:12px 12px 34px 34px}.pan:before{content:"";position:absolute;left:50%;bottom:100%;height:20px;border-left:3px solid var(--ink)}.eqs{position:absolute;left:50%;top:36px;transform:translateX(-50%);background:var(--card);z-index:1;padding:0 6px;line-height:1.3}.post{position:absolute;left:50%;top:0;bottom:14px;width:7px;margin-left:-3.5px;background:var(--ink)}.post:after{content:"";position:absolute;bottom:-5px;left:-52px;width:112px;height:11px;border-radius:9px;background:var(--ink)}.scale.tilt .beam{animation:tilt .9s}@keyframes tilt{25%{transform:rotate(5deg)}55%{transform:rotate(-3deg)}80%{transform:rotate(1.5deg)}}
 input[type=range]{width:100%;height:40px;accent-color:var(--ink)}
 /* 題目 */
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -74,7 +84,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--ink)}
 .bl.on{border:2.5px solid #0a66c2;background:#e8f2fd}.bl.no{border:2.5px solid var(--r);background:var(--rb)}
 sup .bl{min-width:36px;min-height:36px;font-size:1.25em}
 .got{border-bottom:2.5px solid var(--g);color:var(--g);font-weight:700}.got.shown{border-color:var(--r);color:var(--r)}
-.sir{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.sir svg{flex:none;width:58px;height:66px}
+.sir{display:flex;gap:10px;align-items:flex-start;margin-top:12px}#pet{flex:none;width:92px}#pet svg{width:92px;display:block}
 .bub{flex:1;border:2px solid var(--ink);border-radius:16px;padding:10px 14px;background:var(--card);min-height:58px}
 .bub.good{background:var(--gb);border-color:var(--g)}.bub.bad{background:var(--rb);border-color:var(--r)}
 .pad{position:sticky;top:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -91,6 +101,10 @@ sup .bl{min-width:36px;min-height:36px;font-size:1.25em}
 .trow{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:20px}.trow>div{display:flex;gap:8px;flex-wrap:wrap}.trow.no{background:var(--rb)}.trow.ok button[aria-pressed=true]{background:var(--gb);border-color:var(--g)}
 .foot{color:var(--mute);font-size:14.5px;margin-top:30px}
 @media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.pad{position:sticky;top:auto;bottom:0;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px}.key{height:46px}.key.w4{grid-column:span 6}.tabs{grid-template-columns:repeat(2,1fr)}.board{padding:22px 20px;grid-template-columns:1fr}.wrap{padding:12px 12px 40px}.opts{grid-template-columns:1fr}}
+
+@media(max-width:760px){.hook .bub{font-size:17px}.poke .mon{width:84px}#pet,#pet svg{width:70px}.slot{width:50px;height:54px;font-size:26px}.scale{font-size:21px}.beam{gap:44px}.isle .land{width:150px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.btn,.tab,.q,.key.w2,.key.w4{font-family:Huninn,"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif!important;font-weight:400}.btn,.tab{font-size:18px}.note h3,.wid h3{font-weight:400;font-size:23px}.say{font-family:Huninn,"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif}
 </style></head><body><main class="wrap" id="app"></main><script>
 // 唯一題目來源：網站、PDF 工作紙、Word 工作紙都由此產生
 // {分子|分母}  [答案]  ^指數  ⟨大括號⟩   文字內用 $...$ 包算式
@@ -328,40 +342,91 @@ cup:`<svg viewBox="0 0 220 185" class="fig"><g fill="none" stroke="currentColor"
 rect:`<svg viewBox="0 0 230 120" class="fig"><path d="M20 12H165V85H20Z" fill="none" stroke="currentColor" stroke-width="1.6"/>${_t(92,106,_i('l')+' cm')}${_t(173,54,_i('w')+' cm','start')}</svg>`};
 
 
+// 十隻分式小怪：網站用彩色，工作紙用黑白線條（可填色）
+const MON=[null,
+{n:'倍倍',k:'兔子',c:'#ff9fb2',d:'#c22f52',w:'細',hook:'我每步跳 4 格，朋友每步跳 6 格。我們一起出發，最先會在第幾格再相遇？'},
+{n:'消消',k:'小幽靈',c:'#a9c8ff',d:'#2a5fc0',w:'心',hook:'我最愛吃「上下一樣」的東西！分子和分母有相同的因式，我就一口吃掉。'},
+{n:'乘乘',k:'蜜蜂',c:'#ffd23f',d:'#8a5a00',w:'寫',hook:'半個薄餅的三分之一是多少？分子乘分子，分母乘分母，馬上知道。'},
+{n:'倒倒',k:'蝙蝠',c:'#c3a6f5',d:'#6a3fc0',w:'好',hook:'我整天倒掛着睡覺。見到除號，後面的分式也要跟我一起倒轉！'},
+{n:'通通',k:'八爪魚',c:'#ffab73',d:'#b04a0c',w:'每',hook:'兩塊餅大小不同，怎樣相加？先切成一樣大，再數有多少塊。'},
+{n:'夾夾',k:'螃蟹',c:'#ff8d7a',d:'#b8321c',w:'一',hook:'4a 和 6a 誰也不是誰的倍數。幫我夾出它們最小的公分母！'},
+{n:'代代',k:'機械人',c:'#7fdccb',d:'#0f7566',w:'步',hook:'把數字放進我的肚子，我就會計出答案。負數記得先戴上括號！'},
+{n:'解解',k:'狐狸偵探',c:'#ffb653',d:'#a65300',w:'必',hook:'公式裏有一個數失蹤了！把已知的數代入，跟我一步一步追查。'},
+{n:'主主',k:'青蛙國王',c:'#a4dd6c',d:'#3f7a12',w:'過',hook:'主項就像國王，要獨自坐在等號的一邊。幫我請其他人到另一邊！'},
+{n:'龍龍',k:'小飛龍',c:'#7ecbf2',d:'#12678f',w:'關',hook:'分數、括號、應用題一起來！過了我這一關，你就完成整章。'}];
+function mon(id,mood='idle',bw=0){const m=MON[id],C=bw?'#fff':m.c,W='#fff',K='#1d2b26',D=bw?'#fff':m.d,s=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,
+ p=(d,f=C)=>`<path d="${d}" fill="${f}" ${s}/>`,e=(x,y,a,b=a,f=C,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${s} ${r?`transform="rotate(${r} ${x} ${y})"`:''}/>`,l=d=>`<path d="${d}" fill="none" ${s}/>`,
+ t=(x,y,z,c,f=K)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="700" fill="${f}">${c}</text>`,
+ face=(x,y,g=12)=>{const E=q=>mood==='sleep'?l(`M${q-5} ${y}q5 5 10 0`):mood==='happy'?l(`M${q-5} ${y+2}q5 -8 10 0`):mood==='oops'?l(q<x?`M${q-4} ${y-4}l7 4l-7 4`:`M${q+4} ${y-4}l-7 4l7 4`):`<circle cx="${q}" cy="${y}" r="5" fill="${K}"/><circle cx="${q+1.7}" cy="${y-1.8}" r="1.7" fill="#fff"/>`;
+  const mo=mood==='sleep'?`<ellipse cx="${x}" cy="${y+11}" rx="2.6" ry="2" fill="${K}"/>`:mood==='happy'?`<path d="M${x-7} ${y+7}h14q-1 9 -7 9t-7 -9z" fill="${bw?'#fff':'#a3263c'}" ${s}/>`:mood==='oops'?l(`M${x-6} ${y+12}q3 -5 6 0t6 0`):l(`M${x-6} ${y+8}q6 6 12 0`);
+  return(bw?'':`<ellipse cx="${x-g-7}" cy="${y+8}" rx="5" ry="3.4" fill="#ff5d7a" opacity=".45"/><ellipse cx="${x+g+7}" cy="${y+8}" rx="5" ry="3.4" fill="#ff5d7a" opacity=".45"/>`)+E(x-g)+E(x+g)+mo};
+ const B={
+ 1:()=>e(44,28,9,24,C,-10)+e(76,28,9,24,C,10)+e(44,30,3.5,14,W,-10)+e(76,30,3.5,14,W,10)+e(42,110,13,6)+e(78,110,13,6)+e(60,77,36,33)+e(60,97,16,11,W)+t(60,102,14,'×2')+face(60,62,13),
+ 2:()=>p('M22 108V56a38 38 0 0 1 76 0v52q-6 -12 -12.6 0q-6.4 -12 -12.7 0q-6.3 -12 -12.7 0q-6.3 -12 -12.7 0q-6.3 -12 -12.7 0q-6.6 -12 -12.6 0z')+p('M22 72q-13 0 -14 -12q8 5 14 1z')+p('M98 72q13 0 14 -12q-8 5 -14 1z')+face(60,50,13)+l('M49 82h22')+t(60,78,16,'a')+t(60,97,16,'a'),
+ 3:()=>e(31,46,24,15,W,35)+e(89,46,24,15,W,-35)+e(33,84,19,12,W,-35)+e(87,84,19,12,W,35)+l('M52 32q-2 -16 -12 -18M68 32q2 -16 12 -18')+e(39,13,3.5,3.5,D)+e(81,13,3.5,3.5,D)+p('M53 106l7 10l7 -10z',D)+e(60,68,25,41)+l('M39 90q21 9 42 0M45 101q15 6 30 0M38 79q22 9 44 0')+face(60,54,10),
+ 4:()=>`<path d="M14 8h92" ${s} stroke-width="5"/><g transform="rotate(180 60 62)">`+p('M36 60Q18 34 4 44Q10 52 8 66Q17 62 21 72Q28 66 36 76z',D)+p('M84 60Q102 34 116 44Q110 52 112 66Q103 62 99 72Q92 66 84 76z',D)+p('M38 38L34 12L54 28zM82 38L86 12L66 28z')+l('M50 98v17M70 98v17')+e(60,64,32,36)+face(60,58,12)+p('M53 71.5l3 5l3 -4z',W)+'</g>',
+ 5:()=>l('M0 0')+['M30 74q-24 4 -22 24q9 6 11 -4q2 -8 15 -5','M90 74q24 4 22 24q-9 6 -11 -4q-2 -8 -15 -5','M38 82q-14 12 -8 28q10 3 10 -8q0 -8 10 -10','M82 82q14 12 8 28q-10 3 -10 -8q0 -8 -10 -10','M50 88q-6 14 1 25q9 0 8 -12l2 0q-1 12 8 12q7 -11 1 -25'].map(d=>p(d)).join('')+p('M24 54a36 42 0 0 1 72 0q0 40 -36 40t-36 -40z')+face(60,56,13)+e(42,30,4,3,W)+e(78,28,5,4,W)+e(64,22,3,2.4,W),
+ 6:()=>l('M30 84l-16 8M34 94l-12 12M90 84l16 8M86 94l12 12M30 66Q14 62 16 48M90 66Q106 62 104 48')+p('M18 50Q-2 40 6 20Q10 12 18 12L17 28L28 17Q38 38 18 50z')+p('M102 50Q122 40 114 20Q110 12 102 12L103 28L92 17Q82 38 102 50z')+l('M48 48V34M72 48V34')+e(60,76,37,29)+e(48,32,8,8,W)+e(72,32,8,8,W)+(mood==='sleep'?l('M43 33q5 4 10 0M67 33q5 4 10 0'):mood==='happy'?l('M44 34q4 -6 8 0M68 34q4 -6 8 0'):mood==='oops'?l('M45 29l6 3l-6 3M75 29l-6 3l6 3'):`<circle cx="49" cy="33" r="4" fill="${K}"/><circle cx="71" cy="33" r="4" fill="${K}"/>`)+(mood==='happy'?`<path d="M50 72h20q-2 13 -10 13t-10 -13z" fill="${bw?'#fff':'#a3263c'}" ${s}/>`:mood==='oops'?l('M50 80q5 -7 10 0t10 0'):l('M50 74q10 9 20 0'))+l('M46 95q14 5 28 0'),
+ 7:()=>l('M60 24V12')+e(60,9,5,5,D)+p('M12 66h10v24h-10q-6 -12 0 -24zM108 66h-10v24h10q6 -12 0 -24z')+p('M36 104h16v10h-16zM68 104h16v10h-16z',D)+`<rect x="22" y="24" width="76" height="82" rx="16" fill="${C}" ${s}/><rect x="31" y="32" width="58" height="36" rx="11" fill="${W}" ${s}/>`+face(60,46,12)+`<rect x="35" y="77" width="50" height="20" rx="6" fill="${bw?'#fff':'#e9fff9'}" ${s}/>`+t(60,92,15,'(−3)'),
+ 8:()=>p('M84 92q30 6 28 -22q-14 2 -20 10')+p('M34 78q-8 32 8 34h36q16 -2 8 -34z')+p('M26 48L22 12L46 28zM94 48L98 12L74 28z')+p('M18 52Q24 24 60 24T102 52Q88 86 60 88Q32 86 18 52z')+p('M60 88Q36 84 25 64Q44 58 60 72Q76 58 95 64Q84 84 60 88z',W)+face(60,50,17)+''+l('M42 104L30 114')+e(50,97,11,11,bw?'#fff':'#e4f5ff'),
+ 9:()=>p('M40 26L36 6L49 15L60 2L71 15L84 6L80 26z',bw?'#fff':'#ffd23f')+e(32,111,16,6)+e(88,111,16,6)+e(60,82,40,30)+e(41,38,14,14)+e(79,38,14,14)+p('M20 62Q22 38 60 38T100 62Q98 84 60 84T20 62z')+e(41,37,8,8,W)+e(79,37,8,8,W)+(mood==='sleep'?l('M36 38q5 4 10 0M74 38q5 4 10 0'):mood==='happy'?l('M37 39q4 -6 8 0M75 39q4 -6 8 0'):mood==='oops'?l('M38 34l6 3l-6 3M82 34l-6 3l6 3'):`<circle cx="42" cy="38" r="4.4" fill="${K}"/><circle cx="78" cy="38" r="4.4" fill="${K}"/>`)+(mood==='happy'?`<path d="M42 62h36q-4 15 -18 15t-18 -15z" fill="${bw?'#fff':'#a3263c'}" ${s}/>`:mood==='oops'?l('M46 70q7 -7 14 0t14 0'):l('M40 62q20 14 40 0'))+t(60,103,16,'y ='),
+ 10:()=>p('M30 62Q4 34 4 66Q12 64 14 74Q22 70 32 80z',D)+p('M90 62Q116 34 116 66Q108 64 106 74Q98 70 88 80z',D)+p('M42 24L34 4L54 16zM78 24L86 4L66 16z',W)+p('M88 100q20 8 22 -10l5 -6l-12 0q-2 10 -14 6')+e(44,111,13,6)+e(76,111,13,6)+e(60,84,30,27)+e(60,90,17,18,W)+l('M46 84h28M45 93h30M49 102h22')+p('M24 44Q24 16 60 16T96 44Q96 68 60 68T24 44z')+face(60,40,16)+l('M55 47v1M65 47v1')};
+ return`<svg viewBox="-2 -2 124 122" class="mon ${mood}" role="img" aria-label="${m.k}${m.n}">${B[id]()}</svg>`}
+
+
 const $=s=>document.querySelector(s),app=$('#app'),KEY='ch5-tsa-v1';
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const SHORT=['','L.C.M. 與因式分解','代數分式化簡','分式的乘法','分式的除法','分式加減（一）','分式加減（二）','直接代入','代入後解方程','主項變換（一）','主項變換（二）'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const doneIn=(l,g)=>l[g].every((_,i)=>st[qid(l,g,i)]),awake=l=>doneIn(l,'ex')&&doneIn(l,'qs'),crown=l=>doneIn(l,'ch');
+const starOf=l=>allQ(l).reduce((n,x)=>n+(+st[x]||0),0),ST=(n,m=3)=>`<span class="stars" role="img" aria-label="${n} 粒星，共 ${m} 粒">${'★'.repeat(n)}<i>${'★'.repeat(m-n)}</i></span>`;
+let AC=null;const beep=(f,at=0,len=.13,type='triangle')=>{if(!st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len)}catch(e){}};
+const sfx={ok(){beep(660);beep(880,.08)},no(){beep(200,0,.18,'sine')},win(){[523,659,784,1047].forEach((f,i)=>beep(f,i*.1,.22))}};
+const sndBtn=()=>`<button class="btn snd" id="snd" aria-pressed="${!!st.snd}">${st.snd?'♪ 聲音：開':'♪ 聲音：關'}</button>`,bindSnd=()=>{$('#snd').onclick=e=>{st.snd=st.snd?0:1;save();e.currentTarget.setAttribute('aria-pressed',!!st.snd);e.currentTarget.textContent=st.snd?'♪ 聲音：開':'♪ 聲音：關';sfx.ok()}};
+function party(el,n=22){if(calm||!el)return;const r=el.getBoundingClientRect(),box=document.createElement('div');box.className='party';box.setAttribute('aria-hidden','true');const ch=['+','−','×','÷','=','x','y','★'],co=['#ff5d7a','#ffb300','#2a8de0','#19a974','#8b5cf6'];for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=ch[i%8];const a=Math.random()*6.28,d=90+Math.random()*170;s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;color:${co[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-70}px;--r:${Math.random()*540-270}deg`;box.append(s)}document.body.append(box);setTimeout(()=>box.remove(),1300)}
+const hop=el=>{if(calm||!el)return;el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')};
 const TAB=[['notes','公式','約 5 分鐘'],['ex','例題','約 8 分鐘'],['qs','練習','約 17 分鐘'],['ch','挑戰題','約 5 分鐘']];
 const isV=c=>/[a-zA-Z]/.test(c);
 const qid=(l,g,i)=>`${l.id}-${g}-${i}`,label=(g,i)=>g==='ex'?`例 ${i+1}`:g==='ch'?`挑戰 ${i+1}`:`${i+1}`;
 const allQ=l=>['ex','qs','ch'].flatMap(g=>l[g].map((_,i)=>qid(l,g,i)));
-function route(){const h=location.hash.slice(2).split('/');const l=L.find(x=>x.id===h[0]);if(!l)return home();const g=['notes','ex','qs','ch'].includes(h[1])?h[1]:'notes';lesson(l,g,Math.min(Math.max(parseInt(h[2]||'1')-1||0,0),(l[g].length||1)-1))}
+function route(){$('#pop')?.remove();const h=location.hash.slice(2).split('/');const l=L.find(x=>x.id===h[0]);if(!l)return home();const g=['notes','ex','qs','ch'].includes(h[1])?h[1]:'notes';lesson(l,g,Math.min(Math.max(parseInt(h[2]||'1')-1||0,0),(l[g].length||1)-1))}
 const go=(l,g,i=0)=>{location.hash=`/${l.id}/${g}/${i+1}`};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-function home(){let last='';const secs={'5.0':'熱身練習','5.1':'代數分式的化簡','5.2A':'代數分式的乘法和除法','5.2B':'代數分式的加法和減法','5.3A':'公式：代入法','5.3B':'公式：主項變換'};
- app.innerHTML=`<header class="hero"><div><h1>第 5 章　代數分式與公式</h1><p>中二數學　共 10 課，每課 35 分鐘　先在平板試答，再抄到工作紙</p></div><div>${M('{a|b}×{c|d}={ac|bd}')}</div></header><div class="home">`+
- Object.keys(secs).map(s=>`<section class="sect"><h2>${s}　${secs[s]}</h2><div class="cards">${L.filter(l=>l.sec===s).map(l=>{const a=allQ(l),d=a.filter(x=>st[x]).length;return`<button class="card ${d===a.length?'done':''}" data-l="${l.id}"><span class="no">${l.id}</span><span><b>${l.title}</b><small>第 ${l.id} 課</small></span><small>${d} / ${a.length}</small></button>`}).join('')}</div></section>`).join('')+'</div>'+
- `<p class="foot">題目來源：歷屆全港性系統評估 (TSA)；《中學數學新思維（第二版）》2A 冊 TSA 工作紙及課堂工作紙。每題都有標明出處。進度只存在這部裝置。</p>`;
- app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go(L.find(l=>l.id===b.dataset.l),'notes'));document.title='第 5 章 代數分式與公式 · 互動課堂'}
-function lesson(l,g,i){const n=x=>x==='notes'?'':l[x].length+' 題　';
- app.innerHTML=`<div class="bar"><button class="btn" id="hm">← 目錄</button><h1>${l.sec}　${l.title}</h1><a class="btn" href="${encodeURI('第5章工作紙/第'+l.id.padStart(2,'0')+'課.pdf')}" target="_blank" rel="noopener">工作紙 PDF</a></div>
- <div class="tabs" role="tablist">${TAB.map(t=>`<button class="tab" role="tab" aria-selected="${t[0]===g}" data-g="${t[0]}">${t[1]}<small>${n(t[0])}${t[2]}</small></button>`).join('')}</div><div id="body"></div>`;
- $('#hm').onclick=()=>{location.hash='/'};app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(l,b.dataset.g));
+const secs={'5.0':'熱身','5.1':'化簡','5.2A':'乘除','5.2B':'加減','5.3A':'代入法','5.3B':'主項變換'};
+function home(){const got=L.filter(awake).length,sum=L.reduce((n,l)=>n+starOf(l),0),all=L.reduce((n,l)=>n+allQ(l).length*3,0),nx=L.find(l=>!awake(l));app.removeAttribute('style');
+ app.innerHTML=`<header class="hero"><div class="ttl"><p class="kick">中二數學　第 5 章</p><h1>代數分式與公式</h1><p>十隻小怪睡着了。完成每課的例題和練習，就可以喚醒牠們，並得到一個密碼字。</p></div><div class="tools"><span class="tot">★ ${sum} / ${all}</span>${sndBtn()}</div></header>
+ <section class="map" id="map" aria-label="課堂地圖"></section>
+ <section class="code"><h2>${got===10?'密碼完成！':`密碼字　${got} / 10`}</h2><div class="slots">${L.map(l=>`<span class="slot ${awake(l)?'on':''}" style="--c:${MON[l.id].c}"><small>${l.id}</small>${awake(l)?MON[l.id].w:''}</span>`).join('')}</div></section>
+ <p class="foot">共 10 課，每課 35 分鐘。先在平板試答，再抄到工作紙。　<a href="${encodeURI('第5章工作紙/探險護照.pdf')}" target="_blank" rel="noopener">探險護照 PDF</a><br>題目來源：歷屆全港性系統評估 (TSA)；《中學數學新思維（第二版）》2A 冊 TSA 工作紙及課堂工作紙。每題都有標明出處。進度只存在這部裝置。</p>`;
+ bindSnd();
+ const map=$('#map'),draw=()=>{const w=map.clientWidth,c=w<640?2:5,rows=10/c,rh=c===2?214:236,H=rows*rh+24,pt=L.map((_,i)=>{const r=Math.floor(i/c),k=r%2?c-1-i%c:i%c;return[(k+.5)*w/c,r*rh+24+(k%2?26:0)]});map.style.height=H+(c===2?34:26)+'px';
+  let d='';pt.forEach(([x,y],i)=>{y+=112;if(!i)return d=`M${x} ${y}`;const[px,py0]=pt[i-1],py=py0+112;if(Math.floor(i/c)!==Math.floor((i-1)/c)){const e=x>w/2?1:-1;d+=`C${px+e*w/c*.62} ${py+20} ${x+e*w/c*.62} ${y-20} ${x} ${y}`}else d+=`S${(px+x)/2} ${y+(i%2?26:-26)} ${x} ${y}`});
+  map.innerHTML=`<svg class="way" width="${w}" height="${H}" aria-hidden="true"><path d="${d}"/></svg>`+L.map((l,i)=>{const on=awake(l),a=allQ(l),n=a.filter(x=>st[x]).length;return`<button class="isle ${on?'on':''} ${l===nx?'next':''}" data-l="${l.id}" style="left:${pt[i][0]}px;top:${pt[i][1]}px;width:${Math.min(w/c-6,220)}px;--c:${MON[l.id].c};--d:${MON[l.id].d}"><span class="pet">${mon(l.id,on?'happy':'sleep')}${on?'':'<span class="zz" aria-hidden="true">z<b>z</b></span>'}${crown(l)?'<span class="gold">挑戰完成</span>':''}</span><span class="land"></span><span class="sign"><b>${l.id}</b>${SHORT[l.id]}</span><small>${l.sec}　${n} / ${a.length} 題</small></button>`}).join('');
+  map.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go(L.find(l=>l.id===b.dataset.l),'notes'))};draw();
+ let lw=map.clientWidth;onresize=()=>{if(map.isConnected&&map.clientWidth!==lw){lw=map.clientWidth;draw()}};
+ document.title='第 5 章 代數分式與公式 · 互動課堂'}
+function lesson(l,g,i){const m=MON[l.id];app.style.cssText=`--c:${m.c};--d:${m.d}`;const n=x=>x==='notes'?'':l[x].length+' 題　';
+ app.innerHTML=`<div class="bar"><button class="btn" id="hm">← 地圖</button><h1><span>${l.sec}</span>${l.title}</h1>${sndBtn()}<a class="btn" href="${encodeURI('第5章工作紙/第'+l.id.padStart(2,'0')+'課.pdf')}" target="_blank" rel="noopener">工作紙 PDF</a></div>
+ <div class="tabs" role="tablist">${TAB.map(t=>`<button class="tab" role="tab" aria-selected="${t[0]===g}" data-g="${t[0]}">${t[1]}${t[0]!=='notes'&&doneIn(l,t[0])?' ✓':''}<small>${n(t[0])}${t[2]}</small></button>`).join('')}</div><div id="body"></div>`;
+ bindSnd();$('#hm').onclick=()=>{location.hash='/'};app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(l,b.dataset.g));
  document.title=`第 ${l.id} 課 ${l.title}`;g==='notes'?notes(l):quiz(l,g,i)}
-function notes(l){$('#body').innerHTML=`<ul class="goal">${l.goal.map(x=>`<li>${x}</li>`).join('')}</ul><div class="board">${l.notes.map(n=>`<section class="note"><h3>${n.h}</h3>${n.f?`<div class="big">${M(n.f)}</div>`:''}${n.p?`<p>${Tx(n.p)}</p>`:''}<div class="exl">${n.ex.map(e=>`<span>${M(e.m)}</span><span class="why">${Tx(e.n)}</span>`).join('')}</div></section>`).join('')}</div><section class="wid"><div id="w"></div></section><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn main" id="nx">開始例題 →</button></div>`;
- $('#nx').onclick=()=>go(l,'ex');W[l.w.t]($('#w'),l.w)}
-const SIR=`<svg viewBox="0 0 76 86" aria-hidden="true"><path d="M12 86c0-16 12-24 26-24s26 8 26 24z" fill="#2f5d8a"/><path d="M32 62l6 10 6-10z" fill="#fff"/><circle cx="38" cy="36" r="22" fill="#f4c9a0"/><path d="M16 32c0-14 10-20 22-20s22 6 22 18c-6-6-14-8-22-7-8 0-16 3-22 9z" fill="#2a2a2a"/><circle cx="30" cy="38" r="6.5" fill="none" stroke="#222" stroke-width="2.4"/><circle cx="46" cy="38" r="6.5" fill="none" stroke="#222" stroke-width="2.4"/><path d="M36.5 38h3" stroke="#222" stroke-width="2.4"/><circle cx="30" cy="38.5" r="2" fill="#222"/><circle cx="46" cy="38.5" r="2" fill="#222"/><path d="M31 49q7 6 14 0" fill="none" stroke="#8a4b2d" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+function notes(l){$('#body').innerHTML=`<div class="hook"><button class="poke" id="pk" aria-label="${MON[l.id].n}">${mon(l.id)}</button><div class="bub"><b>${MON[l.id].n}</b>${MON[l.id].hook}</div></div><ul class="goal">${l.goal.map(x=>`<li>${x}</li>`).join('')}</ul><div class="board">${l.notes.map(n=>`<section class="note"><h3>${n.h}</h3>${n.f?`<div class="big">${M(n.f)}</div>`:''}${n.p?`<p>${Tx(n.p)}</p>`:''}<div class="exl">${n.ex.map(e=>`<span>${M(e.m)}</span><span class="why">${Tx(e.n)}</span>`).join('')}</div></section>`).join('')}</div><section class="wid"><div id="w"></div><div class="wm" id="wm">${mon(l.id)}</div></section><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn main" id="nx">開始例題 →</button></div>`;
+ $('#nx').onclick=()=>go(l,'ex');W[l.w.t]($('#w'),l.w);$('#pk').onclick=e=>{e.currentTarget.innerHTML=mon(l.id,'happy');hop(e.currentTarget.firstChild);sfx.ok()};
+ let was='';new MutationObserver(()=>{const y=$('#w .say'),k=!y?'idle':y.classList.contains('good')?'happy':y.classList.contains('bad')?'oops':'idle';if(!$('#wm'))return;if(k!==was||k!=='idle'){$('#wm').innerHTML=mon(l.id,k);if(k!=='idle'){hop($('#wm').firstChild);k==='happy'?sfx.ok():sfx.no()}}was=k}).observe($('#w'),{childList:true})}
 let onKey=null;addEventListener('keydown',e=>{if(onKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey)onKey(e)});
-function quiz(l,g,i){const q=l[g][i],id=qid(l,g,i),B=$('#body'),done=st[id];onKey=null;
+let combo=0;
+function quiz(l,g,i,again){const q=l[g][i],id=qid(l,g,i),B=$('#body'),done=again?0:st[id];let bads=0,peek=0;onKey=null;
  const end=i===l[g].length-1,ng=g==='ex'?'qs':g==='qs'?'ch':null;
- const nxt=()=>end?(ng?go(l,ng):(location.hash='/')):go(l,g,i+1),nt=end?(ng==='qs'?'開始練習 →':ng==='ch'?'做挑戰題 →':'完成，返回目錄'):'下一題 →';
- B.innerHTML=`<nav class="nav" aria-label="題號">${l[g].map((_,k)=>`<button class="q ${st[qid(l,g,k)]?'ok':''}" aria-current="${k===i}" data-k="${k}">${label(g,k)}</button>`).join('')}</nav><div class="play ${q.type?'solo':''}"><div class="sheet"><div class="src">${q.src}</div><div class="qrow"><div class="stem"><b>${label(g,i)}${g==='qs'?'.':''}</b>　${Tx(q.q).replace(/(?=\([ab]\) )/g,'<br>')}</div>${q.fig?FIG[q.fig]:''}</div><div id="work"></div><div class="sir">${SIR}<div class="bub" id="say" aria-live="polite"></div></div><div id="fin"></div></div><div id="pad"></div></div>`;
+ const nxt=()=>end?(ng?go(l,ng):(location.hash='/')):go(l,g,i+1),nt=end?(ng==='qs'?'開始練習 →':ng==='ch'?'做挑戰題 →':'完成，返回地圖'):'下一題 →';
+ B.innerHTML=`<nav class="nav" aria-label="題號">${l[g].map((_,k)=>`<button class="q ${st[qid(l,g,k)]?'ok':''}" aria-current="${k===i}" data-k="${k}">${label(g,k)}</button>`).join('')}</nav><div class="play ${q.type?'solo':''}"><div class="sheet"><div class="src">${q.src}</div><div class="qrow"><div class="stem"><b>${label(g,i)}${g==='qs'?'.':''}</b>　${Tx(q.q).replace(/(?=\([ab]\) )/g,'<br>')}</div>${q.fig?FIG[q.fig]:''}</div><div id="work"></div><div class="sir"><span id="pet">${mon(l.id)}</span><div class="bub" id="say" aria-live="polite"></div></div><div id="fin"></div></div><div id="pad"></div></div>`;
  B.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(l,g,+b.dataset.k));
- const say=(t,c='')=>{const s=$('#say');s.className='bub '+c;s.innerHTML=Tx(t)};
- const finish=(fresh)=>{st[id]=1;save();B.querySelector(`[data-k="${i}"]`).classList.add('ok');$('#pad').innerHTML='';B.querySelector('.play').classList.add('solo');onKey=null;
-  $('#fin').innerHTML=`<div class="copy"><span>✍ 把以上${q.type?'答案':'步驟'}抄到工作紙：${label(g,i)}${g==='qs'?' 題':''}</span><span class="row"><button class="btn" id="re">重做</button><button class="btn main" id="nx">${nt}</button></span></div>`;$('#re').onclick=()=>{delete st[id];save();quiz(l,g,i)};$('#nx').onclick=nxt;if(fresh)$('#fin').scrollIntoView({block:'nearest',behavior:'smooth'})};
- (q.type?Q[q.type]:steps)(q,{say,finish,done,g})}
-function steps(q,{say,finish,done}){const wk=$('#work'),pad=$('#pad');let cur=done?q.steps.length:0,act=0,vals=[],bad=[],miss=0;const shown=q.steps.map(()=>false);
+ const say=(t,c='')=>{const s=$('#say');s.className='bub '+c;s.innerHTML=Tx(t);const k=c==='good'?'happy':c==='bad'?'oops':'idle';$('#pet').innerHTML=mon(l.id,k);if(c){hop($('#pet').firstChild);c==='bad'?(bads++,sfx.no()):sfx.ok()}};
+ const finish=(fresh)=>{const slept=!awake(l),star=peek?1:bads?2:3;if(fresh){st[id]=Math.max(+st[id]||0,star);save();combo=star===3?combo+1:0;party($('#pet'));if(combo>=3){const s=$('#say');s.innerHTML=`連續 ${combo} 題一次全對！`+s.innerHTML}if(slept&&awake(l))setTimeout(()=>{if(B.isConnected&&$('#fin')?.firstChild)wake(l)},calm?0:900)}B.querySelector(`[data-k="${i}"]`).classList.add('ok');$('#pad').innerHTML='';B.querySelector('.play').classList.add('solo');onKey=null;
+  $('#fin').innerHTML=`<div class="copy"><span>${ST(+st[id])}　✍ 把以上${q.type?'答案':'步驟'}抄到工作紙：${g==='qs'?`第 ${i+1} 題`:label(g,i)}</span><span class="row"><button class="btn" id="re">重做</button><button class="btn main" id="nx">${nt}</button></span></div>`;$('#re').onclick=()=>quiz(l,g,i,1);$('#nx').onclick=nxt;if(fresh)$('#fin').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ (q.type?Q[q.type]:steps)(q,{say,finish,done,g,peek:()=>{peek=1}})}
+function wake(l){const m=MON[l.id],all=L.every(awake);const p=document.createElement('div');p.id='pop';p.style.cssText=`--c:${m.c};--d:${m.d}`;p.innerHTML=`<div class="win" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="pet">${mon(l.id,'happy')}</div><h2 id="wt">${m.n}醒了！</h2><p>把第 ${l.id} 個密碼字寫在工作紙上。</p><div class="word">${m.w}</div>${all?`<p class="full">${L.map(x=>MON[x.id].w).join('')}</p>`:''}<div class="row ctr"><button class="btn" id="wh">返回地圖</button><button class="btn main" id="wc">做挑戰題 →</button></div></div>`;document.body.append(p);sfx.win();party(p.querySelector('.pet'),40);$('#wc').focus();$('#wh').onclick=()=>{p.remove();location.hash='/'};$('#wc').onclick=()=>{p.remove();go(l,'ch')};p.onkeydown=e=>{if(e.key==='Escape')p.remove();e.stopPropagation()}}
+function steps(q,{say,finish,done,peek}){const wk=$('#work'),pad=$('#pad');let cur=done?q.steps.length:0,act=0,vals=[],bad=[],miss=0;const shown=q.steps.map(()=>false);
  if(q.orig)wk.insertAdjacentHTML('beforebegin','');
  const line=(s,k)=>{let b=0;return M(s.m,(x,h)=>{const n=b++;if(k<cur)return`<span class="got ${shown[k]?'shown':''}">${h}</span>`;const v=vals[n]||'';let d='';try{d=v?mHtml(mParse(v)):''}catch(e){d=v}return`<button type="button" class="bl ${n===act?'on':''} ${bad[n]?'no':''}" data-b="${n}" aria-label="空格 ${n+1}${v?'，已填 '+v:''}">${d||'&nbsp;'}</button>`})};
  const blanks=()=>[...(q.steps[cur]?.m||'').matchAll(/\[(.+?)\]/g)].map(x=>x[1]);
@@ -374,7 +439,7 @@ function steps(q,{say,finish,done}){const wk=$('#work'),pad=$('#pad');let cur=do
   const r=a.map((x,j)=>judgeBlank(vals[j],x));if(r.every(x=>x==='ok'))return adv();
   bad=r.map(x=>x!=='ok');act=bad.indexOf(true);miss++;draw();
   say(r.includes('bad')?'未對。'+(q.hint?'提示：'+q.hint:'再看看上一步和公式。'):r.includes('syntax')?'這個寫法不完整，請檢查括號和運算符號。':'數值對，但還可以計算或化簡。','bad');if(miss>=2)$('#ans')&&($('#ans').hidden=false)};
- const show=()=>{shown[cur]=true;const n=cur;adv();if(n<q.steps.length-1)say('已顯示上一步的答案（紅色）。看明白後，自己完成這一步。')};
+ const show=()=>{peek();shown[cur]=true;const n=cur;adv();if(n<q.steps.length-1)say('已顯示上一步的答案（紅色）。看明白後，自己完成這一步。')};
  const pads=()=>{const k=(t,c='',d=t,a='')=>`<button type="button" class="key ${c}" data-key="${t}" ${a}>${d}</button>`;
   pad.className='pad';pad.innerHTML=k('7')+k('8')+k('9')+k('del','o','⌫','aria-label="刪除"')+k('4')+k('5')+k('6')+k('+','o')+k('1')+k('2')+k('3')+k('−','o')+k('0')+k('(')+k(')')+k('×','o')+letters.map(c=>k(c,'v')).join('')+(letters.length?k('^2','o','<i>x</i><sup>2</sup>','aria-label="平方"')+k('^','o','<i>x</i><sup>n</sup>','aria-label="指數"'):'')+'<span style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px">'+k('clr','w2','清除')+k('nxt','w2','下一格')+'</span>'+k('ok','w4','核對這一步')+`<button type="button" class="key w4" id="ans" hidden style="background:#fff;color:var(--ink);border:2px solid var(--ink)">看這一步的答案</button>`;
   pad.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{const t=b.dataset.key;t==='ok'?check():t==='nxt'?next():press(t)});$('#ans').onclick=show};
@@ -405,7 +470,7 @@ const W={
   el.innerHTML=`<h3>動手試：找最小公倍數</h3><p class="mute" style="margin:0">改變兩個數，看看倍數在哪裏第一次相同。</p><div class="row" style="gap:26px;margin-top:10px">${[['a',a],['b',b]].map(([k,v])=>`<span class="stepper"><button data-s="${k}-" aria-label="減 1">−</button><span style="min-width:34px;text-align:center;font-size:24px">${v}</span><button data-s="${k}+" aria-label="加 1">+</button></span>`).join('')}</div><div class="mul"><b>${a}</b><div>${r(a)}</div><b>${b}</b><div>${r(b)}</div></div><p class="say good">黑色的 ${l} 是第一個相同的倍數，所以 ${M(`${a}x`)} 和 ${M(`${b}x`)} 的 L.C.M. 是 ${M(`${l}x`)}。</p>`;
   el.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const[k,s]=x.dataset.s,D=s==='+'?1:-1;if(k==='a')a=Math.min(10,Math.max(2,a+D));else b=Math.min(10,Math.max(2,b+D));d()})};d()},
  cancel(el,w){let k=0;const load=()=>{const s=w.sets[k];let gn=[],gd=[],sel=null,flip=!w.flip,msg='點選分子的一塊，再點選分母相同的一塊，把它們消去。',c='';const left=()=>s.n.some((x,i)=>!gn.includes(i)&&s.d.some((y,j)=>!gd.includes(j)&&x===y));
-  const d=()=>{const t=(a,g,p)=>a.map((x,i)=>`<button class="tile ${/\d/.test(x)?'num':''} ${g.includes(i)?'gone':''} ${sel&&sel[0]===p&&sel[1]===i?'sel':''}" data-t="${p}${i}" ${g.includes(i)?'disabled':''}>${x}</button>`).join('');
+  const d=()=>{const t=(a,g,p)=>a.map((x,i)=>`<button class="tile ${/\d/.test(x)?'num':''} ${g.includes(i)?'gone':''} ${g.at(-1)===i&&c==='good'?'pop':''} ${sel&&sel[0]===p&&sel[1]===i?'sel':''}" data-t="${p}${i}" ${g.includes(i)?'disabled':''}>${x}</button>`).join('');
    el.innerHTML=`<h3>動手試：${w.flip?'倒轉，再消去':'一對一對消去公因式'}</h3>${pick(w.sets.length,k)}<div class="eqb">${w.flip?M(flip?`${s.pre[0]}×${s.pre[2]}`:`${s.pre[0]}÷${s.pre[1]}`):M(s.t)}</div>${flip?`<div class="row ctr">${t(s.n,gn,'n')}</div><div class="hline"></div><div class="row ctr">${t(s.d,gd,'d')}</div>`:`<div class="row ctr"><button class="btn y" id="fl">除變乘，倒轉後面的分式</button></div>`}<p class="say ${c}">${flip?msg:'先把除法變成乘法。'}</p>`;
    el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{k=+b.dataset.p;load()});if($('#fl'))$('#fl').onclick=()=>{flip=true;d()};
    el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p=b.dataset.t[0],i=+b.dataset.t.slice(1);if(!sel||sel[0]===p){sel=[p,i];c='';msg=`已選 ${M(p==='n'?s.n[i]:s.d[i])}。在${p==='n'?'分母':'分子'}找相同的一塊。`}else{const ni=p==='n'?i:sel[1],di=p==='d'?i:sel[1];if(s.n[ni]===s.d[di]){gn.push(ni);gd.push(di);if(left()){c='good';msg=`消去了一對 ${M(s.n[ni])}。還有相同的嗎？`}else{c='good';msg=`沒有公因式了。答案是 ${M(s.r)}。`}}else{c='bad';msg=`${M(s.n[ni])} 和 ${M(s.d[di])} 不相同，不可以消去。`}sel=null}d()})};d()};load()},
@@ -415,7 +480,7 @@ const W={
  subst(el){let a=2,b=-3,c=1;const f=n=>n<0?`(−${-n})`:`(${n})`,g=n=>n<0?'−'+-n:''+n;el.innerHTML=`<h3>動手試：代入機</h3><p class="mute" style="margin:0">拖動滑桿，看看數值怎樣放進公式 ${M('K=a^2+bc')}。</p><div class="mul" style="grid-template-columns:90px 1fr">${['a','b','c'].map(v=>`<span>${M(v)} = <b id="v${v}"></b></span><input type="range" min="-6" max="6" value="${{a,b,c}[v]}" data-v="${v}" aria-label="${v} 的值">`).join('')}</div><div class="eqb" id="so"></div>`;
   const d=()=>{const V={a,b,c};for(const k in V)$('#v'+k).textContent=g(V[k]);const s=b*c;$('#so').innerHTML=`<span>${M(`K=${f(a)}^2+${f(b)}${f(c)}`)}</span><span>${M(`=${a*a}${s<0?'−'+-s:'+'+s}`)}</span><span>${M(`=${g(a*a+s)}`)}</span>`};
   el.querySelectorAll('input').forEach(x=>x.oninput=()=>{const n=+x.value;if(x.dataset.v==='a')a=n;else if(x.dataset.v==='b')b=n;else c=n;d()});d()},
- balance(el,w){let k=0,i=0,msg='',c='';const d=()=>{const s=w.sets[k],e=s.s[i];el.innerHTML=`<h3>動手試：兩邊做相同的運算（${Tx(s.goal)}）</h3>${pick(w.sets.length,k)}<div class="eqb">${s.s.slice(0,i+1).map((z,j)=>`<span style="${j<i?'opacity:.55;font-size:.8em':''}">${M(z.e)}</span>`).join('')}</div><div class="row ctr">${e.o?e.o.map((o,j)=>`<button class="btn" data-o="${j}">${o[0].slice(0,2)}&nbsp;${M(o[0].slice(3).replace(/^([+−])/,'$1'))}</button>`).join(''):'<button class="btn y" id="ag">再做一次</button>'}</div><p class="say ${c}">${msg||'下一步應該做甚麼？選一個運算。'}</p>`;
+ balance(el,w){let k=0,i=0,msg='',c='';const d=()=>{const s=w.sets[k],e=s.s[i];el.innerHTML=`<h3>動手試：兩邊做相同的運算（${Tx(s.goal)}）</h3>${pick(w.sets.length,k)}<div class="eqb hist">${s.s.slice(0,i).map(z=>`<span>${M(z.e)}</span>`).join('')}</div><div class="scale ${c==='bad'?'tilt':''}"><div class="beam"><span class="pan">${M(e.e.split('=')[0])}</span><span class="pan">${M(e.e.split('=')[1])}</span></div><span class="eqs">=</span><span class="post"></span></div><div class="row ctr">${e.o?e.o.map((o,j)=>`<button class="btn" data-o="${j}">${o[0].slice(0,2)}&nbsp;${M(o[0].slice(3).replace(/^([+−])/,'$1'))}</button>`).join(''):'<button class="btn y" id="ag">再做一次</button>'}</div><p class="say ${c}">${msg||'下一步應該做甚麼？選一個運算。'}</p>`;
   el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{k=+b.dataset.p;i=0;msg=c='';d()});if($('#ag'))$('#ag').onclick=()=>{i=0;msg=c='';d()};
   el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=e.o[+b.dataset.o];if(o[1]){i++;c='good';msg=s.s[i].o?'對！再做下一步。':'完成！'}else{c='bad';msg=Tx(o[2])}d()})};d()}};
 route();
